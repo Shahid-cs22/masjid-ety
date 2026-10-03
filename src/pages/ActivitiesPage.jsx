@@ -49,10 +49,10 @@ export default function ActivitiesPage() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <Badge variant="green">
-            {language === 'ta' ? 'நற்பணிகள்' : 'Programs & Initiatives'}
+            {language === 'ta' ? 'நற்பணிகள்' : 'Programs & Initiatives'} 
           </Badge>
           <h1 className="text-2xl xs:text-3xl sm:text-5xl font-bold text-masjid-green">
-            {language === 'ta' ? 'பள்ளிவாசலின் தொடர் நற்பணிகள்' : 'Activities & Services'}
+            {language === 'ta' ? 'பள்ளிவாசலின் தொடர் நற்பணிகள் Inshaallah' : 'Activities & Services'}
           </h1>
           <p className="text-xs sm:text-base text-slate-600">
             {language === 'ta'

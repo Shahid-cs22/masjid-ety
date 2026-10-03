@@ -29,13 +29,13 @@ export default function Hero() {
           <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
             {language === 'ta' ? (
               <>
-                <span>அமைதியும் சகோதரத்துவமும் தழைக்கும்</span>
-                <span className="block mt-1 sm:mt-2 text-masjid-gold-light">ஈத்தாமொழி ஜும்மா பள்ளிவாசல்</span>
+                <span>அஸ்ஸலாமு அலைக்கும்</span>
+                <span className="block mt-1 sm:mt-2 text-masjid-gold-light">ரஹ்மானியா இளைஞர் மன்றம்</span>
               </>
             ) : (
               <>
-                <span>A Sanctuary of Faith &amp; Brotherhood</span>
-                <span className="block mt-1 sm:mt-2 text-masjid-gold-light">Eathamozhi Jumma Masjid</span>
+                <span>Assalamu Alaikum</span>
+                <span className="block mt-1 sm:mt-2 text-masjid-gold-light">Rahmaniya Ilingar Mandram</span>
               </>
             )}
           </h1>

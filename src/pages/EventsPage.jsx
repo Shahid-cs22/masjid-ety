@@ -23,11 +23,11 @@ export default function EventsPage() {
             {language === 'ta' ? 'நிகழ்வுகள்' : 'Events & Gatherings'}
           </Badge>
           <h1 className="text-2xl xs:text-3xl sm:text-5xl font-bold text-masjid-green">
-            {language === 'ta' ? 'ஜமாஅத் நிகழ்வுகள் & சிறப்பு மாநாடுகள்' : 'Events & Programs'}
+            {language === 'ta' ? 'ஜமாஅத் & மன்றம் நிகழ்வுகள்' : 'Events & Programs'}
           </h1>
           <p className="text-xs sm:text-base text-slate-600">
             {language === 'ta'
-              ? 'ரமழான், பெருநாள் தொழுகைகள், ஆன்மீக பயான்கள் மற்றும் சமூக விழிப்புணர்வு கருத்தரங்குகள்.'
+              ? 'ரமழான், பெருநாள் தொழுகைகள், பயான்கள் மற்றும் சமூக விழிப்புணர்வு கருத்தரங்குகள்.'
               : 'Spiritual discourses, Eid congregations, community awareness, and educational conferences.'}
           </p>
         </div>
@@ -37,33 +37,30 @@ export default function EventsPage() {
           <button
             type="button"
             onClick={() => setFilter('all')}
-            className={`px-3 xs:px-4 py-1.5 xs:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-              filter === 'all'
+            className={`px-3 xs:px-4 py-1.5 xs:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${filter === 'all'
                 ? 'bg-masjid-green text-white shadow-soft'
                 : 'bg-white text-slate-600 border border-gray-200 hover:border-masjid-gold'
-            }`}
+              }`}
           >
             {language === 'ta' ? 'அனைத்து நிகழ்வுகள்' : 'All Events'}
           </button>
           <button
             type="button"
             onClick={() => setFilter('upcoming')}
-            className={`px-3 xs:px-4 py-1.5 xs:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-              filter === 'upcoming'
+            className={`px-3 xs:px-4 py-1.5 xs:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${filter === 'upcoming'
                 ? 'bg-masjid-green text-white shadow-soft'
                 : 'bg-white text-slate-600 border border-gray-200 hover:border-masjid-gold'
-            }`}
+              }`}
           >
             {language === 'ta' ? 'வரவிருக்கும் நிகழ்வுகள்' : 'Upcoming'}
           </button>
           <button
             type="button"
             onClick={() => setFilter('past')}
-            className={`px-3 xs:px-4 py-1.5 xs:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-              filter === 'past'
+            className={`px-3 xs:px-4 py-1.5 xs:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${filter === 'past'
                 ? 'bg-masjid-green text-white shadow-soft'
                 : 'bg-white text-slate-600 border border-gray-200 hover:border-masjid-gold'
-            }`}
+              }`}
           >
             {language === 'ta' ? 'கடந்த கால நிகழ்வுகள்' : 'Past Events'}
           </button>
@@ -84,9 +81,8 @@ export default function EventsPage() {
                 <div className="absolute top-3 left-3 bg-masjid-green text-white px-2.5 xs:px-3 py-1 rounded-full text-[11px] xs:text-xs font-bold shadow-md">
                   {t(event.dateFormatted)}
                 </div>
-                <div className={`absolute top-3 right-3 px-2 xs:px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                  event.status === 'upcoming' ? 'bg-amber-400 text-amber-950' : 'bg-slate-800 text-white'
-                }`}>
+                <div className={`absolute top-3 right-3 px-2 xs:px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${event.status === 'upcoming' ? 'bg-amber-400 text-amber-950' : 'bg-slate-800 text-white'
+                  }`}>
                   {event.status === 'upcoming'
                     ? (language === 'ta' ? 'வரவிருப்பது' : 'Upcoming')
                     : (language === 'ta' ? 'முடிவடைந்தது' : 'Past')}
@@ -145,7 +141,12 @@ export default function EventsPage() {
                     </a>
                   )}
                 </div>
+
               </div>
+
+              {/* sample text */}
+
+
             </Card>
           ))}
         </div>
