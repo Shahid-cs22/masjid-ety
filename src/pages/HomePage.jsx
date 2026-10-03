@@ -14,6 +14,7 @@ import usePrayerTimes from '../hooks/usePrayerTimes';
 
 import { useLanguage } from '../context/LanguageContext';
 import { Sun } from 'lucide-react';
+import SEO from '../components/common/SEO';
 
 export default function HomePage() {
   const { language } = useLanguage();
@@ -21,6 +22,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-0">
+      <SEO pageKey="home" />
       {/* 1. Hero Section */}
       <Hero />
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://masjid-ety.vercel.app/sitemap.xml

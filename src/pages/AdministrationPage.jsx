@@ -4,6 +4,7 @@ import { administrationMembers, administrationDepartments } from '../data/admini
 import { User, Phone, ShieldCheck, Award } from 'lucide-react';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
+import SEO from '../components/common/SEO';
 
 export default function AdministrationPage() {
   const { t, language } = useLanguage();
@@ -13,6 +14,7 @@ export default function AdministrationPage() {
 
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
+      <SEO pageKey="administration" />
       <div className="container-masjid space-y-8 sm:space-y-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">

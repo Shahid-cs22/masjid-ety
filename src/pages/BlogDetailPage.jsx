@@ -6,6 +6,7 @@ import { Calendar, Clock, User, ArrowLeft, MessageCircle } from 'lucide-react';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
+import SEO from '../components/common/SEO';
 
 export default function BlogDetailPage() {
   const { slug } = useParams();
@@ -16,6 +17,7 @@ export default function BlogDetailPage() {
   if (!post) {
     return (
       <div className="py-20 text-center bg-masjid-cream min-h-screen">
+        <SEO pageKey="notFound" noindex={true} />
         <h2 className="text-2xl font-bold text-masjid-green mb-4">
           {language === 'ta' ? 'கட்டுரை கிடைக்கவில்லை' : 'Article Not Found'}
         </h2>
@@ -26,11 +28,49 @@ export default function BlogDetailPage() {
     );
   }
 
+  const titleText = `${t(post.title)} | ${language === 'ta' ? 'ஈத்தாமொழி பள்ளிவாசல்' : 'Eathamozhi Masjid'}`;
+  const descText = t(post.excerpt);
   const shareText = `${t(post.title)} - Eathamozhi Masjid Blog:`;
   const shareWhatsAppUrl = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + window.location.href)}`;
 
+  const articleSchema = {
+    '@type': 'BlogPosting',
+    headline: post.title.en || post.title.ta,
+    description: post.excerpt.en || post.excerpt.ta,
+    image: [
+      `https://masjid-ety.vercel.app${post.image}`
+    ],
+    datePublished: post.date,
+    dateModified: post.date,
+    author: {
+      '@type': 'Person',
+      name: 'Mohamed Shahid'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Rahmanya Ilaingar Mandram',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://masjid-ety.vercel.app/images/general/masjid-emblem.png'
+      }
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://masjid-ety.vercel.app/blog/${post.slug}`
+    }
+  };
+
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
+      <SEO
+        customTitle={titleText}
+        customDescription={descText}
+        image={post.image}
+        imageAlt={t(post.title)}
+        type="article"
+        customCanonical={`https://masjid-ety.vercel.app/blog/${post.slug}`}
+        jsonLd={articleSchema}
+      />
       <div className="container-masjid-narrow space-y-6 sm:space-y-8">
         {/* Back Link */}
         <Link

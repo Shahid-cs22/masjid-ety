@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { Home, Clock, HelpCircle, ArrowLeft } from 'lucide-react';
 import Button from '../components/common/Button';
+import SEO from '../components/common/SEO';
 
 export default function NotFoundPage() {
   const { language } = useLanguage();
 
   return (
     <div className="py-12 sm:py-28 bg-masjid-cream min-h-screen flex items-center justify-center px-3 xs:px-4">
+      <SEO pageKey="notFound" noindex={true} />
       <div className="max-w-md w-full text-center space-y-6 bg-white p-5 xs:p-8 sm:p-10 rounded-2xl shadow-soft border border-masjid-gold/30">
         <div className="w-16 h-16 rounded-full bg-masjid-cream border-2 border-masjid-gold flex items-center justify-center mx-auto text-masjid-green">
           <HelpCircle className="w-8 h-8 text-masjid-gold" />

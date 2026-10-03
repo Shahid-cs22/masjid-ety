@@ -7,6 +7,7 @@ import ContactForm from '../components/contact/ContactForm';
 import Badge from '../components/common/Badge';
 import Card from '../components/common/Card';
 import LeafletMap from '../components/common/LeafletMap';
+import SEO from '../components/common/SEO';
 
 export default function ContactPage() {
   const { t, language } = useLanguage();
@@ -14,6 +15,7 @@ export default function ContactPage() {
 
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
+      <SEO pageKey="contact" />
       <div className="container-masjid space-y-8 sm:space-y-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">

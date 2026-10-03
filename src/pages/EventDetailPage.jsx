@@ -14,6 +14,7 @@ import {
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
+import SEO from '../components/common/SEO';
 
 export default function EventDetailPage() {
   const { slug } = useParams();
@@ -24,6 +25,7 @@ export default function EventDetailPage() {
   if (!event) {
     return (
       <div className="py-20 text-center bg-masjid-cream min-h-screen">
+        <SEO pageKey="notFound" noindex={true} />
         <h2 className="text-2xl font-bold text-masjid-green mb-4">
           {language === 'ta' ? 'நிகழ்வு கிடைக்கவில்லை' : 'Event Not Found'}
         </h2>
@@ -34,11 +36,51 @@ export default function EventDetailPage() {
     );
   }
 
+  const titleText = `${t(event.title)} | ${language === 'ta' ? 'ஈத்தாமொழி பள்ளிவாசல்' : 'Eathamozhi Masjid'}`;
+  const descText = t(event.description);
   const shareText = `${t(event.title)} - ${t(event.dateFormatted)} at Eathamozhi Masjid.`;
   const shareWhatsAppUrl = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + window.location.href)}`;
 
+  const eventSchema = {
+    '@type': 'Event',
+    name: event.title.en || event.title.ta,
+    alternateName: event.title.ta,
+    description: event.description.en || event.description.ta,
+    startDate: event.date,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: 'Eathamozhi Masjid',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Muslim Street',
+        addressLocality: 'Eathamozhi',
+        addressRegion: 'Tamil Nadu',
+        postalCode: '629501',
+        addressCountry: 'IN'
+      }
+    },
+    image: [
+      `https://masjid-ety.vercel.app${event.image}`
+    ],
+    organizer: {
+      '@type': 'Organization',
+      name: 'Rahmanya Ilaingar Mandram',
+      url: 'https://masjid-ety.vercel.app'
+    }
+  };
+
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
+      <SEO
+        customTitle={titleText}
+        customDescription={descText}
+        image={event.image}
+        imageAlt={t(event.title)}
+        customCanonical={`https://masjid-ety.vercel.app/events/${event.slug}`}
+        jsonLd={eventSchema}
+      />
       <div className="container-masjid-narrow space-y-6 sm:space-y-8">
         {/* Back Link */}
         <Link

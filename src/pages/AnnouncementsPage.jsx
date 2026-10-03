@@ -5,12 +5,14 @@ import { announcementsData } from '../data/announcements';
 import { Megaphone, Calendar, ArrowRight } from 'lucide-react';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
+import SEO from '../components/common/SEO';
 
 export default function AnnouncementsPage() {
   const { t, language } = useLanguage();
 
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
+      <SEO pageKey="announcements" />
       <div className="container-masjid-narrow space-y-8 sm:space-y-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">

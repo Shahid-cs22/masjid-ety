@@ -5,12 +5,14 @@ import BankTransferCard from '../components/donation/BankTransferCard';
 import DonationInstructions from '../components/donation/DonationInstructions';
 import Badge from '../components/common/Badge';
 import Card from '../components/common/Card';
+import SEO from '../components/common/SEO';
 
 export default function DonationPage() {
   const { language } = useLanguage();
 
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
+      <SEO pageKey="donate" />
       <div className="container-masjid space-y-8 sm:space-y-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">

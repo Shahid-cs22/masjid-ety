@@ -8,6 +8,7 @@ import MonthlyTimetable from '../components/prayer/MonthlyTimetable';
 import Badge from '../components/common/Badge';
 import Card from '../components/common/Card';
 import { Clock, Calendar, Moon, Sun, ArrowLeft, CalendarDays } from 'lucide-react';
+import SEO from '../components/common/SEO';
 
 export default function PrayerTimesPage() {
   const { language } = useLanguage();
@@ -37,6 +38,7 @@ export default function PrayerTimesPage() {
 
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
+      <SEO pageKey="prayerTimes" />
       <div className="container-masjid space-y-8 sm:space-y-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">

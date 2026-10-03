@@ -2,12 +2,14 @@ import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import GalleryGrid from '../components/gallery/GalleryGrid';
 import Badge from '../components/common/Badge';
+import SEO from '../components/common/SEO';
 
 export default function GalleryPage() {
   const { language } = useLanguage();
 
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
+      <SEO pageKey="gallery" />
       <div className="container-masjid space-y-8 sm:space-y-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
