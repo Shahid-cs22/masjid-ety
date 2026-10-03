@@ -5,7 +5,7 @@ export const eventsData = [
   {
     id: "ramadan-2026",
     slug: "ramadan-spiritual-gatherings-2026",
-    status: "upcoming",
+    status: "past",
     title: {
       ta: "புனித ரமழான் சிறப்பு தராவீஹ் & இஃப்தார் நிகழ்வுகள்",
       en: "Holy Ramadan Special Taraweeh & Iftar Gatherings"
