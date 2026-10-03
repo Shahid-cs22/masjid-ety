@@ -1,0 +1,116 @@
+/* ==========================================================================
+   EATHAMOZHI MASJID — BILINGUAL TYPOGRAPHY SYSTEM
+   1. Tamil: Mukta Malar (7 weights)
+   2. English: IM Fell English SC (Regular 400)
+   3. Arabic: Noto Naskh Arabic (400, 500, 600, 700)
+   4. Kavivanar: Registered only for future use; STRICTLY UNUSED IN CURRENT UI.
+   ========================================================================== */
+
+/* --- TAMIL: Mukta Malar --- */
+@font-face {
+  font-family: 'Mukta Malar';
+  src: url('/fonts/Mukta_Malar/MuktaMalar-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mukta Malar';
+  src: url('/fonts/Mukta_Malar/MuktaMalar-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mukta Malar';
+  src: url('/fonts/Mukta_Malar/MuktaMalar-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mukta Malar';
+  src: url('/fonts/Mukta_Malar/MuktaMalar-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mukta Malar';
+  src: url('/fonts/Mukta_Malar/MuktaMalar-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mukta Malar';
+  src: url('/fonts/Mukta_Malar/MuktaMalar-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mukta Malar';
+  src: url('/fonts/Mukta_Malar/MuktaMalar-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- ENGLISH: IM Fell English SC --- */
+@font-face {
+  font-family: 'IM Fell English SC';
+  src: url('/fonts/IM_Fell_English_SC/IMFellEnglishSC-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- ARABIC: Noto Naskh Arabic --- */
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  src: url('/fonts/Noto_Naskh_Arabic/static/NotoNaskhArabic-Regular.ttf') format('truetype'),
+       url('/fonts/Noto_Naskh_Arabic/NotoNaskhArabic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  src: url('/fonts/Noto_Naskh_Arabic/static/NotoNaskhArabic-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  src: url('/fonts/Noto_Naskh_Arabic/static/NotoNaskhArabic-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  src: url('/fonts/Noto_Naskh_Arabic/static/NotoNaskhArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- KAVIVANAR: Registered only; DO NOT USE IN UI --- */
+@font-face {
+  font-family: 'Kavivanar';
+  src: url('/fonts/Kavivanar/Kavivanar-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

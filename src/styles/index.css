@@ -1,0 +1,191 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #064e3b;
+    --color-primary-light: #065f46;
+    --color-gold: #c59b27;
+    --color-gold-light: #d4af37;
+    --color-cream: #fdfbf7;
+    --color-cream-card: #f9f6ef;
+    --color-dark: #0f172a;
+  }
+
+  /* Language-aware typography rules */
+  html[lang="ta"],
+  html[lang="ta"] body {
+    font-family: 'Mukta Malar', system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang="en"],
+  html[lang="en"] body {
+    font-family: 'IM Fell English SC', Georgia, serif;
+    letter-spacing: 0.02em;
+  }
+
+  body {
+    background-color: #fdfbf7;
+    color: #0f172a;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Intrinsic responsive media containment */
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Direct Arabic Styling */
+  .font-arabic,
+  [lang="ar"],
+  [dir="rtl"] {
+    font-family: 'Noto Naskh Arabic', Amiri, serif !important;
+    letter-spacing: normal;
+  }
+
+  /* Heading typography adaptivity */
+  html[lang="ta"] h1,
+  html[lang="ta"] h2,
+  html[lang="ta"] h3,
+  html[lang="ta"] h4,
+  html[lang="ta"] h5,
+  html[lang="ta"] h6 {
+    font-family: 'Mukta Malar', sans-serif;
+    font-weight: 700;
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] h3,
+  html[lang="en"] h4,
+  html[lang="en"] h5,
+  html[lang="en"] h6 {
+    font-family: 'IM Fell English SC', serif;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Fluid responsive container & UI utilities */
+@layer components {
+  .container-masjid {
+    width: 100%;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(0.75rem, 3.5vw, 2rem);
+    padding-right: clamp(0.75rem, 3.5vw, 2rem);
+  }
+
+  .container-masjid-narrow {
+    width: 100%;
+    max-width: 60rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(0.75rem, 3.5vw, 2rem);
+    padding-right: clamp(0.75rem, 3.5vw, 2rem);
+  }
+
+  /* Fluid Typography Tokens */
+  .text-fluid-h1 {
+    font-size: clamp(1.75rem, 4vw + 0.5rem, 3.75rem);
+    line-height: 1.15;
+  }
+
+  .text-fluid-h2 {
+    font-size: clamp(1.35rem, 2.8vw + 0.4rem, 2.5rem);
+    line-height: 1.25;
+  }
+
+  .text-fluid-h3 {
+    font-size: clamp(1.15rem, 1.8vw + 0.35rem, 1.75rem);
+    line-height: 1.35;
+  }
+
+  .text-fluid-body {
+    font-size: clamp(0.875rem, 0.6vw + 0.75rem, 1.125rem);
+    line-height: 1.6;
+  }
+}
+
+/* Custom UI utilities */
+@layer components {
+  .btn-masjid-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-masjid-green text-white font-medium shadow-soft hover:bg-masjid-green-light transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-masjid-gold focus:ring-offset-2;
+  }
+
+  .btn-masjid-gold {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-masjid-gold text-white font-medium shadow-soft hover:bg-masjid-gold-light hover:shadow-gold-glow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-masjid-green focus:ring-offset-2;
+  }
+
+  .btn-masjid-outline {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-masjid-green text-masjid-green hover:bg-masjid-green hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-masjid-green focus:ring-offset-2;
+  }
+
+  .card-masjid {
+    @apply bg-white border border-masjid-cream-dark/60 rounded-xl shadow-soft hover:shadow-elevated transition-shadow duration-300;
+  }
+
+  .badge-gold {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-masjid-gold-subtle text-masjid-gold-dark border border-masjid-gold/30;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet Islamic Map Styling & Popup Overrides */
+.leaflet-container {
+  font-family: inherit !important;
+  z-index: 10 !important;
+  max-width: 100% !important;
+}
+
+.masjid-custom-popup .leaflet-popup-content-wrapper {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 2px solid rgba(197, 155, 39, 0.4);
+  box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.15);
+  padding: 2px;
+  max-width: calc(100vw - 2.5rem);
+}
+
+.masjid-custom-popup .leaflet-popup-tip {
+  background: #ffffff;
+  border: 2px solid rgba(197, 155, 39, 0.4);
+  border-top: none;
+  border-left: none;
+}
+
+.masjid-custom-popup .leaflet-popup-content {
+  margin: 10px 12px;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+.masjid-custom-popup .leaflet-popup-close-button {
+  color: #064e3b !important;
+  padding: 6px !important;
+}
