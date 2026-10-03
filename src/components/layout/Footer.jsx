@@ -113,7 +113,7 @@ export default function Footer() {
                   className="flex items-center gap-2 text-masjid-gold-light font-semibold hover:underline"
                 >
                   <HeartHandshake className="w-4 h-4 text-masjid-gold shrink-0" />
-                  <span>{language === 'ta' ? 'ஜனாஸா நில நிதி உதவி' : 'Janazah Land Support'}</span>
+                  <span>{language === 'ta' ? ' நில நிதி உதவி' : ' Land Support'}</span>
                 </Link>
               </li>
               <li>
