@@ -47,11 +47,11 @@ export const seoPages = {
     canonicalPath: "/",
     ta: {
       title: "ஈத்தாமொழி பள்ளிவாசல் | Eathamozhi Masjid",
-      description: "ஈத்தாமொழி பள்ளிவாசலின் அதிகாரப்பூர்வ தகவல் இணையதளம். தொழுகை நேரங்கள், நிகழ்வுகள், செயல்பாடுகள், அறிவிப்புகள், நிர்வாகம், நன்கொடை மற்றும் தொடர்பு தகவல்களை அறியலாம்."
+      description: "ஈத்தாமொழி ரஹ்மானியா இளைஞர் மன்றத்தின் அதிகாரப்பூர்வ இணையதளம். தொழுகை நேரங்கள், நிகழ்வுகள், செயல்பாடுகள், அறிவிப்புகள், நிர்வாகம், நன்கொடை மற்றும் தொடர்பு தகவல்களை அறியலாம்."
     },
     en: {
       title: "Eathamozhi Masjid | ஈத்தாமொழி பள்ளிவாசல்",
-      description: "Official informational website of Eathamozhi Masjid. View prayer times, events, activities, announcements, administration, donation information, location, and contact details."
+      description: "Official Website of Eathamozhi Rahmanya Ilaingar Mandram. View prayer times, events, activities, announcements, administration, donation information, location, and contact details."
     }
   },
   about: {
