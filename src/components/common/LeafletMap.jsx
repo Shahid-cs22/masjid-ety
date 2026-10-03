@@ -6,6 +6,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { siteConfig, siteLocation } from '../../data/site';
 import { getCartoTileConfig } from '../../lib/carto';
 import { Navigation, MapPin, ExternalLink, AlertTriangle } from 'lucide-react';
+import MapOverlay, { MapRecenterControl } from './MapOverlay';
 
 // Configure standard Leaflet icon assets as fallback
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
@@ -122,7 +123,7 @@ export default function LeafletMap({ heightClass = "h-[260px] xs:h-[320px] sm:h-
     <MapErrorBoundary fallback={fallbackUi}>
       <div className="w-full space-y-4">
         {/* Leaflet Map Interactive Container */}
-        <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden shadow-elevated border-2 border-masjid-cream-dark z-0`}>
+        <div className={`masjid-map-wrapper relative w-full ${heightClass} rounded-2xl overflow-hidden shadow-elevated border-2 border-masjid-cream-dark z-0`}>
           <MapContainer
             center={position}
             zoom={zoomLevel}
@@ -140,6 +141,9 @@ export default function LeafletMap({ heightClass = "h-[260px] xs:h-[320px] sm:h-
 
             {/* Custom Zoom Control in Top-Right */}
             <ZoomControl position="topright" />
+
+            {/* Recenter Control */}
+            <MapRecenterControl position={position} zoomLevel={zoomLevel} />
 
             {/* Masjid Marker at exactly [8.1201004, 77.3848515] */}
             <Marker position={position} icon={createMasjidIcon()}>
@@ -169,6 +173,9 @@ export default function LeafletMap({ heightClass = "h-[260px] xs:h-[320px] sm:h-
               </Popup>
             </Marker>
           </MapContainer>
+
+          {/* Floating Map UI Bubbles Overlay */}
+          <MapOverlay directionsUrl={contact.directionsUrl} />
         </div>
 
         {/* Get Directions Button below Map */}

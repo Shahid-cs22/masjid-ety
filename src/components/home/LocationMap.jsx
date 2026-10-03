@@ -8,6 +8,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { getCartoTileConfig } from '../../lib/carto';
 import Card from '../common/Card';
 import Badge from '../common/Badge';
+import MapOverlay, { MapRecenterControl } from '../common/MapOverlay';
 
 // Leaflet default asset fallback configuration
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
@@ -211,7 +212,7 @@ export default function LocationMap() {
             <MapErrorBoundary fallback={fallbackUi}>
               <div className="w-full space-y-4">
                 {/* Responsive Map Container (Mobile: 260-320px, Tablet: 400px, Desktop: 460px) */}
-                <div className="relative w-full h-[260px] xs:h-[320px] sm:h-[400px] lg:h-[460px] rounded-2xl overflow-hidden shadow-elevated border-2 border-masjid-cream-dark z-0">
+                <div className="masjid-map-wrapper relative w-full h-[260px] xs:h-[320px] sm:h-[400px] lg:h-[460px] rounded-2xl overflow-hidden shadow-elevated border-2 border-masjid-cream-dark z-0">
                   <MapContainer
                     center={position}
                     zoom={zoomLevel}
@@ -229,6 +230,9 @@ export default function LocationMap() {
 
                     {/* Custom Zoom Controls */}
                     <ZoomControl position="topright" />
+
+                    {/* Recenter Control */}
+                    <MapRecenterControl position={position} zoomLevel={zoomLevel} />
 
                     {/* Masjid Marker positioned at exactly [8.1201004, 77.3848515] */}
                     <Marker position={position} icon={createMasjidIcon()}>
@@ -258,6 +262,9 @@ export default function LocationMap() {
                       </Popup>
                     </Marker>
                   </MapContainer>
+
+                  {/* Floating Map UI Bubbles Overlay */}
+                  <MapOverlay directionsUrl={contact.directionsUrl} />
                 </div>
 
                 {/* Get Directions Action Bar below Map */}
