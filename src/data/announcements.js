@@ -9,14 +9,14 @@ export const announcementsData = [
     active: true,
     category: { ta: "ஜனாஸா நிலம்", en: "Land Acquisition" },
     title: {
-      ta: "முக்கிய வேண்டுகோள்: ஜனாஸா அடக்கஸ்தல நிலம் வாங்க நிதி உதவி",
-      en: "Urgent Appeal: Contribution for Jamath Janazah Burial Ground"
+      ta: "முக்கிய வேண்டுகோள்: கழிவறை மற்றும் பராமரிப்பு பணி நிதி உதவி",
+      en: "Urgent Appeal: Contribution for Jummah Masjid Restroom & Maintenance Fund"
     },
     date: "2026-03-01",
     dateFormatted: { ta: "01 மார்ச் 2026", en: "01 March 2026" },
     message: {
-      ta: "அஸ்ஸலாமு அலைக்கும் வரஹ்மத்துல்லாஹி வபரகாத்துஹு. நமது ஈத்தாமொழி ஜமாத்திற்கு தேவையான ஜனாஸா அடக்கம் செய்யும் கபர்ஸ்தான் நிலம் வாங்குவதற்கு போதிய நிதி திரட்டப்பட்டு வருகிறது. உள்நாடு மற்றும் வெளிநாடுகளில் வாழும் ஜமாத் சொந்தங்கள் தாராளமாக நன்கொடை வழங்கி உதவ அன்புடன் வேண்டுகிறோம்.",
-      en: "Assalamu Alaikum wa Rahmatullahi wa Barakatuh. Funds are urgently being mobilized to purchase a dedicated burial ground (Kabristan) for our Eathamozhi Jamath. We earnestly invite community members in India and abroad to contribute generously to this Sadaqah Jariyah endeavor."
+      ta: "அஸ்ஸலாமு அலைக்கும் வரஹ்மத்துல்லாஹி வபரகாத்துஹு. நமது ஈத்தாமொழி ஜமாத்திற்கு தேவையான கழிவறை மற்றும் பராமரிப்பு பணி போதிய நிதி திரட்டப்பட்டு வருகிறது. உள்நாடு மற்றும் வெளிநாடுகளில் வாழும் ஜமாத் சொந்தங்கள் தாராளமாக நன்கொடை வழங்கி உதவ அன்புடன் வேண்டுகிறோம்.",
+      en: "Assalamu Alaikum wa Rahmatullahi wa Barakatuh. Funds are urgently being mobilized to  for our Eathamozhi Jamath. We earnestly invite community members in India and abroad to contribute generously to this Sadaqah Jariyah endeavor."
     },
     actionLink: "/donate",
     actionLabel: { ta: "நிதி வழங்க", en: "Contribute Now" }

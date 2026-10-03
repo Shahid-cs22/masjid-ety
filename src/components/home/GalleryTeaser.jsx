@@ -32,7 +32,7 @@ export default function GalleryTeaser() {
           </Button>
         </div>
 
-        <GalleryGrid limit={3} />
+        <GalleryGrid limit={4} />
       </div>
     </section>
   );

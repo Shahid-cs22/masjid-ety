@@ -80,7 +80,7 @@ export default function AboutTeaser() {
 
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed text-justify">
               {language === 'ta'
-                ? 'ரஹ்மானியா இளைஞர் மன்றம் என்பது கன்னியாகுமரி மாவட்டத்தின் ஈத்தாமொழி ஊரின் இளம் தலைமுறையினரால் ஒன்றிணைந்து உருவாக்கப்பட்ட ஒரு சிறந்த சமூக-ஆன்மீக அமைப்பாகும். சமூக விழிப்புணர்வு நிகழ்ச்சிகள், இளைஞர் மேம்பாட்டு முயற்சிகள், பொதுநலச் செயல்பாடுகள் மற்றும் அவசர கால இரத்ததான சேவைகள் மூலம் ஊரின் சமூக சூழலை செழுமைப்படுத்தி வருகிறோம்.'
+                ? 'ரஹ்மானியா இளைஞர் மன்றம் என்பது கன்னியாகுமரி மாவட்டத்தின் ஈத்தாமொழி ஊரின் இளம் தலைமுறையினரால் ஒன்றிணைந்து உருவாக்கப்பட்ட ஒரு சிறந்த சமூக அமைப்பாகும். சமூக விழிப்புணர்வு நிகழ்ச்சிகள், இளைஞர் மேம்பாட்டு முயற்சிகள், பொதுநலச் செயல்பாடுகள் மற்றும் அவசர கால இரத்ததான சேவைகள் மூலம் ஊரின் சமூக சூழலை செழுமைப்படுத்தி வருகிறோம்.'
                 : 'Rahmanya Ilaingar Mandram is a dedicated community and spiritual organization founded by the vibrant younger generation of Eathamozhi in Kanyakumari District. Through social awareness, educational advancement, charitable relief, and a 24/7 emergency blood donation network, we continuously strive for communal harmony and upliftment.'}
             </p>
 

@@ -16,7 +16,7 @@ export const galleryItems = [
     category: "eid",
     src: "/images/gallery/fitr26-pic2.jpeg",
     title: {
-      ta: "ஈதுல் ஃபித்ர் பெருநாள் ஜமாத்",
+      ta: "ஈதுல் ஃபித்ர் பெருநாள் தொழுகை",
       en: "Eid-ul-Fitr Congregation"
     },
     caption: {
@@ -30,12 +30,12 @@ export const galleryItems = [
     category: "eid",
     src: "/images/gallery/adha-20253.jpg",
     title: {
-      ta: "ஹஜ்ஜுப் பெருநாள் தொழுகை அணிவகுப்பு",
-      en: "Eid-ul-Adha Prayer Rows"
+      ta: "முதல் மதிப்பெண் எடுத்த மாணவர்கள்",
+      en: "Students who secured top marks in the 10th and 12th standard examinations."
     },
     caption: {
-      ta: "அணிவகுத்து நின்ற ஜமாத் பெருமக்கள் மற்றும் இளைஞர்களின் சிறப்பான தொழுகை காட்சி.",
-      en: "Orderly congregational rows during Eid-ul-Adha morning prayer."
+      ta: "10 & 12 வகுப்பு முதல் மதிப்பெண் எடுத்த மாணவர்கள்க்கு பள்ளிவாசலில் நடைபெற்ற சிறப்பு பாராட்டு விழா.",
+      en: "Special recognition ceremony for students who secured top marks in the 10th and 12th standard examinations."
     },
     year: "2025"
   },
@@ -72,12 +72,12 @@ export const galleryItems = [
     category: "ramadan",
     src: "/images/events/fitr26-pic1.jpeg",
     title: {
-      ta: "ரமழான் மாதாந்திர ஆன்மீக அமர்வு",
-      en: "Ramadan Spiritual Gathering"
+      ta: "ஈதுல் ஃஅதா 2026 குழு புகைப்படம்",
+      en: "Group pic Eid-ul-Adha 2026"
     },
     caption: {
-      ta: "பள்ளிவாசலில் இஃப்தாருக்கு முன் தலைமை இமாமின் மார்க்க சொற்பொழிவு.",
-      en: "Pre-Iftar spiritual discourse led by the Chief Imam at the prayer hall."
+      ta: " ஈத்தாமொழி ஜும்மா பள்ளிவாசல் சமூக உறுப்பினர்கள் மற்றும் ரஹ்மானியா இளைஞர் மன்றம் தன்னார்வலர்களின் ஈதுல் ஃஅதா 2026 குழு புகைப்படம்.",
+      en: "Eid al Adha 2026 group photo of Eathamozhi Jumma Masjid congregation members and Rahmanya Youth Association volunteers."
     },
     year: "2026"
   },
