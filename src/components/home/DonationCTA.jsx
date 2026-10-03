@@ -27,12 +27,12 @@ export default function DonationCTA() {
             <h2 className="text-2xl sm:text-4xl font-bold leading-tight text-white">
               {language === 'ta' ? (
                 <>
-                  <span>ஜனாஸா அடக்கஸ்தல நிலம் வாங்க</span>
+                  <span>பள்ளிவாசல் பராமரிப்புப் பணிக்காக</span>
                   <span className="block mt-1 text-masjid-gold-light">உங்களது அன்பான நன்மையை வழங்குங்கள்</span>
                 </>
               ) : (
                 <>
-                  <span>Support the Janazah Burial Land Fund</span>
+                  <span>Support the Jummah Masjid Maintenance Fund</span>
                   <span className="block mt-1 text-masjid-gold-light">A Noble Sadaqah Jariyah for the Hereafter</span>
                 </>
               )}
@@ -40,8 +40,8 @@ export default function DonationCTA() {
 
             <p className="text-xs sm:text-base text-white/85 leading-relaxed max-w-xl">
               {language === 'ta'
-                ? 'அஸ்ஸலாமு அலைக்கும். நமது ஈத்தாமொழி ஜமாத்திற்கு தேவையான ஜனாஸா அடக்கம் செய்யும் கபர்ஸ்தான் இடம் வாங்க தாராளமாக நிதி உதவி செய்யுமாறு பணிவுடன் கேட்டுக்கொள்கிறோம்.'
-                : 'We earnestly appeal to community members and well-wishers to support acquiring dedicated burial ground for our Jamath. Every contribution continues as ongoing charity.'}
+                ? 'அஸ்ஸலாமு அலைக்கும். நமது ஈத்தாமொழி ஜமாத்திற்குட்பட்ட பள்ளிவாசல் பராமரிப்பு பணிகள் மற்றும் கழிவறை வசதிகளை மேம்படுத்துவதற்காக தாராளமாக நிதி உதவி செய்யுமாறு பணிவுடன் கேட்டுக்கொள்கிறோம். '
+                : 'Assalamu Alaikum. We earnestly appeal to our Eathamozhi Jamath community members to contribute generously towards the Jummah Masjid maintenance fund and restroom facility upgrades.'}
             </p>
 
             <div className="pt-2">
