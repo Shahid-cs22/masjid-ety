@@ -33,12 +33,12 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-masjid-green-deep text-white border-t-2 border-masjid-gold/40 pt-12 sm:pt-14 pb-24 xl:pb-12">
+    <footer className="bg-masjid-green-deep text-white border-t-2 border-masjid-gold/40 pt-12 sm:pt-14 pb-24 min-[1380px]:pb-12 w-full min-w-0">
       <div className="container-masjid">
         {/* Top Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-12 border-b border-white/10 w-full min-w-0">
           {/* Col 1: Masjid Intro */}
-          <div className="space-y-4">
+          <div className="space-y-4 min-w-0 w-full">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-masjid-cream p-1.5 shadow-soft border-2 border-masjid-gold flex items-center justify-center shrink-0">
                 <img
@@ -48,7 +48,7 @@ export default function Footer() {
                   onError={(e) => { e.target.style.display = 'none'; }}
                 />
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <h3 className="font-bold text-lg text-masjid-gold-light leading-snug">
                   {t(siteConfig.name)}
                 </h3>
@@ -62,7 +62,7 @@ export default function Footer() {
               بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
             </p>
 
-            <p className="text-xs sm:text-sm text-white/80 leading-relaxed text-justify">
+            <p className="text-xs sm:text-sm text-white/80 leading-relaxed text-left sm:text-justify text-wrap-safe">
               {language === 'ta'
                 ? 'கன்னியாகுமரி மாவட்டம் ஈத்தாமொழி முஸ்லிம் ஜமாத் மற்றும் ரஹ்மானியா இளைஞர் மன்றத்தின் வழிகாட்டுதலில் இயங்கும் உன்னத சமூக ஆன்மீக மையம்.'
                 : 'A dedicated spiritual and community center operating under Eathamozhi Muslim Jamath & Rahmanya Ilaingar Mandram, Kanyakumari District.'}
@@ -74,13 +74,13 @@ export default function Footer() {
           </div>
 
           {/* Col 2: Navigation Links */}
-          <div>
+          <div className="min-w-0 w-full">
             <h4 className="font-bold text-sm text-masjid-gold-light uppercase tracking-wider mb-4 border-l-2 border-masjid-gold pl-2">
               {language === 'ta' ? 'இணைப்புகள்' : 'Quick Links'}
             </h4>
             <ul className="space-y-2 text-sm">
               {navigationLinks.slice(0, 6).map((item) => (
-                <li key={item.path}>
+                <li key={item.path} className="min-w-0">
                   <Link
                     to={item.path}
                     className="text-white/75 hover:text-masjid-gold-light hover:translate-x-1 inline-block transition-transform duration-200"
@@ -93,7 +93,7 @@ export default function Footer() {
           </div>
 
           {/* Col 3: Key Initiatives & Donation */}
-          <div>
+          <div className="min-w-0 w-full">
             <h4 className="font-bold text-sm text-masjid-gold-light uppercase tracking-wider mb-4 border-l-2 border-masjid-gold pl-2">
               {language === 'ta' ? 'முக்கிய பணிகள்' : 'Initiatives & Support'}
             </h4>
@@ -147,14 +147,14 @@ export default function Footer() {
           </div>
 
           {/* Col 4: Contact & Social */}
-          <div className="space-y-4">
+          <div className="space-y-4 min-w-0 w-full">
             <h4 className="font-bold text-sm text-masjid-gold-light uppercase tracking-wider mb-4 border-l-2 border-masjid-gold pl-2">
               {language === 'ta' ? 'தொடர்புக்கு' : 'Contact & Address'}
             </h4>
             <div className="space-y-2.5 text-xs sm:text-sm text-white/80">
               <p className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-masjid-gold shrink-0 mt-0.5" />
-                <span>{t(siteConfig.contact.address)}</span>
+                <span className="text-wrap-safe">{t(siteConfig.contact.address)}</span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-masjid-gold shrink-0" />
@@ -164,7 +164,7 @@ export default function Footer() {
               </p>
               <p className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-masjid-gold shrink-0 mt-0.5" />
-                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-masjid-gold-light break-all">
+                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-masjid-gold-light break-all text-wrap-safe">
                   {siteConfig.contact.email}
                 </a>
               </p>
@@ -197,11 +197,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-3 text-center sm:text-left">
-          <p>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-3 text-center sm:text-left w-full min-w-0">
+          <p className="min-w-0 max-w-full">
             &copy; {currentYear} {t(siteConfig.shortName)} &amp; {t(siteConfig.organization)}. All Rights Reserved.
           </p>
-          <p className="flex items-center gap-2">
+          <p className="flex items-center gap-2 flex-wrap justify-center sm:justify-end min-w-0">
             <span>{language === 'ta' ? 'ஈத்தாமொழி ஜமாத் தகவல் தளம்' : 'Eathamozhi Community Portal'}</span>
             <span className="text-masjid-gold">✦</span>
             <Link to="/contact" className="hover:text-masjid-gold-light underline">

@@ -11,14 +11,14 @@ export default function DonationCTA() {
   const { upi, bankTransfer } = donationConfig;
 
   return (
-    <section className="py-16 sm:py-20 bg-gradient-to-r from-masjid-green-deep via-masjid-green to-masjid-green-light text-white relative overflow-hidden">
+    <section className="py-16 sm:py-20 bg-gradient-to-r from-masjid-green-deep via-masjid-green to-masjid-green-light text-white relative overflow-hidden w-full min-w-0">
       {/* Background Ornament */}
-      <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 skew-x-12 pointer-events-none" />
+      <div data-responsive-intentional-overflow="decorative" className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 skew-x-12 pointer-events-none" />
 
       <div className="relative container-masjid">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full min-w-0">
           {/* Left Text */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-4 w-full min-w-0">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-masjid-gold text-masjid-green-deep text-xs font-bold uppercase tracking-wider">
               <HeartHandshake className="w-3.5 h-3.5" />
               <span>{language === 'ta' ? 'அவசர நிதி வேண்டுகோள்' : 'Urgent Appeal'}</span>
@@ -59,7 +59,7 @@ export default function DonationCTA() {
           </div>
 
           {/* Right Quick Info Box */}
-          <div className="lg:col-span-5 bg-white/10 backdrop-blur-md p-4 sm:p-7 rounded-2xl border border-masjid-gold/40 space-y-4">
+          <div className="lg:col-span-5 bg-white/10 backdrop-blur-md p-4 sm:p-7 rounded-2xl border border-masjid-gold/40 space-y-4 w-full min-w-0">
             <h3 className="font-bold text-base text-masjid-gold-light">
               {language === 'ta' ? 'உடனடி UPI & வங்கி விவரங்கள்' : 'Quick Contribution Details'}
             </h3>

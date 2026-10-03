@@ -58,8 +58,8 @@ export default function AboutPage() {
 
         {/* Narrative & History */}
         <Card className="p-4 xs:p-6 sm:p-10 bg-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center w-full min-w-0">
+            <div className="lg:col-span-7 space-y-4 w-full min-w-0">
               <h2 className="text-xl xs:text-2xl sm:text-3xl font-bold text-masjid-green">
                 {language === 'ta' ? 'ஊரும் அமைப்பும் — ஒரு வரலாற்றுப் பார்வை' : 'History & Community Heritage'}
               </h2>
@@ -88,7 +88,7 @@ export default function AboutPage() {
         </Card>
 
         {/* Vision & Mission */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 w-full min-w-0">
           {/* Vision */}
           <Card className="p-4 xs:p-6 sm:p-8 border-t-4 border-masjid-gold bg-white">
             <div className="flex items-center gap-3 mb-4">
@@ -163,7 +163,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full min-w-0">
             {facilities.map((fac, idx) => (
               <Card key={idx} className="p-4 xs:p-6 bg-white">
                 <Building className="w-6 h-6 text-masjid-gold mb-3" />

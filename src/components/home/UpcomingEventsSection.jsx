@@ -11,8 +11,8 @@ export default function UpcomingEventsSection() {
   const { t, language } = useLanguage();
 
   return (
-    <section className="py-16 sm:py-20 bg-masjid-cream">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-20 bg-masjid-cream w-full min-w-0">
+      <div className="container-masjid">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-10 gap-4">
           <div>
             <Badge variant="gold" className="mb-2">
@@ -34,7 +34,7 @@ export default function UpcomingEventsSection() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full min-w-0">
           {eventsData.slice(0, 3).map((event) => (
             <Card key={event.id} className="flex flex-col h-full bg-white">
               {/* Event Image */}
@@ -51,16 +51,16 @@ export default function UpcomingEventsSection() {
               </div>
 
               {/* Event Details */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-3 text-xs text-slate-500">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-masjid-gold" />
+              <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4 min-w-0">
+                <div className="space-y-2 min-w-0">
+                  <div className="flex items-center gap-2 xs:gap-3 text-xs text-slate-500 flex-wrap min-w-0">
+                    <span className="inline-flex items-center gap-1 shrink-0">
+                      <Clock className="w-3.5 h-3.5 text-masjid-gold shrink-0" />
                       <span>{event.time}</span>
                     </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-masjid-gold" />
-                      <span className="truncate">{t(event.location)}</span>
+                    <span className="inline-flex items-center gap-1 min-w-0 max-w-full">
+                      <MapPin className="w-3.5 h-3.5 text-masjid-gold shrink-0" />
+                      <span className="break-words min-w-0">{t(event.location)}</span>
                     </span>
                   </div>
 

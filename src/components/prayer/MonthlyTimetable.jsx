@@ -16,7 +16,7 @@ export default function MonthlyTimetable() {
           <span>{language === 'ta' ? 'தொழுகை நேரக் கணக்கீட்டு முறைகள்' : 'Astronomical Calculation Standards'}</span>
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm w-full min-w-0">
           <div className="p-3 xs:p-4 rounded-xl bg-masjid-cream border border-masjid-cream-dark">
             <span className="font-bold text-masjid-green block mb-1">
               {language === 'ta' ? 'அமைவிடம் (Coordinates)' : 'Geographic Coordinates'}

@@ -157,17 +157,17 @@ export default function PrayerTimesCard({
       </div>
 
       {/* Date Badges (Gregorian & Hijri) */}
-      <div className="flex items-center gap-2 flex-wrap mb-4">
+      <div className="flex items-center gap-2 flex-wrap mb-4 min-w-0 w-full">
         {hijriDate && (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-masjid-green/10 text-masjid-green text-xs font-semibold">
-            <Calendar className="w-3.5 h-3.5 text-masjid-gold" />
-            <span>{hijriDate.day} {hijriDate.month.en} {hijriDate.year} AH</span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-masjid-green/10 text-masjid-green text-xs font-semibold max-w-full">
+            <Calendar className="w-3.5 h-3.5 text-masjid-gold shrink-0" />
+            <span className="break-words min-w-0">{hijriDate.day} {hijriDate.month.en} {hijriDate.year} AH</span>
           </span>
         )}
         {gregorianDate && (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">
-            <CalendarDays className="w-3.5 h-3.5 text-slate-500" />
-            <span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium max-w-full">
+            <CalendarDays className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+            <span className="break-words min-w-0">
               {gregorianDate.weekday?.en}, {gregorianDate.day} {gregorianDate.month?.en} {gregorianDate.year}
             </span>
           </span>
@@ -261,13 +261,13 @@ export default function PrayerTimesCard({
       )}
 
       {/* Friday Jumu'ah Notice Bar */}
-      <div className="mt-5 p-3.5 rounded-xl bg-masjid-gold/10 border border-masjid-gold/30 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs gap-2">
-        <div className="flex items-center gap-2">
+      <div className="mt-5 p-3.5 rounded-xl bg-masjid-gold/10 border border-masjid-gold/30 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs gap-2 w-full min-w-0">
+        <div className="flex items-center gap-2 flex-wrap min-w-0">
           <Clock className="w-4 h-4 text-masjid-gold-dark shrink-0" />
           <span className="font-bold text-masjid-green">
             {language === 'ta' ? 'புனித ஜும்மா தொழுகை:' : 'Friday Jumu\'ah Congregation:'}
           </span>
-          <span className="text-slate-700">
+          <span className="text-slate-700 text-wrap-safe">
             {language === 'ta'
               ? 'பயான்: 12:45 PM | குத்பா: 01:15 PM | தொழுகை: 01:30 PM'
               : 'Bayan: 12:45 PM | Khutbah: 01:15 PM | Salah: 01:30 PM'}

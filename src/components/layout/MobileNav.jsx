@@ -26,7 +26,7 @@ export default function MobileNav({ isOpen, onClose }) {
       {/* Slide-over Drawer Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity xl:hidden"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity min-[1380px]:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -34,7 +34,8 @@ export default function MobileNav({ isOpen, onClose }) {
 
       {/* Slide-over Drawer Content */}
       <aside
-        className={`fixed top-0 right-0 z-50 w-[85vw] max-w-xs h-full bg-masjid-green text-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out xl:hidden ${
+        data-responsive-offcanvas={isOpen ? 'open' : 'closed'}
+        className={`fixed top-0 right-0 z-50 w-[min(85vw,20rem)] max-w-xs h-full bg-masjid-green text-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out min-[1380px]:hidden ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         aria-label="Mobile Menu"
@@ -134,7 +135,7 @@ export default function MobileNav({ isOpen, onClose }) {
 
       {/* Fixed Bottom Mobile Bar for Quick Access */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-gray-200 py-1 px-1 xs:px-3 flex items-center justify-around shadow-lg xl:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-gray-200 py-1 px-1 xs:px-3 flex items-center justify-around shadow-lg min-[1380px]:hidden w-full max-w-full min-w-0"
         aria-label="Mobile Bottom Bar"
       >
         <Link

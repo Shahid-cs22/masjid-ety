@@ -69,7 +69,7 @@ export default function EventsPage() {
         </div>
 
         {/* Events Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full min-w-0">
           {filteredEvents.map((event) => (
             <Card key={event.id} className="flex flex-col h-full bg-white">
               {/* Image banner */}
@@ -92,16 +92,16 @@ export default function EventsPage() {
               </div>
 
               {/* Body */}
-              <div className="p-4 xs:p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3 text-xs text-slate-500">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-masjid-gold" />
+              <div className="p-4 xs:p-6 flex-1 flex flex-col justify-between space-y-4 min-w-0">
+                <div className="space-y-3 min-w-0">
+                  <div className="flex items-center gap-2 xs:gap-3 text-xs text-slate-500 flex-wrap min-w-0">
+                    <span className="inline-flex items-center gap-1 shrink-0">
+                      <Clock className="w-3.5 h-3.5 text-masjid-gold shrink-0" />
                       <span>{event.time}</span>
                     </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-masjid-gold" />
-                      <span className="truncate">{t(event.location)}</span>
+                    <span className="inline-flex items-center gap-1 min-w-0 max-w-full">
+                      <MapPin className="w-3.5 h-3.5 text-masjid-gold shrink-0" />
+                      <span className="break-words min-w-0">{t(event.location)}</span>
                     </span>
                   </div>
 

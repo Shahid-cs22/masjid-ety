@@ -20,7 +20,7 @@ export default function Card({
 
   return (
     <div
-      className={`rounded-2xl overflow-hidden ${variants[variant] || variants.default} ${hoverClass} ${className}`}
+      className={`min-w-0 max-w-full rounded-2xl overflow-hidden ${variants[variant] || variants.default} ${hoverClass} ${className}`}
       {...props}
     >
       {children}

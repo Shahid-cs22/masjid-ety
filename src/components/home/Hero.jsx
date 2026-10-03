@@ -82,8 +82,8 @@ export default function Hero() {
 
           {/* Quick Location Badge */}
           <div className="pt-4 xs:pt-6 flex items-center justify-center gap-2 text-xs text-white/70 text-center max-w-full">
-            <MapPin className="w-3.5 h-3.5 text-masjid-gold shrink-0" />
-            <span className="truncate max-w-[240px] xs:max-w-none">{t(siteConfig.contact.address)}</span>
+            <MapPin className="w-3.5 h-3.5 text-masjid-gold shrink-0 mt-0.5" />
+            <span className="text-wrap-safe break-words">{t(siteConfig.contact.address)}</span>
           </div>
         </div>
       </div>

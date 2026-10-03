@@ -15,6 +15,32 @@
     --color-dark: #0f172a;
   }
 
+  /* Universal Box-Sizing & Viewport Boundary */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-width: 0;
+    overflow-x: clip;
+    background-color: #fdfbf7;
+    color: #0f172a;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
   /* Language-aware typography rules */
   html[lang="ta"],
   html[lang="ta"] body {
@@ -27,12 +53,15 @@
     letter-spacing: 0.02em;
   }
 
-  body {
-    background-color: #fdfbf7;
-    color: #0f172a;
-    min-height: 100vh;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
+  /* Heading and body natural text wrapping without aggressive span/a breaking */
+  h1, h2, h3, h4, h5, h6, p {
+    overflow-wrap: break-word;
+  }
+
+  /* Targeted safe text wrapping for variable-length content (addresses, emails, long titles) */
+  .text-wrap-safe {
+    overflow-wrap: anywhere;
+    word-break: normal;
   }
 
   /* Intrinsic responsive media containment */
@@ -46,6 +75,7 @@
   object {
     display: block;
     max-width: 100%;
+    height: auto;
   }
 
   /* Direct Arabic Styling */
@@ -83,19 +113,19 @@
   .container-masjid {
     width: 100%;
     max-width: 80rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: clamp(0.75rem, 3.5vw, 2rem);
-    padding-right: clamp(0.75rem, 3.5vw, 2rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3.5vw, 2.5rem);
+    box-sizing: border-box;
+    min-width: 0;
   }
 
   .container-masjid-narrow {
     width: 100%;
     max-width: 60rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: clamp(0.75rem, 3.5vw, 2rem);
-    padding-right: clamp(0.75rem, 3.5vw, 2rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3.5vw, 2.5rem);
+    box-sizing: border-box;
+    min-width: 0;
   }
 
   /* Fluid Typography Tokens */
@@ -163,13 +193,20 @@
   max-width: 100% !important;
 }
 
+.masjid-map-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .masjid-custom-popup .leaflet-popup-content-wrapper {
   background: #ffffff;
   border-radius: 14px;
   border: 2px solid rgba(197, 155, 39, 0.4);
   box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.15);
   padding: 2px;
-  max-width: calc(100vw - 2.5rem);
+  max-width: min(calc(100% - 1rem), 260px);
 }
 
 .masjid-custom-popup .leaflet-popup-tip {

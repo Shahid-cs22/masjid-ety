@@ -42,7 +42,7 @@ export default function DonationPage() {
         </div>
 
         {/* Financial Action Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start w-full min-w-0">
           {/* UPI & QR Code */}
           <UpiCard />
 

@@ -121,9 +121,9 @@ export default function LeafletMap({ heightClass = "h-[260px] xs:h-[320px] sm:h-
 
   return (
     <MapErrorBoundary fallback={fallbackUi}>
-      <div className="w-full space-y-4">
+      <div className="w-full space-y-4 min-w-0">
         {/* Leaflet Map Interactive Container */}
-        <div className={`masjid-map-wrapper relative w-full ${heightClass} rounded-2xl overflow-hidden shadow-elevated border-2 border-masjid-cream-dark z-0`}>
+        <div data-responsive-intentional-overflow="map-wrapper" className={`masjid-map-wrapper relative w-full ${heightClass} rounded-2xl overflow-hidden shadow-elevated border-2 border-masjid-cream-dark z-0 max-w-full min-w-0`}>
           <MapContainer
             center={position}
             zoom={zoomLevel}

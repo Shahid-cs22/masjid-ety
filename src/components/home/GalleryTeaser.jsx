@@ -9,8 +9,8 @@ export default function GalleryTeaser() {
   const { language } = useLanguage();
 
   return (
-    <section className="py-16 sm:py-20 bg-masjid-cream">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-20 bg-masjid-cream w-full min-w-0">
+      <div className="container-masjid">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-10 gap-4">
           <div>
             <Badge variant="gold" className="mb-2">

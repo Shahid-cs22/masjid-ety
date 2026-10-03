@@ -34,7 +34,7 @@ export default function AdministrationPage() {
         {/* Featured Chief Imam Profile */}
         {imam && (
           <Card className="p-4 xs:p-6 sm:p-10 bg-white border-2 border-masjid-gold/40">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center w-full min-w-0">
               <div className="md:col-span-4 flex justify-center">
                 <div className="w-44 h-44 xs:w-52 xs:h-52 sm:w-64 sm:h-64 rounded-2xl overflow-hidden border-4 border-masjid-gold shadow-elevated bg-gray-100 max-w-full">
                   <img
@@ -82,7 +82,7 @@ export default function AdministrationPage() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 w-full min-w-0">
             {committee.map((member) => (
               <Card key={member.id} className="p-4 xs:p-6 text-center bg-white flex flex-col justify-between">
                 <div className="space-y-3 flex flex-col items-center">
@@ -126,7 +126,7 @@ export default function AdministrationPage() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full min-w-0">
             {administrationDepartments.map((dept, idx) => (
               <Card key={idx} className="p-4 xs:p-6 bg-white border border-masjid-cream-dark">
                 <ShieldCheck className="w-6 h-6 text-masjid-green mb-3" />

@@ -10,8 +10,8 @@ export default function HadithReflection() {
   const { language } = useLanguage();
 
   return (
-    <section className="py-12 bg-gradient-to-b from-masjid-cream to-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+    <section className="py-12 bg-gradient-to-b from-masjid-cream to-white w-full min-w-0">
+      <div className="container-masjid-narrow">
         {/* Section Header */}
         <div className="text-center mb-6">
           <Badge variant="gold" size="sm" className="mb-2">

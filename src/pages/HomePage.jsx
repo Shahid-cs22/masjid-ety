@@ -21,7 +21,7 @@ export default function HomePage() {
   const prayerState = usePrayerTimes();
 
   return (
-    <div className="space-y-0">
+    <div className="space-y-0 w-full min-w-0">
       <SEO pageKey="home" />
       {/* 1. Hero Section */}
       <Hero />
@@ -30,8 +30,8 @@ export default function HomePage() {
       <QuickActions />
 
       {/* 3. Prayer Schedule & Live Countdown Section */}
-      <section className="py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="py-12 bg-white w-full min-w-0">
+        <div className="container-masjid space-y-6">
           {/* Live countdown only on today */}
           {prayerState.isToday ? (
             <NextPrayerCountdown

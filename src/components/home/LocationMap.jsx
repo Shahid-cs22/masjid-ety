@@ -142,20 +142,20 @@ export default function LocationMap() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start w-full min-w-0">
           {/* Info Card */}
-          <div className="lg:col-span-5 space-y-4">
-            <Card className="p-4 sm:p-7 space-y-4">
+          <div className="w-full min-w-0 lg:col-span-5 space-y-4">
+            <Card className="p-4 sm:p-7 space-y-4 w-full">
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
                   <div className="p-2 rounded-lg bg-masjid-green/10 text-masjid-green shrink-0 mt-0.5">
                     <MapPin className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h4 className="font-bold text-sm text-slate-800">
                       {language === 'ta' ? 'முகவரி' : 'Address'}
                     </h4>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                    <p className="text-xs sm:text-sm text-slate-600 mt-0.5 text-wrap-safe">
                       {addressText}
                     </p>
                   </div>
@@ -165,11 +165,11 @@ export default function LocationMap() {
                   <div className="p-2 rounded-lg bg-masjid-gold/15 text-masjid-gold-dark shrink-0 mt-0.5">
                     <Clock className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h4 className="font-bold text-sm text-slate-800">
                       {language === 'ta' ? 'திறந்திருக்கும் நேரம்' : 'Open Hours'}
                     </h4>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                    <p className="text-xs sm:text-sm text-slate-600 mt-0.5 text-wrap-safe">
                       {language === 'ta' ? 'தினசரி அதிகாலை 05:00 முதல் இரவு 09:30 வரை' : 'Daily from 05:00 AM to 09:30 PM'}
                     </p>
                   </div>
@@ -179,7 +179,7 @@ export default function LocationMap() {
                   <div className="p-2 rounded-lg bg-emerald-50 text-emerald-700 shrink-0 mt-0.5">
                     <Phone className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h4 className="font-bold text-sm text-slate-800">
                       {language === 'ta' ? 'அலைபேசி' : 'Phone'}
                     </h4>
@@ -200,19 +200,19 @@ export default function LocationMap() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-masjid-green hover:bg-masjid-green-light text-white font-bold text-sm transition-all shadow-soft"
                 >
-                  <Navigation className="w-4 h-4 text-masjid-gold" />
-                  <span>{directionsLabel}</span>
+                  <Navigation className="w-4 h-4 text-masjid-gold shrink-0" />
+                  <span className="text-wrap-safe text-center">{directionsLabel}</span>
                 </a>
               </div>
             </Card>
           </div>
 
           {/* Interactive Leaflet Map with CARTO Voyager Basemap Tiles */}
-          <div className="lg:col-span-7">
+          <div className="w-full min-w-0 lg:col-span-7">
             <MapErrorBoundary fallback={fallbackUi}>
-              <div className="w-full space-y-4">
+              <div className="w-full space-y-4 min-w-0">
                 {/* Responsive Map Container (Mobile: 260-320px, Tablet: 400px, Desktop: 460px) */}
-                <div className="masjid-map-wrapper relative w-full h-[260px] xs:h-[320px] sm:h-[400px] lg:h-[460px] rounded-2xl overflow-hidden shadow-elevated border-2 border-masjid-cream-dark z-0">
+                <div data-responsive-intentional-overflow="map-wrapper" className="masjid-map-wrapper relative w-full h-[260px] xs:h-[320px] sm:h-[400px] lg:h-[460px] rounded-2xl overflow-hidden shadow-elevated border-2 border-masjid-cream-dark z-0 max-w-full min-w-0">
                   <MapContainer
                     center={position}
                     zoom={zoomLevel}

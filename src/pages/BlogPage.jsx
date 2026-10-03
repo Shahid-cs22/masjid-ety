@@ -30,7 +30,7 @@ export default function BlogPage() {
         </div>
 
         {/* Blog Posts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full min-w-0">
           {blogPosts.map((post) => (
             <Card key={post.id} className="flex flex-col h-full bg-white">
               {/* Cover Image */}
@@ -49,14 +49,14 @@ export default function BlogPage() {
               </div>
 
               {/* Body */}
-              <div className="p-4 xs:p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3 text-xs text-slate-500">
-                    <span className="flex items-center gap-1">
+              <div className="p-4 xs:p-6 flex-1 flex flex-col justify-between space-y-4 min-w-0">
+                <div className="space-y-3 min-w-0">
+                  <div className="flex items-center gap-2 xs:gap-3 text-xs text-slate-500 flex-wrap min-w-0">
+                    <span className="inline-flex items-center gap-1 shrink-0">
                       <Calendar className="w-3.5 h-3.5 text-masjid-gold" />
                       <span>{t(post.dateFormatted)}</span>
                     </span>
-                    <span className="flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1 shrink-0">
                       <Clock className="w-3.5 h-3.5 text-masjid-gold" />
                       <span>{t(post.readTime)}</span>
                     </span>

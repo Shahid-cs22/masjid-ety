@@ -31,8 +31,8 @@ export default function ActivitiesSection() {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-20 bg-white w-full min-w-0">
+      <div className="container-masjid">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-10 gap-4">
           <div>
             <Badge variant="green" className="mb-2">
@@ -54,7 +54,7 @@ export default function ActivitiesSection() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full min-w-0">
           {activitiesData.slice(0, 6).map((activity) => {
             const Icon = getIcon(activity.icon);
             return (

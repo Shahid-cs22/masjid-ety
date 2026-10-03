@@ -15,7 +15,7 @@ export default function Button({
   disabled = false,
   ...props
 }) {
-  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]';
+  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] max-w-full text-center';
 
   const variants = {
     primary: 'bg-masjid-green text-white hover:bg-masjid-green-light focus:ring-masjid-gold shadow-soft hover:shadow-md',
@@ -38,7 +38,7 @@ export default function Button({
   const content = (
     <>
       {Icon && iconPosition === 'left' && <Icon className="w-4 h-4 shrink-0" />}
-      <span>{children}</span>
+      <span className="break-words min-w-0">{children}</span>
       {Icon && iconPosition === 'right' && <Icon className="w-4 h-4 shrink-0" />}
     </>
   );

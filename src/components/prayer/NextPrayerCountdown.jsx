@@ -38,15 +38,15 @@ export default function NextPrayerCountdown({ nextPrayer, loading, error }) {
   const arabicName = prayerDef?.arabic || '';
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-masjid-green-deep via-masjid-green to-masjid-green-light text-white p-4 sm:p-6 lg:p-7 rounded-2xl shadow-elevated border-2 border-masjid-gold/40">
+    <div className="relative overflow-hidden bg-gradient-to-br from-masjid-green-deep via-masjid-green to-masjid-green-light text-white p-4 sm:p-6 lg:p-7 rounded-2xl shadow-elevated border-2 border-masjid-gold/40 w-full min-w-0">
       {/* Background Islamic Watermark Accent */}
-      <div className="absolute -right-6 -bottom-6 text-white/5 font-arabic text-9xl select-none pointer-events-none" dir="rtl">
+      <div data-responsive-intentional-overflow="decorative" className="absolute -right-6 -bottom-6 text-white/5 font-arabic text-9xl select-none pointer-events-none" dir="rtl">
         {arabicName}
       </div>
 
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 w-full min-w-0">
         {/* Next Prayer Details */}
-        <div className="space-y-1">
+        <div className="space-y-1 w-full min-w-0">
           <div className="flex items-center gap-2">
             <span className="p-1.5 rounded-full bg-masjid-gold/20 text-masjid-gold-light">
               <BellRing className="w-4 h-4" />

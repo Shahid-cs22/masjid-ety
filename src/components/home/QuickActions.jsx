@@ -61,13 +61,13 @@ export default function QuickActions() {
   ];
 
   return (
-    <section className="py-8 -mt-8 relative z-20">
+    <section className="py-8 -mt-8 relative z-20 w-full min-w-0">
       <div className="container-masjid">
-        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 xs:gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 xs:gap-3 sm:gap-4 w-full min-w-0">
           {actions.map((act) => {
             const Icon = act.icon;
             return (
-              <Link key={act.to} to={act.to} className="group block">
+              <Link key={act.to} to={act.to} className="group block min-w-0 w-full">
                 <Card
                   className={`p-3 xs:p-4 text-center h-full flex flex-col items-center justify-center transition-all duration-300 ${
                     act.featured

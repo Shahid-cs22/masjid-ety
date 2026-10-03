@@ -11,9 +11,9 @@ export default function AboutTeaser() {
   return (
     <section className="py-14 sm:py-20 bg-white">
       <div className="container-masjid">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full min-w-0">
           {/* Left Column: Authentic Photography Mosaic */}
-          <div className="relative">
+          <div className="relative w-full min-w-0">
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-3 sm:space-y-4">
                 <div className="rounded-2xl overflow-hidden shadow-soft h-44 sm:h-56 bg-gray-100">
@@ -55,8 +55,8 @@ export default function AboutTeaser() {
             </div>
 
             {/* Floating Experience Badge */}
-            <div className="static xs:absolute -bottom-4 right-2 sm:right-8 mt-4 xs:mt-0 max-w-[calc(100%-1rem)] bg-masjid-green text-white p-3 sm:p-4 rounded-xl shadow-elevated border-2 border-masjid-gold flex items-center gap-3">
-              <div className="font-bold text-xl sm:text-3xl text-masjid-gold-light font-mono">
+            <div className="static sm:absolute sm:-bottom-4 sm:right-6 mt-4 sm:mt-0 max-w-full sm:max-w-xs bg-masjid-green text-white p-3 sm:p-4 rounded-xl shadow-elevated border-2 border-masjid-gold flex items-center gap-3">
+              <div className="font-bold text-xl sm:text-3xl text-masjid-gold-light font-mono shrink-0">
                 100%
               </div>
               <div className="text-[10px] sm:text-xs leading-tight font-medium">
@@ -66,7 +66,7 @@ export default function AboutTeaser() {
           </div>
 
           {/* Right Column: Narrative */}
-          <div className="space-y-6">
+          <div className="space-y-6 w-full min-w-0">
             <div className="space-y-2">
               <Badge variant="green">
                 {language === 'ta' ? 'எங்களைப் பற்றி' : 'About Our Masjid'}
