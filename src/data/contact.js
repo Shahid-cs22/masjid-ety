@@ -2,7 +2,7 @@
  * Contact configuration for Eathamozhi Masjid
  */
 export const contactConfig = {
-  email: "moh.shahid2004@gmail.com",
+  email: "masjidety@gmail.com",
   whatsapp: "917339110968",
   phone: "+91 7339110968",
   secondaryPhone: "+91 9080408651",

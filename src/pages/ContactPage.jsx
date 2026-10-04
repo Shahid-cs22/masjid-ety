@@ -23,7 +23,7 @@ export default function ContactPage() {
             {language === 'ta' ? 'தொடர்புக்கு' : 'Get In Touch'}
           </Badge>
           <h1 className="text-2xl xs:text-3xl sm:text-5xl font-bold text-masjid-green">
-            {language === 'ta' ? 'எங்களை தொடர்பு கொள்ளுங்கள்' : 'Contact Eathamozhi Masjid'}
+            {language === 'ta' ? 'தொடர்பு கொள்ளுங்கள்' : 'Contact Eathamozhi Masjid'}
           </h1>
           <p className="text-xs sm:text-base text-slate-600">
             {language === 'ta'
@@ -43,7 +43,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6 w-full min-w-0">
             <Card className="p-4 xs:p-6 sm:p-7 space-y-5 bg-white border border-gray-100">
               <h3 className="font-bold text-base xs:text-lg text-masjid-green">
-                {language === 'ta' ? 'நேரடி தொடர்பு விவரங்கள்' : 'Direct Contact Information'}
+                {language === 'ta' ? 'Contact Information' : 'Contact Information'}
               </h3>
 
               <div className="space-y-4 text-xs sm:text-sm text-slate-700">
@@ -51,7 +51,7 @@ export default function ContactPage() {
                   <MapPin className="w-5 h-5 text-masjid-gold shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-slate-900 block text-xs uppercase tracking-wider">
-                      {language === 'ta' ? 'முகவரி' : 'Address'}
+                      {language === 'ta' ? 'Address' : 'Address'}
                     </span>
                     <p className="text-slate-600 mt-0.5 break-words">
                       {t(address.fullAddress)}
@@ -63,7 +63,7 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-masjid-gold shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-slate-900 block text-xs uppercase tracking-wider">
-                      {language === 'ta' ? 'தொலைபேசி' : 'Phone'}
+                      {language === 'ta' ? 'Phone' : 'Phone'}
                     </span>
                     <p className="mt-0.5">
                       <a href={`tel:${contactConfig.phone}`} className="text-masjid-green font-semibold hover:underline">
@@ -77,7 +77,7 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5 text-masjid-gold shrink-0 mt-0.5" />
                   <div className="min-w-0 flex-1">
                     <span className="font-semibold text-slate-900 block text-xs uppercase tracking-wider">
-                      {language === 'ta' ? 'மின்னஞ்சல்' : 'Email'}
+                      {language === 'ta' ? 'Email' : 'Email'}
                     </span>
                     <p className="mt-0.5">
                       <a href={`mailto:${contactConfig.email}`} className="text-masjid-green font-semibold hover:underline break-all">
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   <Clock className="w-5 h-5 text-masjid-gold shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-slate-900 block text-xs uppercase tracking-wider">
-                      {language === 'ta' ? 'அலுவலக நேரம்' : 'Office Hours'}
+                      {language === 'ta' ? 'Office Hours' : 'Office Hours'}
                     </span>
                     <p className="text-slate-600 mt-0.5 text-xs">
                       {t(contactConfig.officeHours)}
@@ -109,7 +109,7 @@ export default function ContactPage() {
                   className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-masjid-green hover:bg-masjid-green-light text-white font-bold text-xs sm:text-sm transition-all shadow-soft"
                 >
                   <Navigation className="w-4 h-4 text-masjid-gold" />
-                  <span>{language === 'ta' ? 'வழியைப் பெற' : 'Get Directions'}</span>
+                  <span>{language === 'ta' ? 'Get Directions' : 'Get Directions'}</span>
                 </a>
               </div>
             </Card>

@@ -92,7 +92,7 @@ export default function ContactForm() {
   return (
     <Card className="p-4 sm:p-6 lg:p-8 border border-masjid-gold/30">
       <h3 className="text-lg sm:text-2xl font-bold text-masjid-green mb-2">
-        {language === 'ta' ? 'பள்ளிவாசலுடன் தொடர்புகொள்ள' : 'Send a Message'}
+        {language === 'ta' ? 'Send a Message' : 'Send a Message'}
       </h3>
       <p className="text-xs sm:text-sm text-slate-600 mb-6">
         {language === 'ta'
@@ -108,14 +108,14 @@ export default function ContactForm() {
         {/* Name Field */}
         <div>
           <label className="text-xs font-semibold text-slate-700 block mb-1">
-            {language === 'ta' ? 'உங்கள் பெயர் *' : 'Your Name *'}
+            {language === 'ta' ? 'Your Name*' : 'Your Name *'}
           </label>
           <input
             type="text"
             name="name"
             value={formData.name}
             onChange={handleInputChange}
-            placeholder={language === 'ta' ? 'எ.கா: முஹம்மது ரஃபீக்' : 'e.g., Mohamed Rafeeq'}
+            placeholder={language === 'ta' ? 'எ.கா: முஹம்மது' : 'e.g., Mohamed'}
             className={`w-full px-4 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-masjid-gold ${
               errors.name ? 'border-red-400 bg-red-50/50' : 'border-gray-200 bg-white'
             }`}
@@ -128,7 +128,7 @@ export default function ContactForm() {
           <>
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? 'உங்கள் மின்னஞ்சல் முகவரி *' : 'Your Email Address *'}
+                {language === 'ta' ? 'Your Email Address*' : 'Your Email Address *'}
               </label>
               <input
                 type="email"
@@ -145,7 +145,7 @@ export default function ContactForm() {
 
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? 'விஷயம் / தலைப்பு *' : 'Subject *'}
+                {language === 'ta' ? 'Subject*' : 'Subject *'}
               </label>
               <input
                 type="text"
@@ -165,7 +165,7 @@ export default function ContactForm() {
         {/* Message Field */}
         <div>
           <label className="text-xs font-semibold text-slate-700 block mb-1">
-            {language === 'ta' ? 'உங்கள் செய்தி / கேள்வி *' : 'Your Message / Query *'}
+            {language === 'ta' ? 'Your Message*' : 'Your Message*'}
           </label>
           <textarea
             name="message"
@@ -192,7 +192,7 @@ export default function ContactForm() {
               className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-lg bg-masjid-green hover:bg-masjid-green-light text-white font-bold text-sm shadow-soft transition-all duration-200"
             >
               <Mail className="w-4 h-4" />
-              <span>{language === 'ta' ? 'மின்னஞ்சலில் திறக்கவும்' : 'Open Email'}</span>
+              <span>{language === 'ta' ? 'Open Email' : 'Open Email'}</span>
             </button>
           ) : (
             <button

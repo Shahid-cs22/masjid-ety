@@ -8,7 +8,7 @@ export default function ContactMethodSelector({ method, onChange }) {
   return (
     <div className="space-y-2 mb-6">
       <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider block">
-        {language === 'ta' ? 'தொடர்பு கொள்ள விரும்பும் முறை:' : 'Preferred Contact Method:'}
+        {language === 'ta' ? 'Preferred Contact Method:' : 'Preferred Contact Method:'}
       </label>
 
       <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5 xs:gap-3" role="radiogroup" aria-label="Contact method">
@@ -26,7 +26,7 @@ export default function ContactMethodSelector({ method, onChange }) {
         >
           <Mail className={`w-4 h-4 ${method === 'email' ? 'text-masjid-green' : 'text-slate-400'}`} />
           <span className="text-sm">
-            {language === 'ta' ? 'மின்னஞ்சல் (Email)' : 'Email'}
+            {language === 'ta' ? 'Email' : 'Email'}
           </span>
         </button>
 
@@ -44,7 +44,7 @@ export default function ContactMethodSelector({ method, onChange }) {
         >
           <MessageCircle className={`w-4 h-4 ${method === 'whatsapp' ? 'text-emerald-600' : 'text-slate-400'}`} />
           <span className="text-sm">
-            {language === 'ta' ? 'வாட்ஸ்அப் (WhatsApp)' : 'WhatsApp'}
+            {language === 'ta' ? 'WhatsApp' : 'WhatsApp'}
           </span>
         </button>
       </div>
