@@ -3,8 +3,10 @@
  * Editable by Masjid administrators
  */
 export const administrationMembers = [
+  // 🌟 ரஹ்மானியா இளைஞர் மன்றம் (Rahmanya Ilaingar Mandram) - Highlighted Leadership
   {
     id: "mohamed-shahid",
+    category: "mandram",
     name: {
       ta: "முஹம்மது ஷாஹித்",
       en: "Mohamed Shahid"
@@ -13,16 +15,18 @@ export const administrationMembers = [
       ta: "தலைவர்",
       en: "President"
     },
-    photo: null, // Placeholder avatar
+    photo: "/images/administration/shahid.jpeg",
     phone: "+91 7339110968",
     bio: {
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவராக ஊர் மற்றும் ஜமாத் பொதுநலப் பணிகளை முன்னெடுத்து வருகிறார்.",
       en: "President of Rahmanya Ilaingar Mandram, coordinating community welfare, youth initiatives, and Jamath activities."
     },
-    featured: true
+    featured: true,
+    highlighted: true
   },
   {
     id: "mohammed-hussain",
+    category: "mandram",
     name: {
       ta: "முஹம்மது ஹுசைன்",
       en: "Mohammed Hussain"
@@ -37,10 +41,12 @@ export const administrationMembers = [
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் பொதுச் செயலாளராக நிர்வாகப் பணிகளை நிர்வகித்து வருகிறார்.",
       en: "General Secretary of Rahmanya Ilaingar Mandram, overseeing administrative and community communications."
     },
-    featured: true
+    featured: true,
+    highlighted: true
   },
   {
     id: "hanif-thalha",
+    category: "mandram",
     name: {
       ta: "ஹனீப் தல்ஹா",
       en: "Hanif Thalha"
@@ -55,7 +61,130 @@ export const administrationMembers = [
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் நிதி மற்றும் வரவு-செலவு கணக்குகளை துல்லியமாக பராமரித்து வருகிறார்.",
       en: "Treasurer of Rahmanya Ilaingar Mandram, managing financial records, contributions, and project accounting."
     },
-    featured: true
+    featured: true,
+    highlighted: true
+  },
+
+  // 🕌 ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத் (Eathamozhi Masjid Jamath Committee)
+  {
+    id: "abul-hasan",
+    category: "jamath",
+    name: {
+      ta: "அபுல் ஹஸன்",
+      en: "Abul Hasan"
+    },
+    role: {
+      ta: "தலைவர்",
+      en: "President"
+    },
+    photo: null,
+    phone: "+91 90034 09962",
+    bio: {
+      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் தலைவராக ஜமாத் பணிகளை முன்னெடுத்து வருகிறார்.",
+      en: "President of Eathamozhi Masjid Jamath, coordinating mosque administration and community welfare."
+    },
+    featured: false,
+    highlighted: false
+  },
+  {
+    id: "saleem",
+    category: "jamath",
+    name: {
+      ta: "சலீம்",
+      en: "Saleem"
+    },
+    role: {
+      ta: "துணைத் தலைவர்",
+      en: "Vice President"
+    },
+    photo: null,
+    phone: "+91 94438 67867",
+    bio: {
+      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் துணைத் தலைவராக நிர்வாகப் பணிகளில் துணைநிற்கிறார்.",
+      en: "Vice President of Eathamozhi Masjid Jamath, assisting in administration and community affairs."
+    },
+    featured: false,
+    highlighted: false
+  },
+  {
+    id: "jafar-sadhiq",
+    category: "jamath",
+    name: {
+      ta: "ஜபார் சாதிக்",
+      en: "Jafar Sadhiq"
+    },
+    role: {
+      ta: "செயலாளர்",
+      en: "Secretary"
+    },
+    photo: null,
+    phone: "+91 94870 81577",
+    bio: {
+      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் செயலாளராக நிர்வாகப் பணிகளை நிர்வகித்து வருகிறார்.",
+      en: "Secretary of Eathamozhi Masjid Jamath, overseeing administrative and community communications."
+    },
+    featured: false,
+    highlighted: false
+  },
+  {
+    id: "ali-faisal",
+    category: "jamath",
+    name: {
+      ta: "அலி ஃபைசல்",
+      en: "Ali Faisal"
+    },
+    role: {
+      ta: "துணைச் செயலாளர்",
+      en: "Joint Secretary"
+    },
+    photo: null,
+    phone: "+91 94438 31969",
+    bio: {
+      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் துணைச் செயலாளராக ஜமாத் பணிகளை ஒருங்கிணைக்கிறார்.",
+      en: "Joint Secretary of Eathamozhi Masjid Jamath, coordinating community and administrative affairs."
+    },
+    featured: false,
+    highlighted: false
+  },
+  {
+    id: "kadar-nainar-khaja",
+    category: "jamath",
+    name: {
+      ta: "காதர் நைனார் ஹாஜா",
+      en: "Kadar Nainar Khaja"
+    },
+    role: {
+      ta: "பொருளாளர்",
+      en: "Treasurer"
+    },
+    photo: null,
+    phone: "+91 77086 69616",
+    bio: {
+      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் பொருளாளராக நிதி மற்றும் கணக்குகளை பராமரித்து வருகிறார்.",
+      en: "Treasurer of Eathamozhi Masjid Jamath, managing financial records and contributions."
+    },
+    featured: false,
+    highlighted: false
+  },
+  {
+    id: "shafi",
+    category: "jamath",
+    name: {
+      ta: "ஷஃபி",
+      en: "Shafi"
+    },
+    role: {
+      ta: "குழு உறுப்பினர்",
+      en: "Committee Member"
+    },
+    photo: null,
+    phone: "+91 82207 01440",
+    bio: {
+      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் குழு உறுப்பினராக பொதுநலப் பணிகளில் பங்காற்றி வருகிறார்.",
+      en: "Executive Committee Member of Eathamozhi Masjid Jamath, actively contributing to community welfare."
+    },
+    featured: false,
+    highlighted: false
   }
 ];
 
