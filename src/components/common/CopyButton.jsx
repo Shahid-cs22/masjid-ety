@@ -15,8 +15,8 @@ export default function CopyButton({ text, label = null, className = '' }) {
     }
   };
 
-  const copyText = language === 'ta' ? 'நகலெடு' : 'Copy';
-  const copiedText = language === 'ta' ? 'நகலெடுக்கப்பட்டது ✓' : 'Copied ✓';
+  const copyText = language === 'ta' ? 'Copy' : 'Copy';
+  const copiedText = language === 'ta' ? 'Copied' : 'Copied';
 
   return (
     <button

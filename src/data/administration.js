@@ -57,7 +57,7 @@ export const administrationMembers = [
       ta: "பொருளாளர்",
       en: "Treasurer"
     },
-    photo: null,
+    photo: "/images/administration/forum_treasurer.jpeg",
     phone: "+91 6374017200",
     bio: {
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் நிதி மற்றும் வரவு-செலவு கணக்குகளை துல்லியமாக பராமரித்து வருகிறார்.",
@@ -88,7 +88,7 @@ export const administrationMembers = [
     },
     featured: false,
     highlighted: false,
-    expandable: true
+    expandable: false
   },
   {
     id: "saleem",

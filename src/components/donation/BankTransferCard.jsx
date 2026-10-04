@@ -46,7 +46,7 @@ export default function BankTransferCard() {
           <Landmark className="w-5 h-5" />
         </span>
         <h3 className="text-lg sm:text-xl font-bold text-masjid-green">
-          {language === 'ta' ? 'வங்கிப் பரிவர்த்தனை விவரங்கள் (NEFT / IMPS / RTGS)' : 'Direct Bank Transfer (NEFT / IMPS / RTGS)'}
+          {language === 'ta' ? 'வங்கிப் பரிவர்த்தனை விவரங்கள்' : 'Direct Bank Transfer'}
         </h3>
       </div>
 

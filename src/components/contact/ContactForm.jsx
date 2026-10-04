@@ -230,7 +230,7 @@ export default function ContactForm() {
             className="inline-flex items-center gap-1 text-masjid-green font-semibold hover:underline shrink-0"
           >
             {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedEmail ? (language === 'ta' ? 'நகலெடுக்கப்பட்டது!' : 'Copied!') : (language === 'ta' ? 'முகவரியை நகலெடு' : 'Copy Email Address')}</span>
+            <span>{copiedEmail ? (language === 'ta' ? 'Copied!' : 'Copied!') : (language === 'ta' ? 'Copy Email Address' : 'Copy Email Address')}</span>
           </button>
         </div>
       )}
