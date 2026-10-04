@@ -106,10 +106,10 @@ export default function AdministrationPage() {
         {mandramMembers.length > 0 && (
           <div className="space-y-6">
             <div className="text-center space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-masjid-gold/40 text-xs font-bold tracking-wide">
+              {/* <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-masjid-gold/40 text-xs font-bold tracking-wide">
                 <Sparkles className="w-3.5 h-3.5 text-masjid-gold-dark fill-masjid-gold" />
                 <span>{language === 'ta' ? 'முக்கிய நிர்வாகிகள்' : 'Executive Council Leadership'}</span>
-              </div>
+              </div> */}
               <h2 className="text-xl xs:text-2xl sm:text-3xl font-bold text-masjid-green">
                 {language === 'ta' ? 'ரஹ்மானியா இளைஞர் மன்ற செயற்குழு' : 'Rahmanya Ilaingar Mandram Executive Committee'}
               </h2>

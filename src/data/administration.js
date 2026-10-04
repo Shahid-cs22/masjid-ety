@@ -185,7 +185,7 @@ export const administrationMembers = [
       ta: "குழு உறுப்பினர்",
       en: "Committee Member"
     },
-    photo: null,
+    photo:"/images/administration/jamath_comittee_member1.jpeg",
     phone: "+91 82207 01440",
     bio: {
       ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் குழு உறுப்பினராக பொதுநலப் பணிகளில் பங்காற்றி வருகிறார்.",
