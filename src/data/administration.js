@@ -22,7 +22,8 @@ export const administrationMembers = [
       en: "President of Rahmanya Ilaingar Mandram, coordinating community welfare, youth initiatives, and Jamath activities."
     },
     featured: true,
-    highlighted: true
+    highlighted: true,
+    expandable: false
   },
   {
     id: "mohammed-hussain",
@@ -35,14 +36,15 @@ export const administrationMembers = [
       ta: "செயலாளர்",
       en: "Secretary"
     },
-    photo: null,
+    photo: "/images/administration/forum_secretary.jpeg",
     phone: "+91 9791870680",
     bio: {
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் பொதுச் செயலாளராக நிர்வாகப் பணிகளை நிர்வகித்து வருகிறார்.",
       en: "General Secretary of Rahmanya Ilaingar Mandram, overseeing administrative and community communications."
     },
     featured: true,
-    highlighted: true
+    highlighted: true,
+    expandable: false
   },
   {
     id: "hanif-thalha",
@@ -62,7 +64,8 @@ export const administrationMembers = [
       en: "Treasurer of Rahmanya Ilaingar Mandram, managing financial records, contributions, and project accounting."
     },
     featured: true,
-    highlighted: true
+    highlighted: true,
+    expandable: false
   },
 
   // 🕌 ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத் (Eathamozhi Masjid Jamath Committee)
@@ -84,7 +87,8 @@ export const administrationMembers = [
       en: "President of Eathamozhi Masjid Jamath, coordinating mosque administration and community welfare."
     },
     featured: false,
-    highlighted: false
+    highlighted: false,
+    expandable: true
   },
   {
     id: "saleem",
@@ -104,7 +108,8 @@ export const administrationMembers = [
       en: "Vice President of Eathamozhi Masjid Jamath, assisting in administration and community affairs."
     },
     featured: false,
-    highlighted: false
+    highlighted: false,
+    expandable: false
   },
   {
     id: "jafar-sadhiq",
@@ -124,7 +129,8 @@ export const administrationMembers = [
       en: "Secretary of Eathamozhi Masjid Jamath, overseeing administrative and community communications."
     },
     featured: false,
-    highlighted: false
+    highlighted: false,
+    expandable: false
   },
   {
     id: "ali-faisal",
@@ -144,7 +150,8 @@ export const administrationMembers = [
       en: "Joint Secretary of Eathamozhi Masjid Jamath, coordinating community and administrative affairs."
     },
     featured: false,
-    highlighted: false
+    highlighted: false,
+    expandable: false
   },
   {
     id: "kadar-nainar-khaja",
@@ -164,7 +171,8 @@ export const administrationMembers = [
       en: "Treasurer of Eathamozhi Masjid Jamath, managing financial records and contributions."
     },
     featured: false,
-    highlighted: false
+    highlighted: false,
+    expandable: false
   },
   {
     id: "shafi",
@@ -184,7 +192,8 @@ export const administrationMembers = [
       en: "Executive Committee Member of Eathamozhi Masjid Jamath, actively contributing to community welfare."
     },
     featured: false,
-    highlighted: false
+    highlighted: false,
+    expandable: false
   }
 ];
 
