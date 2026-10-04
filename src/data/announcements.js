@@ -7,9 +7,9 @@ export const announcementsData = [
     id: "ann-1",
     priority: "high",
     active: true,
-    category: { ta: "ஜனாஸா நிலம்", en: "Land Acquisition" },
+    category: { ta: "நிதி வேண்டுகோள்", en: "Fund Appeal" },
     title: {
-      ta: "முக்கிய வேண்டுகோள்: கழிவறை மற்றும் பராமரிப்பு பணி நிதி உதவி",
+      ta: "ஜும்ஆ பள்ளிவாசல் கழிப்பறை மற்றும் பராமரிப்பு பணிகளுக்கான நிதிக்கு உதவுங்கள்",
       en: "Urgent Appeal: Contribution for Jummah Masjid Restroom & Maintenance Fund"
     },
     date: "2026-03-01",

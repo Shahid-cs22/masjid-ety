@@ -15,7 +15,7 @@ export const administrationMembers = [
       ta: "தலைவர்",
       en: "President"
     },
-    photo: "/images/administration/shahid.jpeg",
+    photo: "/images/administration/forum_leader.jpeg",
     phone: "+91 7339110968",
     bio: {
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவராக ஊர் மற்றும் ஜமாத் பொதுநலப் பணிகளை முன்னெடுத்து வருகிறார்.",
@@ -77,7 +77,7 @@ export const administrationMembers = [
       ta: "தலைவர்",
       en: "President"
     },
-    photo: null,
+    photo: "/images/administration/jamath_leader.jpeg",
     phone: "+91 90034 09962",
     bio: {
       ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் தலைவராக ஜமாத் பணிகளை முன்னெடுத்து வருகிறார்.",
