@@ -83,6 +83,34 @@ export const galleryItems = [
   },
   {
     id: "gal-6",
+    category: "ramadan",
+    src: "/images/gallery/eid_fitr_2023.jpeg",
+    title: {
+      ta: "2023 ஈதுல் ஃபித்ர் பெருநாள்",
+      en: "Eid al Fitr 2023"
+    },
+    caption: {
+      ta: "ரமலான் மாத நிறைவையொட்டி நடைபெற்ற ஈதுல் ஃபித்ர் பெருநாள் தொழுகை மற்றும் மகிழ்ச்சியான சந்திப்புகள்.",
+      en: "Celebrations and joyful gatherings following the completion of the Ramadan month."
+    },
+    year: "2023"
+  },
+  {
+    id: "gal-7",
+    category: "eid",
+    src: "/images/gallery/eid_adha_2023.jpeg",
+    title: {
+      ta: "ஹஜ் பெருநாள்",
+      en: "Eid al Adha 2025"
+    },
+    caption: {
+      ta: "தியாகம் மற்றும் இறைநம்பிக்கையை நினைவுகூரும் வகையில் நடைபெற்ற ஹஜ் பெருநாள் தொழுகை மற்றும் சமூக சந்திப்பு.",
+      en: "Special gathering and prayers commemorating sacrifice and devotion during Eid al Adha 2025."
+    },
+    year: "2025"
+  },
+  {
+    id: "gal-8",
     category: "community",
     src: "/images/events/waqf.jpg",
     title: {
@@ -94,5 +122,19 @@ export const galleryItems = [
       en: "Special gathering focused on community awareness and legal empowerment."
     },
     year: "2025"
-  }
+  },
+  {
+  id: "gal-9",
+  category: "eid",
+  src: "/images/gallery/Eathamozhi.jpeg",
+  title: {
+    ta: "சமூக ஆலோசனைக் கூட்டம்",
+    en: "Community Meeting"
+  },
+  caption: {
+    ta: "சமூக நலன், வளர்ச்சி மற்றும் எதிர்கால செயல்பாடுகள் குறித்து ஆலோசிக்கப்பட்ட சமூகக் கூட்டம்.",
+    en: "A community meeting held to discuss community welfare, development, and future activities."
+  },
+  year: "2023"
+}
 ];

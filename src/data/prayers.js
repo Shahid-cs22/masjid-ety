@@ -29,23 +29,23 @@ export const prayerConfig = {
     },
     Dhuhr: {
       delayMinutes: 15,
-      fixedTime: "13:15",
+      fixedTime: null,
       notes: { ta: "மதியம் 01:15 மணிக்கு ஜமாஅத்", en: "Jama'ah at 01:15 PM" }
     },
     Asr: {
-      delayMinutes: 15,
-      fixedTime: "17:00",
+      delayMinutes: 3720,
+      fixedTime: null,
       notes: { ta: "மாலை 05:00 மணிக்கு ஜமாஅத்", en: "Jama'ah at 05:00 PM" }
     },
     Maghrib: {
-      delayMinutes: 10,
+      delayMinutes: 5,
       fixedTime: null,
-      notes: { ta: "மஃரிப் அதானுக்கு பின் 10 நிமிடங்கள்", en: "10 minutes after Azan" }
+      notes: { ta: "மஃரிப் அதானுக்கு பின் 5 நிமிடங்கள்", en: "5 minutes after Azan" }
     },
     Isha: {
-      delayMinutes: 20,
-      fixedTime: "20:30",
-      notes: { ta: "இரவு 08:30 மணிக்கு ஜமாஅத்", en: "Jama'ah at 08:30 PM" }
+      delayMinutes: 15,
+      fixedTime: null,
+      notes: { ta: "அதானுக்கு பின் 15 நிமிடங்கள் ", en: "Jama'ah at 08:30 PM" }
     }
   },
 
@@ -88,7 +88,7 @@ export const prayerConfig = {
       key: "Fajr",
       name: { ta: "ஃபஜ்ர்", en: "Fajr" },
       arabic: "الفجر",
-      iqamah: "20 mins",
+      iqamah: "30 mins",
       isSalah: true
     },
     {
@@ -102,28 +102,28 @@ export const prayerConfig = {
       key: "Dhuhr",
       name: { ta: "ளுஹர்", en: "Dhuhr" },
       arabic: "الظهر",
-      iqamah: "01:15 PM",
+      iqamah: "15 mins",
       isSalah: true
     },
     {
       key: "Asr",
       name: { ta: "அஸ்ர்", en: "Asr" },
       arabic: "العصر",
-      iqamah: "05:00 PM",
+      iqamah: "15 mins",
       isSalah: true
     },
     {
       key: "Maghrib",
       name: { ta: "மஃரிப்", en: "Maghrib" },
       arabic: "المغرب",
-      iqamah: "10 mins",
+      iqamah: "5 mins",
       isSalah: true
     },
     {
       key: "Isha",
       name: { ta: "இஷா", en: "Isha" },
       arabic: "العشاء",
-      iqamah: "08:30 PM",
+      iqamah: "15 mins",
       isSalah: true
     }
   ]
