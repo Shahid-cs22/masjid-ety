@@ -101,7 +101,7 @@ export const administrationMembers = [
       ta: "துணைத் தலைவர்",
       en: "Vice President"
     },
-    photo: null,
+    photo: "/images/administration/jamath_sub_leader.jpeg",
     phone: "+91 94438 67867",
     bio: {
       ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் துணைத் தலைவராக நிர்வாகப் பணிகளில் துணைநிற்கிறார்.",
@@ -122,7 +122,7 @@ export const administrationMembers = [
       ta: "செயலாளர்",
       en: "Secretary"
     },
-    photo: null,
+    photo: "/images/administration/jamath_secretary.jpeg",
     phone: "+91 94870 81577",
     bio: {
       ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் செயலாளராக நிர்வாகப் பணிகளை நிர்வகித்து வருகிறார்.",
