@@ -5,7 +5,6 @@ A modern, fast, and fully bilingual (Tamil & English) static web application bui
 
 ---
 
-
 ## 🌟 Key Highlights & Features
 
 1. **Bilingual Typography & Language System**:
