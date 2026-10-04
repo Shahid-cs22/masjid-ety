@@ -4,24 +4,6 @@
  */
 export const administrationMembers = [
   {
-    id: "imam-ahmed-absar",
-    name: {
-      ta: "மௌலவி அஹ்மத் அப்ஸார்",
-      en: "Moulavi Ahmed Absar"
-    },
-    role: {
-      ta: "தலைமை இமாம் & கத்தீப்",
-      en: "Chief Imam & Khateeb"
-    },
-    photo: "/images/administration/imam.jpg",
-    phone: "+91 9080408651",
-    bio: {
-      ta: "பீகார் மாநிலத்தில் இஸ்லாமிய மார்க்கப் படிப்பை முடித்து, தற்போது ஈத்தாமொழி ஜும்மா பள்ளிவாசலின் தலைமை இமாமாக ஐவேளை தொழுகை மற்றும் ஜும்மா குத்பா பயான்களை தலைமை தாங்கி நடத்தி வருகிறார்.",
-      en: "Completed Islamic theological studies and serves as the Chief Imam and Khateeb of Eathamozhi Jumma Masjid, leading daily prayers and Friday congregations."
-    },
-    featured: true
-  },
-  {
     id: "mohamed-shahid",
     name: {
       ta: "முஹம்மது ஷாஹித்",

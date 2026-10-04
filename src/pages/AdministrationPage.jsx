@@ -9,8 +9,8 @@ import SEO from '../components/common/SEO';
 export default function AdministrationPage() {
   const { t, language } = useLanguage();
 
-  const imam = administrationMembers.find(m => m.id === 'imam-ahmed-absar');
-  const committee = administrationMembers.filter(m => m.id !== 'imam-ahmed-absar');
+  const imam = administrationMembers.find(m => m.role?.en?.toLowerCase().includes('imam'));
+  const committee = administrationMembers.filter(m => m !== imam);
 
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">

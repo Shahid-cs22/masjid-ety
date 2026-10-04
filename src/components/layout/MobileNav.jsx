@@ -43,11 +43,11 @@ export default function MobileNav({ isOpen, onClose }) {
         {/* Drawer Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-masjid-gold/30 bg-masjid-green-deep">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-white p-1 flex items-center justify-center">
+            <div className="w-8 h-8 xs:w-9 xs:h-9 flex items-center justify-center shrink-0">
               <img
                 src="/images/general/masjid-emblem.png"
                 alt="Emblem"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain drop-shadow-sm"
                 onError={(e) => { e.target.style.display = 'none'; }}
               />
             </div>

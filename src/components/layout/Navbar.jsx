@@ -31,14 +31,14 @@ export default function Navbar({ onOpenMobileMenu }) {
         <div className="flex items-center justify-between gap-2 xs:gap-3 w-full min-w-0">
           {/* Brand Logo & Name */}
           <Link to="/" className="flex items-center gap-1.5 xs:gap-2.5 group shrink min-w-0 mr-1 sm:mr-3">
-            <div className="w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 rounded-full bg-masjid-cream p-1 shadow-soft flex items-center justify-center border-2 border-masjid-gold transition-transform group-hover:scale-105 shrink-0">
+            <div className="w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 flex items-center justify-center transition-transform group-hover:scale-105 shrink-0">
               <img
                 src="/images/general/masjid-emblem.png"
                 alt="Eathamozhi Masjid"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain drop-shadow-sm"
                 onError={(e) => {
                   e.target.style.display = 'none';
-                  e.target.parentElement.innerHTML = '<span class="text-masjid-green font-bold text-lg">🕌</span>';
+                  e.target.parentElement.innerHTML = '<span class="text-masjid-gold-light font-bold text-lg">🕌</span>';
                 }}
               />
             </div>
