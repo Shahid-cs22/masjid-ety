@@ -17,10 +17,10 @@ export default function BlogPage() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <Badge variant="green">
-            {language === 'ta' ? 'சன்மார்க்க பதிவுகள்' : 'Islamic Articles'}
+            {language === 'ta' ? 'Islamic Articles' : 'Islamic Articles'}
           </Badge>
           <h1 className="text-2xl xs:text-3xl sm:text-5xl font-bold text-masjid-green">
-            {language === 'ta' ? 'அறிவும் ஆன்மீகமும் — பதிவுகள்' : 'Masjid Blog & Insights'}
+            {language === 'ta' ? 'Islamic Blog & Insights' : 'Islamic Blog & Insights'}
           </h1>
           <p className="text-xs sm:text-base text-slate-600">
             {language === 'ta'
