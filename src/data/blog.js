@@ -142,5 +142,105 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
     dateFormatted: { ta: "10 ஜனவரி 2026", en: "10 January 2026" },
     readTime: { ta: "4 நிமிடங்கள் வாசிப்பு", en: "4 min read" },
     image: "/images/gallery/youth-tour.jpeg"
+  },
+
+
+
+//blog start
+
+  {
+    id: "qadar-the-divine-decree",
+    slug: "qadar-the-divine-decree",
+    category: { ta: "விதி – அல்லாஹ்வின் நிர்ணயம்", en: "Qadar – The Divine Decree" },
+    title: {
+      ta: "விதி – அல்லாஹ்வின் நிர்ணயம்",
+      en: "Qadar – The Divine Decree"
+    },
+    excerpt: {
+      ta: "விதி என்பது வெறும் நம்பிக்கையாக மட்டுமல்ல; அது சோதனைகளில் பொறுமையையும், நன்மைகளில் நன்றியையும் கற்றுத்தந்து, அல்லாஹ்வின் மீது முழுமையான நம்பிக்கையுடன் வாழ வழிகாட்டும் ஈமானின் முக்கிய அடிப்படையாகும்.",
+      en: "Qadar is not merely a belief; it is a fundamental part of faith that teaches us patience during trials, gratitude for blessings, and how to live with complete trust in Allah’s divine decree."
+    },
+    content: {
+      ta: `விதி – அல்லாஹ்வின் நிர்ணயம்
+
+உலகத்தில் மனிதனுக்கு ஏற்படுகின்ற நன்மை, தீமை நிகழ்வுகள் அனைத்தையும் அவனைப் படைப்பதற்கு முன்பாகவே விதி எனும் ஏட்டில் இறைவன் பதிவு செய்து விட்டான். இதுதான் விதியாகும். இந்த விதியை திருக்குர்ஆன் மக்களிடம் ஆழமாகப் பதியச் செய்கின்றது.
+
+இப்பூமியில் அல்லது உங்கள்மீது எந்தத் துன்பம் ஏற்பட்டாலும் நாம் அதைப் படைப்பதற்கு முன்பே அது மூலப் பதிவேட்டில் இல்லாமல் இல்லை. இது அல்லாஹ்வுக்கு எளிதானதாகும்.
+
+இவ்வாறு விதியை ஏற்படுத்தியிருப்பதற்குக் காரணம், உங்களுக்கு ஏற்பட்ட இழப்பிற்காக நீங்கள் கவலைப்படாமல் இருக்கவும், அவன் உங்களுக்குக் கொடுத்ததில் நீங்கள் கர்வம் கொள்ளாதிருக்கவுமே ஆகும். அகந்தையும், கர்வமும் கொண்ட எவரையும் அல்லாஹ் நேசிப்பதில்லை.
+
+(திருக்குர்ஆன் 57:22, 23)
+
+விதியின் மீதான இந்த நம்பிக்கை ஒரு மனிதனுக்கு ஏற்படும் சோதனைகளின் போது அவனுக்கு மிகப் பெரிய இடிதாங்கியாக அமைந்து விடுகின்றது. இந்த நம்பிக்கையைக் கொண்டவர்கள் என்ன சோதனை வந்தாலும் அதை எதிர்கொள்ளும் மனவலிமையைப் பெற்றுக் கொள்கின்றார்கள்.
+
+ஒருவருக்கு அவரது மனைவி, மக்கள், தாய் தந்தையர் என அனைவரும் இறந்து விடுகின்றனர். இப்போது அவர் மட்டும் மிஞ்சி தனிமரமாகின்றார். பொருளாதாரத்தையும் இழந்து தவிக்கின்றார். இப்போது அவர் தற்கொலையை நோக்கி நகர்ந்து விடுகின்றார். கொரோனா வைரஸ் தாக்கிய காலத்தில் இதுபோன்ற சம்பவங்களைப் பார்த்தோம்.
+
+ஆனால் இம்மாதிரியான நிகழ்வுகள் முஸ்லிம்களில் அரிதிலும் அரிது. இதற்குக் காரணம் குர்ஆன் கூறும் விதி எனும் இடிதாங்கிதான்.
+
+இப்பூமியில் அல்லது உங்கள்மீது எந்தத் துன்பம் ஏற்பட்டாலும் நாம் அதைப் படைப்பதற்கு முன்பே அது மூலப் பதிவேட்டில் இல்லாமல் இல்லை. இது அல்லாஹ்வுக்கு எளிதானதாகும்.
+
+(திருக்குர்ஆன் 57:22)
+
+அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் கூறினார்கள்:
+
+“அல்லாஹ், வானங்களையும், பூமியையும் படைப்பதற்கு ஐம்பதாயிரம் ஆண்டுகளுக்கு முன்பே, படைப்பினங்களின் விதிகளை எழுதி விட்டான். அப்போது அவனது அரியணை (அர்ஷ்) தண்ணீரின் மேல் இருந்தது.”
+
+அறிவிப்பவர்: அப்துல்லாஹ் பின் அம்ர் பின் அல்ஆஸ் (ரலி)
+
+நூல்கள்: முஸ்லிம் (5160), திர்மிதீ (2082), அஹ்மத் (6291)
+`,
+      en: `Divine Decree (Qadr)
+
+Everything that happens to a person in this world, whether good or bad, has already been recorded by Allah in the Preserved Record before He created him. This is what is meant by Divine Decree (Qadr). The Holy Qur’an deeply instills this belief in the hearts of people.
+
+“No disaster strikes upon the earth or within yourselves except that it is in a register before We bring it into being. Indeed, that is easy for Allah.
+
+So that you may not grieve over what has escaped you, nor become boastful over what He has given you. And Allah does not love anyone who is arrogant and boastful.”
+
+(The Holy Qur’an 57:22–23)
+
+Belief in Divine Decree becomes a great shield against hardship when a person faces trials and difficulties in life. Those who truly believe in Qadr gain the strength to face whatever challenges come their way.
+
+Imagine a person losing everyone close to him—his wife, children, mother, father, and other loved ones. He is left completely alone. At the same time, he loses his financial resources and struggles to survive. In such a situation, he may even begin to contemplate suicide. We witnessed incidents of this nature during the period when the coronavirus pandemic affected the world.
+
+However, such incidents are comparatively rare among Muslims. One of the reasons for this is the belief in Qadr, which the Qur’an provides as a powerful shield against despair and hardship.
+
+“No disaster strikes upon the earth or within yourselves except that it is in a register before We bring it into being. Indeed, that is easy for Allah.”
+
+(The Holy Qur’an 57:22)
+
+The Messenger of Allah ﷺ said:
+
+“Allah wrote the decrees of all created beings fifty thousand years before He created the heavens and the earth, and His Throne was upon the water at that time.”
+
+Narrated by: Abdullah ibn Amr ibn al-As (رضي الله عنه)
+
+Sources: Sahih Muslim (5160), Jami‘ at-Tirmidhi (2082), Musnad Ahmad (6291)`
+    },
+    author: {
+  name: {
+    ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+    en: "Rahmania Ilangar Mandram"
+  },
+  role: {
+    ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+    en: "Rahmania Youth Welfare Association"
   }
+},
+    date: "2026-10-05",
+    dateFormatted: {
+      ta: "05 அக்டோபர் 2026",
+      en: "05 October 2026"
+    },
+    readTime: {
+      ta: "10 நிமிடங்கள் வாசிப்பு",
+      en: "10 min read"
+    },
+    image: "/images/blog/vedi.png"
+  }
+//next blog post can be added here
+
+
+
+
 ];
