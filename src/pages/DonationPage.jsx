@@ -24,7 +24,7 @@ export default function DonationPage() {
           </h1>
           <p className="text-xs sm:text-base text-slate-600">
             {language === 'ta'
-              ? 'ஜனாஸா அடக்கஸ்தல நிலம் வாங்குவதற்கும், பள்ளிவாசல் தினசரி பராமரிப்பு மற்றும் சமூக பணிகளுக்கும் உங்கள் தர்மங்களை வழங்கிடுங்கள்.'
+              ? ' பள்ளிவாசல் பராமரிப்பு மற்றும் சமூக பணிகளுக்கும் உங்கள் தர்மங்களை வழங்கிடுங்கள்.'
               : 'Support acquiring dedicated burial land, mosque facilities, and community relief as lasting Sadaqah Jariyah.'}
           </p>
 
