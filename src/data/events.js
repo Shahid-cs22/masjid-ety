@@ -99,4 +99,38 @@ export const eventsData = [
     },
     whatsappChannel: "https://whatsapp.com/channel/0029VaAIPXO9Bb5tR7L89o0n"
   }
+
+  // Upcoming Events
+
+  //  {
+  //   id: "waqf-rights-awareness",
+  //   slug: "united-community-legal-rights-seminar",
+  //   status: "past",
+  //   title: {
+  //     ta: "வக்ஃபு பாதுகாப்பு & சமூக சட்ட விழிப்புணர்வு கருத்தரங்கம்",
+  //     en: "Waqf Protection & Community Rights Awareness Seminar"
+  //   },
+  //   date: "2025-04-11",
+  //   dateFormatted: {
+  //     ta: "11 ஏப்ரல் 2025",
+  //     en: "11 April 2025"
+  //   },
+  //   time: "01:45 PM",
+  //   location: {
+  //     ta: "ஈத்தாமொழி ஜும்மா பள்ளிவாசல் பிரதான அரங்கம்",
+  //     en: "Eathamozhi Jumma Masjid Main Hall"
+  //   },
+  //   speaker: {
+  //     ta: "சட்ட வல்லுநர்கள் & ஜமாத் பிரமுகர்கள்",
+  //     en: "Legal Experts & Jamath Leaders"
+  //   },
+  //   image: "/images/events/waqf.jpg",
+  //   description: {
+  //     ta: "அரசியலமைப்புச் சட்ட உரிமைகள் மற்றும் வக்ஃபு சொத்துக்களின் பாதுகாப்பு குறித்து ஜமாத் பொதுமக்களுக்கான விழிப்புணர்வு உரை மற்றும் வழிகாட்டல் அமர்வு.",
+  //     en: "Educational seminar discussing constitutional rights, protection of Waqf properties, and legal safeguards for the community."
+  //   },
+  //   whatsappChannel: "https://whatsapp.com/channel/0029VaAIPXO9Bb5tR7L89o0n"
+  // }
+
+  
 ];

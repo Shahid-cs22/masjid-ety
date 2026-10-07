@@ -146,7 +146,7 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
 
 
 
-//blog start
+  //blog start
 
   {
     id: "qadar-the-divine-decree",
@@ -218,15 +218,15 @@ Narrated by: Abdullah ibn Amr ibn al-As (رضي الله عنه)
 Sources: Sahih Muslim (5160), Jami‘ at-Tirmidhi (2082), Musnad Ahmad (6291)`
     },
     author: {
-  name: {
-    ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-    en: "Rahmania Ilangar Mandram"
-  },
-  role: {
-    ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-    en: "Rahmania Youth Welfare Association"
-  }
-},
+      name: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Ilangar Mandram"
+      },
+      role: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Youth Welfare Association"
+      }
+    },
     date: "2026-10-05",
     dateFormatted: {
       ta: "05 அக்டோபர் 2026",
@@ -237,10 +237,158 @@ Sources: Sahih Muslim (5160), Jami‘ at-Tirmidhi (2082), Musnad Ahmad (6291)`
       en: "10 min read"
     },
     image: "/images/blog/vedi.png"
-  }
-//next blog post can be added here
+  },
+  //next blog post can be added here
+
+//   {
+//     id: "qadar-the-divine-decree",
+//     slug: "qadar-the-divine-decree",
+//     category: { ta: "" },
+//     title: {
+//       ta: "",
+//       en: ""
+//     },
+//     excerpt: {
+//       ta: "",
+//       en: ""
+//     },
+//     content: {
+//       ta: `
+// `,
+//       en: ``
+//     },
+//     author: {
+//       name: {
+//         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+//         en: "Rahmania Ilangar Mandram"
+//       },
+//       role: {
+//         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+//         en: "Rahmania Youth Welfare Association"
+//       }
+//     },
+//     date: "2026-10-05",
+//     dateFormatted: {
+//       ta: "05 அக்டோபர் 2026",
+//       en: "05 October 2026"
+//     },
+//     readTime: {
+//       ta: "10 நிமிடங்கள் வாசிப்பு",
+//       en: "10 min read"
+//     },
+//     image: "/images/blog/vedi.png"
+//   }
+
+{
+  id: "rahmania-ilangar-mandram-committee",
+  slug: "rahmania-ilangar-mandram-committee",
+  category: {
+    ta: "சமூக செய்திகள்",
+    en: "Community News"
+  },
+  title: {
+    ta: "ரஹ்மானியா இளைஞர் மன்றம் – நிர்வாகக் குழு உறுப்பினர்கள்",
+    en: "Rahmania Ilangar Mandram – Committee Members"
+  },
+  excerpt: {
+    ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்களை அறிமுகப்படுத்தும் பதிவு.",
+    en: "An introduction to the President, Secretary, Treasurer, and committee members of Rahmania Ilangar Mandram."
+  },
+  content: {
+    ta: `
+ரஹ்மானியா இளைஞர் மன்றம் நிர்வாகக் குழு உறுப்பினர்கள்..
+
+மன்றத்தின் நிர்வாகக் குழு கூட்டத்தில் நடைபெற்ற கலந்துரையாடலின் அடிப்படையில், தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்கள் தேர்வு செய்யப்பட்டனர். அவர்களின் விவரங்கள் பின்வருமாறு:
+
+🕌 நிர்வாகக் குழு
+
+தலைவர்
+முகமது ஷாஹித் (Mohamed Shahid)
+
+செயலாளர்
+முகமது ஹுசைன் (Mohammed Hussain)
+
+பொருளாளர்
+ஹனீஃப் தல்ஹா (Hanif Thalha)
+
+👥 மன்ற உறுப்பினர்கள்
+
+01. ரையான் (Raihan)
+02. முகமது ஹாஷிம் (Mohamed Hashim)
+03. ஆகிஃப் அக்ரம் (Aakif Akram)
+04. முகமது அர்ஷத் (Mohamed Arshad)
+05. ஷஹீத் (Shaheed)
+06. முகமது ரிஃபாத் (Mohamed Rifath)
+07. அன்வர் ராஜா (Anvar Raja)
+08. முகமது சையத் (Mohamed Seyad)
+09. முகமது அல்-சைம் (Mohamed Al-Saim)
+10. முகமது ரஷீத் (Mohamed Rashid)
+11. ஆஷிஃப் அக்தர் (Ashif Akthar)
+12. ஜாஸிம் (Jasim)
+
+“ஒற்றுமையுடன் செயல்படுவோம் – சமூகத்தை முன்னேற்றுவோம்.”
+ரஹ்மானியா இளைஞர் மன்றம்
+சமூக சேவை • இளைஞர் ஒற்றுமை • மனிதநேயம்
+`,
+    en: `
+RAHMANIA ILANGAR MANDRAM – COMMITTEE MEMBERS
+
+Based on the discussions held during the Mandram’s committee meeting, the President, Secretary, Treasurer, and committee members were selected. Their details are as follows:
+
+🕌 EXECUTIVE COMMITTEE
+
+President
+Mohamed Shahid
+
+Secretary
+Mohammed Hussain
+
+Treasurer
+Hanif Thalha
 
 
+👥 COMMITTEE MEMBERS
+
+1. Raihan
+2. Mohamed Hashim
+3. Aakif Akram
+4. Mohamed Arshad
+5. Shaheed
+6. Mohamed Rifath
+7. Anvar Raja
+8. Mohamed Seyad
+9. Mohamed Al-Saim
+10. Mohamed Rashid
+11. Ashif Akthar
+12. Jasim
+
+
+“Let us work together in unity – Let us build a better community.”
+Rahmania Ilangar Mandram
+Social Service • Youth Unity • Humanity
+`
+  },
+  author: {
+    name: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+      en: "Rahmania Ilangar Mandram"
+    },
+    role: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+      en: "Rahmania Youth Welfare Association"
+    }
+  },
+  date: "2026-10-05",
+  dateFormatted: {
+    ta: "05 அக்டோபர் 2026",
+    en: "05 October 2026"
+  },
+  readTime: {
+    ta: "5 நிமிடங்கள் வாசிப்பு",
+    en: "5 min read"
+  },
+  image: "/images/blog/committee.jpeg"
+}
 
 
 ];
