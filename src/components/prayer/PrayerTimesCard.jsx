@@ -147,103 +147,109 @@ export default function PrayerTimesCard({
         </div>
 
         {/* Date Navigation & Selector Controls */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 xs:gap-2.5">
-          {/* Quick Select Buttons: Today / Tomorrow */}
-          <div className="inline-flex rounded-xl p-1 bg-masjid-cream border border-masjid-gold/30">
-            <button
-              type="button"
-              onClick={goToToday}
-              className={`px-2.5 xs:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                isToday
-                  ? 'bg-masjid-green text-white shadow-soft'
-                  : 'text-slate-700 hover:text-masjid-green'
-              }`}
-            >
-              <Sun className="w-3.5 h-3.5" />
-              <span>{language === 'ta' ? 'இன்று' : 'Today'}</span>
-            </button>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 xs:gap-2.5 w-full sm:w-auto">
+          {/* Top Row on Mobile: Today/Tomorrow toggle + Date picker */}
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            {/* Quick Select Buttons: Today / Tomorrow */}
+            <div className="inline-flex rounded-xl p-1 bg-masjid-cream border border-masjid-gold/30 shrink-0">
+              <button
+                type="button"
+                onClick={goToToday}
+                className={`px-2.5 xs:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                  isToday
+                    ? 'bg-masjid-green text-white shadow-soft'
+                    : 'text-slate-700 hover:text-masjid-green'
+                }`}
+              >
+                <Sun className="w-3.5 h-3.5" />
+                <span>{language === 'ta' ? 'இன்று' : 'Today'}</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={goToTomorrow}
-              className={`px-2.5 xs:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                isTomorrow
-                  ? 'bg-masjid-green text-white shadow-soft'
-                  : 'text-slate-700 hover:text-masjid-green'
-              }`}
-            >
-              <Moon className="w-3.5 h-3.5" />
-              <span>{language === 'ta' ? 'நாளை' : 'Tomorrow'}</span>
-            </button>
-          </div>
-
-          {/* Date Picker Input (min = today in Asia/Kolkata, past dates strictly blocked) */}
-          {minSelectableDate && setDate && (
-            <div className="relative inline-flex items-center">
-              <input
-                type="date"
-                id="prayer-date-picker"
-                aria-label={language === 'ta' ? 'தொழுகை தேதியைத் தேர்ந்தெடுக்கவும்' : 'Select Prayer Date'}
-                min={minSelectableDate}
-                value={selectedDate || minSelectableDate}
-                onChange={(e) => setDate(e.target.value)}
-                className="px-2.5 xs:px-3 py-1.5 rounded-xl border border-masjid-gold/40 bg-white text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-masjid-green shadow-soft cursor-pointer w-full sm:w-auto"
-              />
+              <button
+                type="button"
+                onClick={goToTomorrow}
+                className={`px-2.5 xs:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                  isTomorrow
+                    ? 'bg-masjid-green text-white shadow-soft'
+                    : 'text-slate-700 hover:text-masjid-green'
+                }`}
+              >
+                <Moon className="w-3.5 h-3.5" />
+                <span>{language === 'ta' ? 'நாளை' : 'Tomorrow'}</span>
+              </button>
             </div>
-          )}
 
-          {/* Prev / Next Steppers (Prev is strictly disabled when viewing Today) */}
-          <div className="inline-flex items-center gap-1 self-end sm:self-auto">
-            <button
-              type="button"
-              onClick={goToPrevDay}
-              disabled={!canGoPrev}
-              title={
-                !canGoPrev
-                  ? (language === 'ta' ? 'கடந்த தேதிகள் ஆதரிக்கப்படவில்லை' : 'Past dates not supported')
-                  : (language === 'ta' ? 'முந்தைய நாள்' : 'Previous Day')
-              }
-              aria-label={language === 'ta' ? 'முந்தைய நாள்' : 'Previous Day'}
-              className={`p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl border transition-all ${
-                canGoPrev
-                  ? 'bg-white border-masjid-gold/40 text-masjid-green hover:bg-masjid-green hover:text-white shadow-soft cursor-pointer'
-                  : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed opacity-50'
-              }`}
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={goToNextDay}
-              title={language === 'ta' ? 'அடுத்த நாள்' : 'Next Day'}
-              aria-label={language === 'ta' ? 'அடுத்த நாள்' : 'Next Day'}
-              className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl border bg-white border-masjid-gold/40 text-masjid-green hover:bg-masjid-green hover:text-white shadow-soft transition-all cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            {/* Date Picker Input */}
+            {minSelectableDate && setDate && (
+              <div className="relative flex-1 sm:flex-initial">
+                <input
+                  type="date"
+                  id="prayer-date-picker"
+                  aria-label={language === 'ta' ? 'தொழுகை தேதியைத் தேர்ந்தெடுக்கவும்' : 'Select Prayer Date'}
+                  min={minSelectableDate}
+                  value={selectedDate || minSelectableDate}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full sm:w-auto px-2.5 xs:px-3 py-1.5 rounded-xl border border-masjid-gold/40 bg-white text-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-masjid-green shadow-soft cursor-pointer"
+                />
+              </div>
+            )}
           </div>
 
-          {/* Share Button */}
-          <button
-            id="prayer-schedule-share-btn"
-            type="button"
-            onClick={handleShare}
-            disabled={isSharing || loading || !!error}
-            aria-label={language === 'ta' ? 'தொழுகை நேரங்களை பகிர்' : 'Share Prayer Schedule'}
-            title={language === 'ta' ? 'தொழுகை நேரங்களை பகிர்' : 'Share Prayer Schedule'}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 text-xs font-semibold transition-all shadow-soft self-end sm:self-auto ${
-              isSharing || loading || !!error
-                ? 'border-gray-200 text-gray-400 cursor-not-allowed opacity-50 bg-gray-50'
-                : 'border-masjid-gold text-masjid-gold-dark bg-white hover:bg-masjid-gold hover:text-white cursor-pointer active:scale-95'
-            }`}
-          >
-            {isSharing
-              ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              : <Share2 className="w-3.5 h-3.5" />
-            }
-            <span>{language === 'ta' ? 'பகிர்' : 'Share'}</span>
-          </button>
+          {/* Action Row on Mobile: Steppers + Share Button side-by-side */}
+          <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
+            {/* Prev / Next Steppers */}
+            <div className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                onClick={goToPrevDay}
+                disabled={!canGoPrev}
+                title={
+                  !canGoPrev
+                    ? (language === 'ta' ? 'கடந்த தேதிகள் ஆதரிக்கப்படவில்லை' : 'Past dates not supported')
+                    : (language === 'ta' ? 'முந்தைய நாள்' : 'Previous Day')
+                }
+                aria-label={language === 'ta' ? 'முந்தைய நாள்' : 'Previous Day'}
+                className={`p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl border transition-all ${
+                  canGoPrev
+                    ? 'bg-white border-masjid-gold/40 text-masjid-green hover:bg-masjid-green hover:text-white shadow-soft cursor-pointer'
+                    : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed opacity-50'
+                }`}
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={goToNextDay}
+                title={language === 'ta' ? 'அடுத்த நாள்' : 'Next Day'}
+                aria-label={language === 'ta' ? 'அடுத்த நாள்' : 'Next Day'}
+                className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl border bg-white border-masjid-gold/40 text-masjid-green hover:bg-masjid-green hover:text-white shadow-soft transition-all cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Share Button */}
+            <button
+              id="prayer-schedule-share-btn"
+              type="button"
+              onClick={handleShare}
+              disabled={isSharing || loading || !!error}
+              aria-label={language === 'ta' ? 'தொழுகை நேரங்களை பகிர்' : 'Share Prayer Schedule'}
+              title={language === 'ta' ? 'தொழுகை நேரங்களை பகிர்' : 'Share Prayer Schedule'}
+              className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border-2 text-xs font-semibold transition-all shadow-soft flex-1 sm:flex-initial h-[38px] ${
+                isSharing || loading || !!error
+                  ? 'border-gray-200 text-gray-400 cursor-not-allowed opacity-50 bg-gray-50'
+                  : 'border-masjid-gold text-masjid-gold-dark bg-white hover:bg-masjid-gold hover:text-white cursor-pointer active:scale-95'
+              }`}
+            >
+              {isSharing
+                ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                : <Share2 className="w-3.5 h-3.5" />
+              }
+              <span>{language === 'ta' ? 'பகிர்' : 'Share'}</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -267,7 +273,7 @@ export default function PrayerTimesCard({
 
       {/* Prayer Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 animate-pulse">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 animate-pulse">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="h-28 bg-masjid-cream-card rounded-xl"></div>
           ))}
@@ -277,7 +283,7 @@ export default function PrayerTimesCard({
           <p className="text-sm font-semibold">{error}</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
           {prayers.map((prayer) => {
             const rawTime = timings?.[prayer.key];
             const formattedAdhan = format12Hour(rawTime);

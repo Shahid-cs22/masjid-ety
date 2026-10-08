@@ -57,7 +57,7 @@ function MainLayout() {
       />
 
       {/* 4. Page View Content */}
-      <main className="flex-1 w-full min-w-0 pb-16 min-[1380px]:pb-0">
+      <main className="flex-1 w-full min-w-0 pb-24 sm:pb-28 min-[1380px]:pb-0">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />

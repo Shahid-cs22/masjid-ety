@@ -20,9 +20,9 @@ export default function Hero() {
           <BismillahHeader showTranslation={false} className="py-0 my-0 text-masjid-gold-light" />
 
           {/* Subheading / Tagline */}
-          <div className="inline-flex items-center gap-2 px-3 xs:px-4 py-1.5 rounded-full bg-white/10 border border-masjid-gold/40 text-xs sm:text-sm font-medium text-masjid-gold-light max-w-full">
+          <div className="inline-flex items-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-1.5 rounded-full bg-white/10 border border-masjid-gold/40 text-[11px] xs:text-xs sm:text-sm font-medium text-masjid-gold-light max-w-full text-center">
             <span className="w-2 h-2 rounded-full bg-masjid-gold animate-pulse shrink-0"></span>
-            <span className="truncate">{t(siteConfig.tagline)}</span>
+            <span className="text-pretty">{t(siteConfig.tagline)}</span>
           </div>
 
           {/* Main Hero Heading */}

@@ -61,7 +61,7 @@ export default function BankTransferCard() {
         {fields.map((field, idx) => (
           <div
             key={idx}
-            className={`p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+            className={`p-3 sm:p-4 flex items-center justify-between gap-3 ${
               field.highlight ? 'bg-masjid-cream/60' : 'bg-white'
             }`}
           >
@@ -79,7 +79,7 @@ export default function BankTransferCard() {
             </div>
 
             {field.canCopy && (
-              <CopyButton text={field.value} className="self-start sm:self-center shrink-0" />
+              <CopyButton text={field.value} className="shrink-0" />
             )}
           </div>
         ))}
