@@ -45,7 +45,7 @@ Key spiritual pursuits during Ramadan:
 4. Restraining the tongue from vain discourse, gossip, and discord.
 5. Devoting nights to Taraweeh and Tahajjud supplications.
 
-At Eathamozhi Jumma Masjid, community Iftar and 20 Rakats Taraweeh are held every evening. Let us strive to make the utmost use of this sacred opportunity to gain Allah's mercy and forgiveness.`
+At Eathamozhi Jumu'ah Masjid, community Iftar and 20 Rakats Taraweeh are held every evening. Let us strive to make the utmost use of this sacred opportunity to gain Allah's mercy and forgiveness.`
     },
     author: {
       name: { ta: "மௌலவி அஹ்மத் அப்ஸார் (தலைமை இமாம்)", en: "Moulavi Ahmed Absar (Chief Imam)" },

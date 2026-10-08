@@ -19,7 +19,7 @@ export const siteLocation = {
 export const siteConfig = {
   name: {
     ta: "ஈத்தாமொழி ஜும்மா பள்ளிவாசல்",
-    en: "Eathamozhi Jumma Masjid"
+    en: "Eathamozhi Jumu'ah Masjid"
   },
   shortName: {
     ta: "ஈத்தாமொழி பள்ளிவாசல்",
@@ -52,7 +52,7 @@ export const siteConfig = {
     directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=8.1201004,77.3848515"
   },
   seo: {
-    keywords: "Eathamozhi Masjid, Eathamozhi Muslim Mosque, Eathamozhi Jumma Mosque, Rahmanya Ilaingar Mandram, Kanyakumari Muslim Jamath, Prayer Times Eathamozhi",
+    keywords: "Eathamozhi Masjid, Eathamozhi Muslim Mosque, Eathamozhi Jumu'ah Mosque, Rahmanya Ilaingar Mandram, Kanyakumari Muslim Jamath, Prayer Times Eathamozhi",
     defaultDescription: {
       ta: "ஈத்தாமொழி ஜும்மா பள்ளிவாசல் மற்றும் ரஹ்மானியா இளைஞர் மன்றத்தின் அதிகாரப்பூர்வ இணையதளம். தினசரி தொழுகை நேரங்கள், செயல்பாடுகள், நிகழ்வுகள் மற்றும் அறிவிப்புகள்.",
       en: "Official website of Eathamozhi Muslim Mosque and Rahmanya Ilaingar Mandram. Daily prayer times, community activities, events, and notices."

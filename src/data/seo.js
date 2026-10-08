@@ -161,7 +161,7 @@ export const seoPages = {
     },
     en: {
       title: "Prayer Times | Eathamozhi Masjid",
-      description: "Daily five times congregational prayer (Salah) and Friday Jummah prayer timetable for Eathamozhi Masjid."
+      description: "Daily five times congregational prayer (Salah) and Friday Jumu'ah prayer timetable for Eathamozhi Masjid."
     }
   },
   notFound: {

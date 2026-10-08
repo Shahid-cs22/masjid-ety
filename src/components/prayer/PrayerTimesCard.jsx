@@ -35,44 +35,64 @@ export default function PrayerTimesCard({
   const [shareText, setShareText]           = useState('');
   const [shareBlob, setShareBlob]           = useState(null);
 
+  const TAMIL_WEEKDAYS = {
+    Sunday: 'ஞாயிற்றுக்கிழமை',
+    Monday: 'திங்கட்கிழமை',
+    Tuesday: 'செவ்வாய்க்கிழமை',
+    Wednesday: 'புதன்கிழமை',
+    Thursday: 'வியாழக்கிழமை',
+    Friday: 'வெள்ளிக்கிழமை',
+    Saturday: 'சனிக்கிழமை'
+  };
+
+  const TAMIL_MONTHS = {
+    January: 'ஜனவரி',
+    February: 'பிப்ரவரி',
+    March: 'மார்ச்',
+    April: 'ஏப்ரல்',
+    May: 'மே',
+    June: 'ஜூன்',
+    July: 'ஜூலை',
+    August: 'ஆகஸ்ட்',
+    September: 'செப்டம்பர்',
+    October: 'அக்டோபர்',
+    November: 'நவம்பர்',
+    December: 'டிசம்பர்'
+  };
+
   const handleShare = async () => {
     if (isSharing || !timings) return;
     setIsSharing(true);
 
-    const dateLabel = gregorianDate
-      ? `${gregorianDate.weekday?.en}, ${gregorianDate.day} ${gregorianDate.month?.en} ${gregorianDate.year}`
-      : '';
+    const isTa = language === 'ta';
+    let dateLabel = '';
+    if (gregorianDate) {
+      if (isTa) {
+        const wk = TAMIL_WEEKDAYS[gregorianDate.weekday?.en] || gregorianDate.weekday?.en || '';
+        const mo = TAMIL_MONTHS[gregorianDate.month?.en] || gregorianDate.month?.en || '';
+        dateLabel = `${wk}, ${gregorianDate.day} ${mo} ${gregorianDate.year}`;
+      } else {
+        dateLabel = `${gregorianDate.weekday?.en}, ${gregorianDate.day} ${gregorianDate.month?.en} ${gregorianDate.year}`;
+      }
+    } else if (selectedDate) {
+      dateLabel = selectedDate;
+    }
+
     const hijriLabel = hijriDate
-      ? `${hijriDate.day} ${hijriDate.month.en} ${hijriDate.year} AH`
+      ? `${hijriDate.day} ${hijriDate.month?.en || ''} ${hijriDate.year} AH`
       : '';
 
-    // Generate branded image + share text in parallel — both always ready together
+    // Generate branded image + share text in parallel — strictly representing this day's 12:00 AM - 11:59 PM schedule
     const [blob, text] = await Promise.all([
-      generatePrayerImage(timings, prayers, language, dateLabel, hijriLabel),
-      Promise.resolve(buildShareText(timings, prayers, language, dateLabel, hijriLabel))
+      generatePrayerImage(timings, prayers, language, dateLabel, hijriLabel, isToday),
+      Promise.resolve(buildShareText(timings, prayers, language, dateLabel, hijriLabel, isToday))
     ]);
 
     setShareBlob(blob);
     setShareText(text);
 
-    const canShare       = typeof navigator.share === 'function';
-    const imageFile      = blob ? new File([blob], 'prayer-times.png', { type: 'image/png' }) : null;
-    const canShareFiles  = canShare && imageFile && !!navigator.canShare?.({ files: [imageFile] });
-
-    if (canShare) {
-      try {
-        const shareData = { title: 'Eathamozhi Masjid \u2014 Prayer Times', text };
-        if (canShareFiles) shareData.files = [imageFile]; // attach image when supported
-        await navigator.share(shareData);
-        // AbortError = user dismissed the sheet — silently ignore
-      } catch (err) {
-        if (err.name !== 'AbortError') setShowShareModal(true);
-      }
-    } else {
-      // Desktop: open custom modal showing both image + text
-      setShowShareModal(true);
-    }
-
+    // Strictly open only the modal — native share is invoked from within the modal
+    setShowShareModal(true);
     setIsSharing(false);
   };
 
@@ -88,7 +108,8 @@ export default function PrayerTimesCard({
   };
 
   return (
-    <Card className="p-3.5 xs:p-5 sm:p-7 border-2 border-masjid-gold/30">
+    <>
+      <Card className="p-3.5 xs:p-5 sm:p-7 border-2 border-masjid-gold/30">
       {/* 1. Header with Dates, Status & Date Navigation */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-5 mb-5 border-b border-gray-100 gap-4">
         <div>
@@ -348,14 +369,17 @@ export default function PrayerTimesCard({
         </span>
       </div>
 
-      {/* Prayer Schedule Share Modal — desktop fallback */}
+      </Card>
+
+      {/* Prayer Schedule Share Modal — decoupled outside of Card */}
       <ShareModal
         isOpen={showShareModal}
         onClose={() => setShowShareModal(false)}
         shareText={shareText}
         shareBlob={shareBlob}
         language={language}
+        selectedDate={selectedDate}
       />
-    </Card>
+    </>
   );
 }

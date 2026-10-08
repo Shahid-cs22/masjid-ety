@@ -21,7 +21,7 @@ export const galleryItems = [
     },
     caption: {
       ta: "ஈத்தாமொழி ஜும்மா பள்ளிவாசலில் பெருநாள் தொழுகைக்குப் பின் சகோதரத்துவ வாழ்த்துகள் பரிமாற்றம்.",
-      en: "Warm fraternal greetings and takbeer after Eid prayers at Eathamozhi Jumma Masjid."
+      en: "Warm fraternal greetings and takbeer after Eid prayers at Eathamozhi Jumu'ah Masjid."
     },
     year: "2026"
   },
@@ -77,7 +77,7 @@ export const galleryItems = [
     },
     caption: {
       ta: " ஈத்தாமொழி ஜும்மா பள்ளிவாசல் சமூக உறுப்பினர்கள் மற்றும் ரஹ்மானியா இளைஞர் மன்றம் தன்னார்வலர்களின் ஈதுல் ஃஅதா 2026 குழு புகைப்படம்.",
-      en: "Eid al Adha 2026 group photo of Eathamozhi Jumma Masjid congregation members and Rahmanya Youth Association volunteers."
+      en: "Eid al Adha 2026 group photo of Eathamozhi Jumu'ah Masjid congregation members and Rahmanya Youth Association volunteers."
     },
     year: "2026"
   },

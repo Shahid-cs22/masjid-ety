@@ -51,7 +51,7 @@ export default function PrayerTimesPage() {
           <p className="text-xs sm:text-base text-slate-600">
             {language === 'ta'
               ? 'ஈத்தாமொழி ஜும்மா பள்ளிவாசலின் துல்லியமான அதான் மற்றும் ஜமாஅத் நேர அட்டவணை (ஆசியா/கொல்கத்தா).'
-              : 'Accurate dynamic Adhan and congregation schedules for Eathamozhi Jumma Masjid (Asia/Kolkata).'}
+              : "Accurate dynamic Adhan and congregation schedules for Eathamozhi Jumu'ah Masjid (Asia/Kolkata)."}
           </p>
         </div>
 

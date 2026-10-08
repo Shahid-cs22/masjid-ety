@@ -18,7 +18,7 @@ export const eventsData = [
     time: "06:28 PM",
     location: {
       ta: "ஈத்தாமொழி ஜும்மா பள்ளிவாசல் வளாகம்",
-      en: "Eathamozhi Jumma Masjid Campus"
+      en: "Eathamozhi Jumu'ah Masjid Campus"
     },
     speaker: {
       ta: "மௌலவி அஹ்மத் அப்ஸார் (தலைமை இமாம்)",
@@ -86,7 +86,7 @@ export const eventsData = [
     time: "01:45 PM",
     location: {
       ta: "ஈத்தாமொழி ஜும்மா பள்ளிவாசல் பிரதான அரங்கம்",
-      en: "Eathamozhi Jumma Masjid Main Hall"
+      en: "Eathamozhi Jumu'ah Masjid Main Hall"
     },
     speaker: {
       ta: "சட்ட வல்லுநர்கள் & ஜமாத் பிரமுகர்கள்",
@@ -118,7 +118,7 @@ export const eventsData = [
   //   time: "01:45 PM",
   //   location: {
   //     ta: "ஈத்தாமொழி ஜும்மா பள்ளிவாசல் பிரதான அரங்கம்",
-  //     en: "Eathamozhi Jumma Masjid Main Hall"
+  //     en: "Eathamozhi Jumu'ah Masjid Main Hall"
   //   },
   //   speaker: {
   //     ta: "சட்ட வல்லுநர்கள் & ஜமாத் பிரமுகர்கள்",

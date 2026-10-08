@@ -10,7 +10,7 @@ export const announcementsData = [
     category: { ta: "நிதி வேண்டுகோள்", en: "Fund Appeal" },
     title: {
       ta: "ஜும்ஆ பள்ளிவாசல் கழிப்பறை மற்றும் பராமரிப்பு பணிகளுக்கான நிதிக்கு உதவுங்கள்",
-      en: "Urgent Appeal: Contribution for Jummah Masjid Restroom & Maintenance Fund"
+      en: "Urgent Appeal: Contribution for Jumu'ah Masjid Restroom & Maintenance Fund"
     },
     date: "2026-03-01",
     dateFormatted: { ta: "01 மார்ச் 2026", en: "01 March 2026" },

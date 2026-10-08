@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 export default function Modal({ isOpen, onClose, children, title, size = 'md' }) {
@@ -22,33 +23,37 @@ export default function Modal({ isOpen, onClose, children, title, size = 'md' })
     full: 'max-w-5xl'
   };
 
-  return (
+  const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className={`relative w-full ${sizes[size] || sizes.md} bg-white rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 max-h-[90vh] flex flex-col`}
+        className={`relative w-full ${sizes[size] || sizes.md} bg-white rounded-2xl border-2 border-masjid-gold/40 shadow-elevated overflow-hidden max-h-[92vh] flex flex-col`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-masjid-cream">
-          {title && <h3 className="text-lg font-bold text-masjid-green">{title}</h3>}
+        {/* Header — Styled consistently with webapp cards */}
+        <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-masjid-gold/20 bg-masjid-cream">
+          {title && <h3 className="text-base sm:text-lg font-bold text-masjid-green">{title}</h3>}
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="p-1.5 ml-auto rounded-full text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 transition-colors"
+            className="p-1.5 ml-auto rounded-full text-slate-500 hover:text-masjid-green hover:bg-masjid-gold/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 overflow-y-auto flex-1">{children}</div>
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1">{children}</div>
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined'
+    ? createPortal(modalContent, document.body)
+    : modalContent;
 }

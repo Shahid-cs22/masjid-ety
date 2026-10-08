@@ -23,9 +23,9 @@ export const prayerConfig = {
   // Masjid-Specific Iqamah / Congregation (Jama'ah) Delays (minutes after Azan or fixed times)
   iqamahSchedule: {
     Fajr: {
-      delayMinutes: 20,
+      delayMinutes: 30,
       fixedTime: null,
-      notes: { ta: "சுப்ஹு அதானுக்கு பின் 20 நிமிடங்கள்", en: "20 minutes after Azan" }
+      notes: { ta: "சுப்ஹு அதானுக்கு பின் 30 நிமிடங்கள்", en: "30 minutes after Azan" }
     },
     Dhuhr: {
       delayMinutes: 15,
@@ -33,9 +33,9 @@ export const prayerConfig = {
       notes: { ta: "மதியம் 01:15 மணிக்கு ஜமாஅத்", en: "Jama'ah at 01:15 PM" }
     },
     Asr: {
-      delayMinutes: 20,
+      delayMinutes: 15,
       fixedTime: null,
-      notes: { ta: "மாலை 05:00 மணிக்கு ஜமாஅத்", en: "Jama'ah at 05:00 PM" }
+      notes: { ta: "அதானுக்கு பின் 15 நிமிடங்கள்", en: "15 minutes after Azan" }
     },
     Maghrib: {
       delayMinutes: 5,
@@ -45,7 +45,7 @@ export const prayerConfig = {
     Isha: {
       delayMinutes: 15,
       fixedTime: null,
-      notes: { ta: "அதானுக்கு பின் 15 நிமிடங்கள் ", en: "Jama'ah at 08:30 PM" }
+      notes: { ta: "அதானுக்கு பின் 15 நிமிடங்கள்", en: "15 minutes after Azan" }
     }
   },
 
@@ -77,7 +77,7 @@ export const prayerConfig = {
       adhaTime: "07:30 AM",
       location: {
         ta: "ஈத்தாமொழி ஜும்மா பள்ளிவாசல் மைதானம்",
-        en: "Eathamozhi Jumma Masjid Ground"
+        en: "Eathamozhi Jumu'ah Masjid Ground"
       }
     }
   },

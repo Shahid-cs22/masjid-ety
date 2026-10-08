@@ -152,7 +152,7 @@ export default function SEO({
       alternateName: [
         SITE_METADATA.name.ta,
         'Eathamozhi Muslim Mosque',
-        'Eathamozhi Jumma Masjid',
+        "Eathamozhi Jumu'ah Masjid",
         'Eathamozhi Muslim Jamath'
       ],
       url: SITE_METADATA.siteUrl,

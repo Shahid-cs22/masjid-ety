@@ -1,4 +1,4 @@
-# Eathamozhi Jumma Masjid (ஈத்தாமொழி ஜும்மா பள்ளிவாசல்)
+# Eathamozhi Jumu'ah Masjid (ஈத்தாமொழி ஜும்மா பள்ளிவாசல்)
 ### Official Bilingual Website — Eathamozhi Muslim Jamath & Rahmanya Ilaingar Mandram
 
 A modern, fast, and fully bilingual (Tamil & English) static web application built from scratch with **React, Vite, and Tailwind CSS in 100% pure JavaScript** (zero TypeScript).
