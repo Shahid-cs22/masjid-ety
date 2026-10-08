@@ -16,7 +16,7 @@ export const prayerConfig = {
   // AlAdhan API Settings
   apiSettings: {
     method: 1, // 1: University of Islamic Sciences, Karachi (South Asia standard)
-    school: 1, // 1: Shafi'i (Standard in Kanyakumari / Coastal Tamil Nadu)
+    school: 0, // 0: Shafi'i (Standard in Kanyakumari / Coastal Tamil Nadu) — 1 is Hanafi (gives later Asr)
     latitudeAdjustmentMethod: 3
   },
 
@@ -33,7 +33,7 @@ export const prayerConfig = {
       notes: { ta: "மதியம் 01:15 மணிக்கு ஜமாஅத்", en: "Jama'ah at 01:15 PM" }
     },
     Asr: {
-      delayMinutes: 3720,
+      delayMinutes: 20,
       fixedTime: null,
       notes: { ta: "மாலை 05:00 மணிக்கு ஜமாஅத்", en: "Jama'ah at 05:00 PM" }
     },

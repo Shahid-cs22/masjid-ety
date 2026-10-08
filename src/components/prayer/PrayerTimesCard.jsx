@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { format12Hour } from '../../lib/prayerApi';
 import { prayerConfig } from '../../data/prayers';
 import { useLanguage } from '../../context/LanguageContext';
-import { Clock, Calendar, ChevronLeft, ChevronRight, Sun, Moon, CalendarDays } from 'lucide-react';
+import { Clock, Calendar, ChevronLeft, ChevronRight, Sun, Moon, CalendarDays, Share2, Loader2 } from 'lucide-react';
 import Card from '../common/Card';
+import ShareModal from './ShareModal';
+import { buildShareText, generatePrayerImage } from '../../lib/shareUtils';
 
 export default function PrayerTimesCard({
   timings,
@@ -26,6 +28,53 @@ export default function PrayerTimesCard({
 }) {
   const { language } = useLanguage();
   const prayers = prayerConfig.prayerDefinitions;
+
+  // ── Share state ────────────────────────────────────────────────────────────
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [isSharing, setIsSharing]           = useState(false);
+  const [shareText, setShareText]           = useState('');
+  const [shareBlob, setShareBlob]           = useState(null);
+
+  const handleShare = async () => {
+    if (isSharing || !timings) return;
+    setIsSharing(true);
+
+    const dateLabel = gregorianDate
+      ? `${gregorianDate.weekday?.en}, ${gregorianDate.day} ${gregorianDate.month?.en} ${gregorianDate.year}`
+      : '';
+    const hijriLabel = hijriDate
+      ? `${hijriDate.day} ${hijriDate.month.en} ${hijriDate.year} AH`
+      : '';
+
+    // Generate branded image + share text in parallel — both always ready together
+    const [blob, text] = await Promise.all([
+      generatePrayerImage(timings, prayers, language, dateLabel, hijriLabel),
+      Promise.resolve(buildShareText(timings, prayers, language, dateLabel, hijriLabel))
+    ]);
+
+    setShareBlob(blob);
+    setShareText(text);
+
+    const canShare       = typeof navigator.share === 'function';
+    const imageFile      = blob ? new File([blob], 'prayer-times.png', { type: 'image/png' }) : null;
+    const canShareFiles  = canShare && imageFile && !!navigator.canShare?.({ files: [imageFile] });
+
+    if (canShare) {
+      try {
+        const shareData = { title: 'Eathamozhi Masjid \u2014 Prayer Times', text };
+        if (canShareFiles) shareData.files = [imageFile]; // attach image when supported
+        await navigator.share(shareData);
+        // AbortError = user dismissed the sheet — silently ignore
+      } catch (err) {
+        if (err.name !== 'AbortError') setShowShareModal(true);
+      }
+    } else {
+      // Desktop: open custom modal showing both image + text
+      setShowShareModal(true);
+    }
+
+    setIsSharing(false);
+  };
 
   // Title based on selected date
   const getSectionTitle = () => {
@@ -153,6 +202,27 @@ export default function PrayerTimesCard({
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
+
+          {/* Share Button */}
+          <button
+            id="prayer-schedule-share-btn"
+            type="button"
+            onClick={handleShare}
+            disabled={isSharing || loading || !!error}
+            aria-label={language === 'ta' ? 'தொழுகை நேரங்களை பகிர்' : 'Share Prayer Schedule'}
+            title={language === 'ta' ? 'தொழுகை நேரங்களை பகிர்' : 'Share Prayer Schedule'}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 text-xs font-semibold transition-all shadow-soft self-end sm:self-auto ${
+              isSharing || loading || !!error
+                ? 'border-gray-200 text-gray-400 cursor-not-allowed opacity-50 bg-gray-50'
+                : 'border-masjid-gold text-masjid-gold-dark bg-white hover:bg-masjid-gold hover:text-white cursor-pointer active:scale-95'
+            }`}
+          >
+            {isSharing
+              ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              : <Share2 className="w-3.5 h-3.5" />
+            }
+            <span>{language === 'ta' ? 'பகிர்' : 'Share'}</span>
+          </button>
         </div>
       </div>
 
@@ -277,6 +347,15 @@ export default function PrayerTimesCard({
           {language === 'ta' ? 'தலைமை இமாம் முன்னிலையில்' : 'Led by Chief Imam'}
         </span>
       </div>
+
+      {/* Prayer Schedule Share Modal — desktop fallback */}
+      <ShareModal
+        isOpen={showShareModal}
+        onClose={() => setShowShareModal(false)}
+        shareText={shareText}
+        shareBlob={shareBlob}
+        language={language}
+      />
     </Card>
   );
 }
