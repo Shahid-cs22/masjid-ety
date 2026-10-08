@@ -322,9 +322,8 @@ Sources: Sahih Muslim (5160), Jami‘ at-Tirmidhi (2082), Musnad Ahmad (6291)`
 07. அன்வர் ராஜா (Anvar Raja)
 08. முகமது சையத் (Mohamed Seyad)
 09. முகமது அல்-சைம் (Mohamed Al-Saim)
-10. முகமது ரஷீத் (Mohamed Rashid)
-11. ஆஷிஃப் அக்தர் (Ashif Akthar)
-12. ஜாஸிம் (Jasim)
+10. ஆஷிஃப் அக்தர் (Ashif Akthar)
+11. ஜாஸிம் (Jasim)
 
 “ஒற்றுமையுடன் செயல்படுவோம் – சமூகத்தை முன்னேற்றுவோம்.”
 ரஹ்மானியா இளைஞர் மன்றம்
@@ -358,9 +357,8 @@ Hanif Thalha
 7. Anvar Raja
 8. Mohamed Seyad
 9. Mohamed Al-Saim
-10. Mohamed Rashid
-11. Ashif Akthar
-12. Jasim
+10. Ashif Akthar
+11. Jasim
 
 
 “Let us work together in unity – Let us build a better community.”
