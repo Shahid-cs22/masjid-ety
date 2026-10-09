@@ -386,6 +386,158 @@ Social Service • Youth Unity • Humanity
     en: "5 min read"
   },
   image: "/images/blog/committee.jpeg"
+},
+
+
+{
+  id: "astrology-in-islam",
+  slug: "astrology-in-islam",
+  category: {
+    ta: "இஸ்லாமிய வழிகாட்டுதல்",
+    en: "Islamic Guidance"
+  },
+  title: {
+    ta: "இஸ்லாத்தில் பார்வை ஜோசியம் – திருக்குர்ஆன் கூறும் உண்மை",
+    en: "Astrology in Islam – The Truth According to the Quran"
+  },
+  excerpt: {
+    ta: "மறைவானவற்றையும் எதிர்காலத்தையும் ஜோசியத்தால் அறிய முடியுமா? ஜோசியம் பற்றித் திருக்குர்ஆன் கூறும் வழிகாட்டுதல்களை அறிந்து, நமது ஈமானைப் பாதுகாப்போம்.",
+    en: "Can astrology reveal the unseen and predict the future? Explore the Quranic guidance on fortune-telling and learn why Muslims should protect their faith."
+  },
+  content: {
+    ta: `
+<h2>இஸ்லாத்தில் ஜோசியம்: உண்மை என்ன?</h2>
+
+<p>அன்புள்ள இஸ்லாமிய சகோதர, சகோதரிகளே! சற்று நிதானமாகச் சிந்தித்துப் பாருங்கள். உங்களைப் போன்ற ஒரு மனிதரால், உங்களுடைய எதிர்காலத்தில் என்ன நடக்கப்போகிறது என்பதை முழுமையாக அறிந்துகொள்ள முடியுமா?</p>
+
+<p>நமது எதிர்காலத்தில் நடக்கவிருக்கும் அனைத்தையும் ஜோசியத்தால் முன்கூட்டியே அறிந்துகொள்ள முடியும் என்றால், உலகில் ஏற்படும் எதிர்பாராத விபத்துகள், பேரிடர்கள் மற்றும் துயரங்களை ஏன் துல்லியமாகக் கணித்து மக்களை எச்சரிக்க முடியவில்லை?</p>
+
+<h3>சிந்தித்துப் பாருங்கள்!</h3>
+
+<p>2025 ஜூன் 12 அன்று அகமதாபாத்திலிருந்து புறப்பட்ட Air India Flight AI-171 விமானம் விபத்துக்குள்ளானது. இதுபோன்ற துயரச் சம்பவங்கள், மனிதனுடைய அறிவுக்கும் கணிப்புகளுக்கும் எல்லைகள் உள்ளன என்பதை நினைவூட்டுகின்றன.</p>
+
+<p>எதிர்காலத்தை ஜோசியத்தால் முழுமையாக அறிய முடியும் என்றால், மரணம் எப்போது வரும் என்பதையும், வாழ்க்கையில் என்னென்ன நிகழும் என்பதையும் ஜோசியர்களால் உறுதியாகக் கூற முடியுமா? தங்களுடைய வாழ்க்கையில்கூட எதிர்பாராத சோதனைகளைச் சந்திக்கும் மனிதர்களால் மற்றவர்களின் எதிர்காலத்தை முழுமையாக அறிய முடியுமா?</p>
+
+<h3>1. மறைவானவற்றை அல்லாஹ்வைத் தவிர வேறு யாரும் அறியமாட்டார்கள்</h3>
+
+<p><strong>திருக்குர்ஆன் — ஸூரத்துந் நம்ல் (27:65)</strong></p>
+
+<p dir="rtl">قُل لَّا يَعْلَمُ مَن فِي السَّمَاوَاتِ وَالْأَرْضِ الْغَيْبَ إِلَّا اللَّهُ</p>
+
+<p><strong>பொருள்:</strong> “வானங்களிலும் பூமியிலும் உள்ள எவரும் மறைவானவற்றை அறியமாட்டார்கள்; அல்லாஹ்வைத் தவிர.”</p>
+
+<p>மறைவானவற்றைப் பற்றிய முழுமையான அறிவு அல்லாஹ்வுக்கே உரியது என்பதை இந்த வசனம் தெளிவுபடுத்துகிறது.</p>
+
+<h3>2. நாளை என்ன நடக்கும் என்பதை மனிதன் அறியமாட்டான்</h3>
+
+<p><strong>திருக்குர்ஆன் — ஸூரத்து லுக்மான் (31:34)</strong></p>
+
+<p dir="rtl">وَمَا تَدْرِي نَفْسٌ مَّاذَا تَكْسِبُ غَدًا وَمَا تَدْرِي نَفْسٌ بِأَيِّ أَرْضٍ تَمُوتُ</p>
+
+<p><strong>பொருள்:</strong> “நாளை தான் என்ன சம்பாதிக்கப்போகிறது என்பதை எந்த ஆன்மாவும் அறியாது; தான் எந்தப் பூமியில் மரணிப்போம் என்பதையும் எந்த ஆன்மாவும் அறியாது.”</p>
+
+<p>நாளை நமக்கு என்ன நடக்கும், எப்போது மரணம் வரும் என்பதை மனிதனால் முழுமையாக அறிந்துகொள்ள முடியாது என்பதை இந்த வசனம் உணர்த்துகிறது.</p>
+
+<h3>3. மறைவானவற்றின் திறவுகோல்கள் அல்லாஹ்விடமே உள்ளன</h3>
+
+<p><strong>திருக்குர்ஆன் — ஸூரத்துல் அன்ஆம் (6:59)</strong></p>
+
+<p dir="rtl">وَعِندَهُ مَفَاتِحُ الْغَيْبِ لَا يَعْلَمُهَا إِلَّا هُوَ</p>
+
+<p><strong>பொருள்:</strong> “மறைவானவற்றின் திறவுகோல்கள் அவனிடமே உள்ளன. அவற்றை அவனைத் தவிர வேறு யாரும் அறியமாட்டார்கள்.”</p>
+
+<h3>ஜோசியத்தை நம்புவதற்கு முன் சிந்திப்போம்!</h3>
+
+<p>அன்புள்ள சகோதர, சகோதரிகளே! வாழ்க்கையில் கஷ்டங்கள் வரும்போது அல்லாஹ்விடம் உதவி தேடுவோம். எதிர்காலத்தை நினைத்துப் பயப்படும்போது அல்லாஹ்வின் மீது நம்பிக்கை வைப்போம். நம்மால் இயன்ற முயற்சிகளைச் செய்து, நல்ல முடிவுகளுக்காக அல்லாஹ்விடம் பிரார்த்திப்போம்.</p>
+
+<p>ஜோசியம், ராசிபலன் அல்லது குறி சொல்லுதல் போன்றவற்றின் மூலம் மறைவான எதிர்காலத்தை அறிந்துகொள்ளலாம் என்று நம்புவதற்குப் பதிலாக, திருக்குர்ஆன் மற்றும் நபிவழியின் அடிப்படையில் நமது வாழ்க்கையை அமைத்துக்கொள்வோம்.</p>
+
+<p><strong>சிந்தித்துப் பாருங்கள்! உண்மையை உணருங்கள்! அல்லாஹ்வின் மீது நம்பிக்கை வையுங்கள்!</strong></p>
+
+<p>நமது ஈமானைப் பாதுகாத்து, இஸ்லாமிய வழிகாட்டுதலின்படி வாழ்வோம்.</p>
+
+<p><em>அல்லாஹ் நம் அனைவருக்கும் நேர்வழியைக் காட்டி, உண்மையை உணர்ந்து செயல்படும் நற்பாக்கியத்தை வழங்குவானாக. ஆமீன்.</em></p>
+
+<h3>திருக்குர்ஆன் ஆதாரங்கள்</h3>
+<ul>
+<li><a href="https://quran.com/27/65">ஸூரத்துந் நம்ல் 27:65</a></li>
+<li><a href="https://quran.com/31/34">ஸூரத்து லுக்மான் 31:34</a></li>
+<li><a href="https://quran.com/6/59">ஸூரத்துல் அன்ஆம் 6:59</a></li>
+</ul>
+`,
+    en: `
+<h2>Astrology in Islam: What Is the Truth?</h2>
+
+<p>Dear Muslim brothers and sisters, let us pause and reflect. Can one human being know everything that will happen in another person's future?</p>
+
+<p>If astrology could reveal the entire future, could astrologers reliably predict every unexpected accident, disaster, and hardship before it occurs? Can a human being guarantee when another person will die or exactly what tomorrow will bring?</p>
+
+<h3>1. None Knows the Unseen Except Allah</h3>
+
+<p><strong>The Quran — Surah An-Naml (27:65)</strong></p>
+
+<p dir="rtl">قُل لَّا يَعْلَمُ مَن فِي السَّمَاوَاتِ وَالْأَرْضِ الْغَيْبَ إِلَّا اللَّهُ</p>
+
+<p><strong>Meaning:</strong> “Say, ‘None in the heavens and earth knows the unseen except Allah.’”</p>
+
+<p>This verse teaches that complete knowledge of the unseen belongs to Allah alone.</p>
+
+<h3>2. No Soul Knows What It Will Earn Tomorrow</h3>
+
+<p><strong>The Quran — Surah Luqman (31:34)</strong></p>
+
+<p dir="rtl">وَمَا تَدْرِي نَفْسٌ مَّاذَا تَكْسِبُ غَدًا وَمَا تَدْرِي نَفْسٌ بِأَيِّ أَرْضٍ تَمُوتُ</p>
+
+<p><strong>Meaning:</strong> “No soul knows what it will earn tomorrow, and no soul knows in what land it will die.”</p>
+
+<p>This verse reminds us that human beings do not possess complete knowledge of tomorrow or the time and place of their death.</p>
+
+<h3>3. The Keys of the Unseen Belong to Allah</h3>
+
+<p><strong>The Quran — Surah Al-An'am (6:59)</strong></p>
+
+<p dir="rtl">وَعِندَهُ مَفَاتِحُ الْغَيْبِ لَا يَعْلَمُهَا إِلَّا هُوَ</p>
+
+<p><strong>Meaning:</strong> “With Him are the keys of the unseen; none knows them except Him.”</p>
+
+<h3>Think Before Believing in Fortune-Telling</h3>
+
+<p>Dear brothers and sisters, when difficulties arise, seek Allah's help. When you feel anxious about the future, place your trust in Allah, make responsible decisions, take the necessary steps, and pray for what is good.</p>
+
+<p>Rather than relying on horoscopes or fortune-telling to discover the unseen, build your life upon the guidance of the Quran and the Sunnah.</p>
+
+<p><strong>Reflect on the truth. Protect your faith. Place your trust in Allah.</strong></p>
+
+<p>May Allah guide us all to the straight path and grant us the wisdom to recognise the truth and act upon it. Ameen.</p>
+
+<h3>Quranic References</h3>
+<ul>
+<li><a href="https://quran.com/27/65">Surah An-Naml 27:65</a></li>
+<li><a href="https://quran.com/31/34">Surah Luqman 31:34</a></li>
+<li><a href="https://quran.com/6/59">Surah Al-An'am 6:59</a></li>
+</ul>
+`
+  },
+  author: {
+    name: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+      en: "Rahmania Ilangar Mandram"
+    },
+    role: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+      en: "Rahmania Youth Welfare Association"
+    }
+  },
+  date: "2026-10-09",
+  dateFormatted: {
+    ta: "09 அக்டோபர் 2026",
+    en: "09 October 2026"
+  },
+  readTime: {
+    ta: "5 நிமிடங்கள் வாசிப்பு",
+    en: "5 min read"
+  },
+  image: "/images/blog/astrology_in_islam.jpeg"
 }
 
 
