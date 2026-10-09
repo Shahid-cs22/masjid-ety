@@ -138,7 +138,7 @@ export default function EventDetailPage() {
             </div>
 
             {/* Description */}
-            <div className="prose max-w-none text-slate-700 text-xs sm:text-base leading-relaxed text-left sm:text-justify space-y-4">
+            <div className="prose max-w-none text-slate-700 text-xs sm:text-base leading-relaxed text-justify space-y-4">
               <p>{t(event.description)}</p>
             </div>
 
@@ -148,7 +148,7 @@ export default function EventDetailPage() {
                 <p className="font-arabic text-lg xs:text-xl sm:text-2xl text-masjid-green leading-loose text-right" dir="rtl">
                   {event.quranQuote.arabic}
                 </p>
-                <p className="text-xs sm:text-sm text-slate-700 italic border-t border-masjid-gold/20 pt-2">
+                <p className="text-xs sm:text-sm text-slate-700 italic border-t border-masjid-gold/20 pt-2 text-justify">
                   {t(event.quranQuote)}
                 </p>
               </div>

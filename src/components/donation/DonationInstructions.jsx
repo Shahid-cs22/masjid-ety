@@ -28,7 +28,7 @@ export default function DonationInstructions() {
                   <h4 className="font-bold text-sm sm:text-base text-slate-900 mb-1">
                     {language === 'ta' ? p.title.ta : p.title.en}
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
                     {language === 'ta' ? p.description.ta : p.description.en}
                   </p>
                 </div>
@@ -49,7 +49,7 @@ export default function DonationInstructions() {
               <h4 className="font-bold text-base text-masjid-green">
                 {language === 'ta' ? 'ரசீது மற்றும் உறுதிப்படுத்தல்' : 'Receipt & Confirmation'}
               </h4>
-              <p className="text-xs sm:text-sm text-slate-700 mt-1 max-w-xl">
+              <p className="text-xs sm:text-sm text-slate-700 mt-1 max-w-xl text-justify">
                 {language === 'ta' ? receiptContact.instructions.ta : receiptContact.instructions.en}
               </p>
             </div>

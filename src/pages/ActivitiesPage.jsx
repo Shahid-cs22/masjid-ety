@@ -109,7 +109,7 @@ export default function ActivitiesPage() {
                       {t(act.title)}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-left sm:text-justify">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
                       {t(act.description)}
                     </p>
                   </div>

@@ -59,7 +59,7 @@ export default function AnnouncementsPage() {
                 </div>
               </div>
 
-              <p className="text-xs sm:text-base text-slate-700 leading-relaxed text-left sm:text-justify">
+              <p className="text-xs sm:text-base text-slate-700 leading-relaxed text-justify">
                 {t(item.message)}
               </p>
 

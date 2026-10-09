@@ -159,7 +159,7 @@ export default function PrayerTimesPage() {
               </div>
             </div>
 
-            <p className="mt-4 text-xs text-slate-500 bg-masjid-cream p-3 rounded-lg leading-relaxed">
+            <p className="mt-4 text-xs text-slate-500 bg-masjid-cream p-3 rounded-lg leading-relaxed text-justify">
               {language === 'ta' ? specialPrayers.jumuah.notes.ta : specialPrayers.jumuah.notes.en}
             </p>
           </Card>
@@ -195,7 +195,7 @@ export default function PrayerTimesPage() {
               </div>
             </div>
 
-            <p className="mt-4 text-xs text-slate-500 bg-masjid-cream p-3 rounded-lg leading-relaxed">
+            <p className="mt-4 text-xs text-slate-500 bg-masjid-cream p-3 rounded-lg leading-relaxed text-justify">
               {language === 'ta' ? specialPrayers.ramadan.notes.ta : specialPrayers.ramadan.notes.en}
             </p>
           </Card>

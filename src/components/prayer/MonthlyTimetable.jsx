@@ -53,7 +53,7 @@ export default function MonthlyTimetable() {
 
         <div className="mt-4 p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2">
           <Info className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-          <p>
+          <p className="text-justify leading-relaxed">
             {language === 'ta'
               ? 'ஈத்தாமொழி ஜும்மா பள்ளிவாசலின் தினசரி அதான் நேரங்கள் AlAdhan விண்வெளி கணிப்பு அமைப்பின் மூலம் நேரலையாக கணக்கிடப்படுகிறது. ஜமாஅத் (இகாமத்) நேரங்கள் பள்ளிவாசல் நிர்வாக சபை முடிவின்படி நிர்ணயிக்கப்பட்டுள்ளன.'
               : 'Daily Adhan times for Eathamozhi Masjid are dynamically retrieved in real-time via the AlAdhan API. Jama\'ah (Iqamah) times are established by the Masjid executive committee.'}

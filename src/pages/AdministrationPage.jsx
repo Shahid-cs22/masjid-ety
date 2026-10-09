@@ -84,7 +84,7 @@ export default function AdministrationPage() {
                   </h2>
                 </div>
 
-                <p className="text-xs sm:text-base text-slate-700 leading-relaxed text-left sm:text-justify">
+                <p className="text-xs sm:text-base text-slate-700 leading-relaxed text-justify">
                   {t(imam.bio)}
                 </p>
 
@@ -299,7 +299,7 @@ export default function AdministrationPage() {
                 <h4 className="font-bold text-sm xs:text-base text-slate-900 mb-2">
                   {t(dept.title)}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
                   {t(dept.description)}
                 </p>
               </Card>

@@ -116,7 +116,7 @@ export default function EventsPage() {
                     </div>
                   )}
 
-                  <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed text-justify">
                     {t(event.description)}
                   </p>
                 </div>

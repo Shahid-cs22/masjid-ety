@@ -33,7 +33,7 @@ export default function DonationPage() {
             <p className="font-arabic text-lg xs:text-xl text-masjid-green text-right mb-1" dir="rtl">
               مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ
             </p>
-            <p className="text-xs text-slate-600 italic">
+            <p className="text-xs text-slate-600 italic text-justify">
               {language === 'ta'
                 ? 'அல்லாஹ்வின் பாதையில் தங்கள் செல்வங்களை செலவிடுபவர்களுக்கு உதாரணம்: ஒரு வித்து; அது ஏழு கதிர்களை முளைக்க வைக்கிறது. (அல்குர்ஆன் 2:261)'
                 : 'The example of those who spend their wealth in the way of Allah is like a seed which grows seven spikes. (Quran 2:261)'}

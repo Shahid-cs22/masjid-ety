@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   MapPin,
   Phone,
@@ -20,7 +20,9 @@ import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Footer() {
   const { t, language } = useLanguage();
+  const location = useLocation();
   const currentYear = new Date().getFullYear();
+  const isExcludedPage = location.pathname === '/' || location.pathname === '/about';
 
   const getSocialIcon = (id) => {
     switch (id) {
@@ -62,7 +64,9 @@ export default function Footer() {
               بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
             </p>
 
-            <p className="text-xs sm:text-sm text-white/80 leading-relaxed text-left sm:text-justify text-wrap-safe">
+            <p className={`text-xs sm:text-sm text-white/80 leading-relaxed text-wrap-safe ${
+              isExcludedPage ? 'text-left sm:text-justify' : 'text-justify'
+            }`}>
               {language === 'ta'
                 ? 'கன்னியாகுமரி மாவட்டம் ஈத்தாமொழி முஸ்லிம் ஜமாத் மற்றும் ரஹ்மானியா இளைஞர் மன்றத்தின் வழிகாட்டுதலில் இயங்கும் உன்னத சமூக ஆன்மீக மையம்.'
                 : 'A dedicated spiritual and community center operating under Eathamozhi Muslim Jamath & Rahmanya Ilaingar Mandram, Kanyakumari District.'}
