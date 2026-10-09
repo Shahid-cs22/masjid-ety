@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { blogPosts } from '../data/blog';
 import { Calendar, Clock, User, ArrowLeft, MessageCircle } from 'lucide-react';
+import BlogContent from '../components/blog/BlogContent';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
@@ -121,9 +122,7 @@ export default function BlogDetailPage() {
           )}
 
           {/* Article Body Content */}
-          <div className="text-slate-800 text-xs sm:text-base leading-relaxed space-y-4 whitespace-pre-line text-left sm:text-justify">
-            {t(post.content)}
-          </div>
+          <BlogContent content={t(post.content)} language={language} />
 
           {/* Share */}
           <div className="pt-6 sm:pt-8 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

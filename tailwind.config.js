@@ -30,7 +30,7 @@ export default {
       },
       fontFamily: {
         tamil: ['"Mukta Malar"', 'system-ui', '-apple-system', 'sans-serif'],
-        english: ['"IM Fell English SC"', 'Georgia', 'serif'],
+        english: ['"Roboto Condensed"', 'system-ui', '-apple-system', 'sans-serif'],
         arabic: ['"Noto Naskh Arabic"', 'Amiri', 'serif'],
         kavivanar: ['"Kavivanar"', 'cursive'], // Registered only; unused in UI
       },

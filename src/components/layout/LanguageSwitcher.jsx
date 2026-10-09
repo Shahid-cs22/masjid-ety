@@ -40,7 +40,7 @@ export default function LanguageSwitcher({ className = '' }) {
             ? 'bg-masjid-gold text-white shadow-sm font-semibold'
             : 'text-white/80 hover:text-white hover:bg-white/10'
         }`}
-        style={{ fontFamily: "'IM Fell English SC', serif" }}
+        style={{ fontFamily: "'Roboto Condensed', sans-serif" }}
       >
         English
       </button>

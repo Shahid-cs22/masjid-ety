@@ -9,7 +9,7 @@ A modern, fast, and fully bilingual (Tamil & English) static web application bui
 
 1. **Bilingual Typography & Language System**:
    - **Tamil**: `Mukta Malar` for all Tamil UI headings and content.
-   - **English**: `IM Fell English SC` for all English typography.
+   - **English**: `Roboto Condensed` for all English typography.
    - **Arabic**: `Noto Naskh Arabic` for Quranic verses, Hadith, and Islamic phrases with `dir="rtl"`.
    - **Kavivanar**: Registered via `@font-face` for future availability (strictly unused in current UI).
    - Global `LanguageContext` toggling between `தமிழ்` and `English` with `localStorage` persistence.
@@ -22,7 +22,7 @@ A modern, fast, and fully bilingual (Tamil & English) static web application bui
 
 3. **Daily Islamic Reflections (Hadith API)**:
    - Direct client-side integration with **UmmahAPI** (`https://ummahapi.com/api/hadith/random`).
-   - Arabic text in `Noto Naskh Arabic` and English translation in `IM Fell English SC`.
+   - Arabic text in `Noto Naskh Arabic` and English translation in `Roboto Condensed`.
    - Date-based caching to prevent redundant requests while keeping the display stable throughout the day.
    - Canonical Sahih Bukhari fallback if the network is unavailable.
 
@@ -52,7 +52,7 @@ A modern, fast, and fully bilingual (Tamil & English) static web application bui
 
 ```
 d:/masjid_ety/
-├── fonts/                               # Font files (Mukta Malar, IM Fell English SC, Noto Naskh Arabic, Kavivanar)
+├── fonts/                               # Font files (Mukta Malar, Roboto Condensed, Noto Naskh Arabic, Kavivanar)
 ├── public/
 │   ├── favicon.svg                      # Custom Mosque emblem SVG favicon
 │   ├── fonts/                           # Static font assets

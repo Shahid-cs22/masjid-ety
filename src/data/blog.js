@@ -240,172 +240,206 @@ Sources: Sahih Muslim (5160), Jami‘ at-Tirmidhi (2082), Musnad Ahmad (6291)`
   },
   //next blog post can be added here
 
-//   {
-//     id: "qadar-the-divine-decree",
-//     slug: "qadar-the-divine-decree",
-//     category: { ta: "" },
-//     title: {
-//       ta: "",
-//       en: ""
-//     },
-//     excerpt: {
-//       ta: "",
-//       en: ""
-//     },
-//     content: {
-//       ta: `
-// `,
-//       en: ``
-//     },
-//     author: {
-//       name: {
-//         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-//         en: "Rahmania Ilangar Mandram"
-//       },
-//       role: {
-//         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-//         en: "Rahmania Youth Welfare Association"
-//       }
-//     },
-//     date: "2026-10-05",
-//     dateFormatted: {
-//       ta: "05 அக்டோபர் 2026",
-//       en: "05 October 2026"
-//     },
-//     readTime: {
-//       ta: "10 நிமிடங்கள் வாசிப்பு",
-//       en: "10 min read"
-//     },
-//     image: "/images/blog/vedi.png"
-//   }
+  //   {
+  //     id: "qadar-the-divine-decree",
+  //     slug: "qadar-the-divine-decree",
+  //     category: { ta: "" },
+  //     title: {
+  //       ta: "",
+  //       en: ""
+  //     },
+  //     excerpt: {
+  //       ta: "",
+  //       en: ""
+  //     },
+  //     content: {
+  //       ta: `
+  // `,
+  //       en: ``
+  //     },
+  //     author: {
+  //       name: {
+  //         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+  //         en: "Rahmania Ilangar Mandram"
+  //       },
+  //       role: {
+  //         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+  //         en: "Rahmania Youth Welfare Association"
+  //       }
+  //     },
+  //     date: "2026-10-05",
+  //     dateFormatted: {
+  //       ta: "05 அக்டோபர் 2026",
+  //       en: "05 October 2026"
+  //     },
+  //     readTime: {
+  //       ta: "10 நிமிடங்கள் வாசிப்பு",
+  //       en: "10 min read"
+  //     },
+  //     image: "/images/blog/vedi.png"
+  //   }
 
-{
-  id: "rahmania-ilangar-mandram-committee",
-  slug: "rahmania-ilangar-mandram-committee",
-  category: {
-    ta: "சமூக செய்திகள்",
-    en: "Community News"
-  },
-  title: {
-    ta: "ரஹ்மானியா இளைஞர் மன்றம் – நிர்வாகக் குழு உறுப்பினர்கள்",
-    en: "Rahmania Ilangar Mandram – Committee Members"
-  },
-  excerpt: {
-    ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்களை அறிமுகப்படுத்தும் பதிவு.",
-    en: "An introduction to the President, Secretary, Treasurer, and committee members of Rahmania Ilangar Mandram."
-  },
-  content: {
-    ta: `
-ரஹ்மானியா இளைஞர் மன்றம் நிர்வாகக் குழு உறுப்பினர்கள்..
-
-மன்றத்தின் நிர்வாகக் குழு கூட்டத்தில் நடைபெற்ற கலந்துரையாடலின் அடிப்படையில், தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்கள் தேர்வு செய்யப்பட்டனர். அவர்களின் விவரங்கள் பின்வருமாறு:
-
-🕌 நிர்வாகக் குழு
-
-தலைவர்
-முகமது ஷாஹித் (Mohamed Shahid)
-
-செயலாளர்
-முகமது ஹுசைன் (Mohammed Hussain)
-
-பொருளாளர்
-ஹனீஃப் தல்ஹா (Hanif Thalha)
-
-👥 மன்ற உறுப்பினர்கள்
-
-01. ரையான் (Raihan)
-02. முகமது ஹாஷிம் (Mohamed Hashim)
-03. ஆகிஃப் அக்ரம் (Aakif Akram)
-04. முகமது அர்ஷத் (Mohamed Arshad)
-05. ஷஹீத் (Shaheed)
-06. முகமது ரிஃபாத் (Mohamed Rifath)
-07. அன்வர் ராஜா (Anvar Raja)
-08. முகமது சையத் (Mohamed Seyad)
-09. முகமது அல்-சைம் (Mohamed Al-Saim)
-10. ஆஷிஃப் அக்தர் (Ashif Akthar)
-11. ஜாஸிம் (Jasim)
-
-“ஒற்றுமையுடன் செயல்படுவோம் – சமூகத்தை முன்னேற்றுவோம்.”
-ரஹ்மானியா இளைஞர் மன்றம்
-சமூக சேவை • இளைஞர் ஒற்றுமை • மனிதநேயம்
-`,
-    en: `
-RAHMANIA ILANGAR MANDRAM – COMMITTEE MEMBERS
-
-Based on the discussions held during the Mandram’s committee meeting, the President, Secretary, Treasurer, and committee members were selected. Their details are as follows:
-
-🕌 EXECUTIVE COMMITTEE
-
-President
-Mohamed Shahid
-
-Secretary
-Mohammed Hussain
-
-Treasurer
-Hanif Thalha
-
-
-👥 COMMITTEE MEMBERS
-
-1. Raihan
-2. Mohamed Hashim
-3. Aakif Akram
-4. Mohamed Arshad
-5. Shaheed
-6. Mohamed Rifath
-7. Anvar Raja
-8. Mohamed Seyad
-9. Mohamed Al-Saim
-10. Ashif Akthar
-11. Jasim
-
-
-“Let us work together in unity – Let us build a better community.”
-Rahmania Ilangar Mandram
-Social Service • Youth Unity • Humanity
-`
-  },
-  author: {
-    name: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Ilangar Mandram"
+  {
+    id: "rahmania-ilangar-mandram-committee",
+    slug: "rahmania-ilangar-mandram-committee",
+    category: {
+      ta: "சமூக செய்திகள்",
+      en: "Community News"
     },
-    role: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Youth Welfare Association"
-    }
+    title: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம் – நிர்வாகக் குழு உறுப்பினர்கள்",
+      en: "Rahmania Ilangar Mandram – Committee Members"
+    },
+    excerpt: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்களை அறிமுகப்படுத்தும் பதிவு.",
+      en: "An introduction to the President, Secretary, Treasurer, and committee members of Rahmania Ilangar Mandram."
+    },
+    content: {
+      ta: `
+    <h2>ரஹ்மானியா இளைஞர் மன்றம் நிர்வாகக் குழு உறுப்பினர்கள்</h2>
+
+    <p>
+      மன்றத்தின் நிர்வாகக் குழு கூட்டத்தில் நடைபெற்ற கலந்துரையாடலின் அடிப்படையில்,
+      தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்கள் தேர்வு செய்யப்பட்டனர்.
+      அவர்களின் விவரங்கள் பின்வருமாறு:
+    </p>
+    <h3>🕌 நிர்வாகக் குழு</h3>
+
+    <p>
+      <strong>தலைவர்</strong><br>
+      முகமது ஷாஹித் (Mohamed Shahid)
+    </p>
+
+    <p>
+      <strong>செயலாளர்</strong><br>
+      முகமது ஹுசைன் (Mohammed Hussain)
+    </p>
+
+    <p>
+      <strong>பொருளாளர்</strong><br>
+      ஹனீஃப் தல்ஹா (Hanif Thalha)
+    </p>
+
+    <h3>👥 மன்ற உறுப்பினர்கள்</h3>
+
+    <ol>
+      <li>ரையான் (Raihan)</li>
+      <li>முகமது ஹாஷிம் (Mohamed Hashim)</li>
+      <li>ஆகிஃப் அக்ரம் (Aakif Akram)</li>
+      <li>முகமது அர்ஷத் (Mohamed Arshad)</li>
+      <li>ஷஹீத் (Shaheed)</li>
+      <li>முகமது ரிஃபாத் (Mohamed Rifath)</li>
+      <li>அன்வர் ராஜா (Anvar Raja)</li>
+      <li>முகமது சையத் (Mohamed Seyad)</li>
+      <li>முகமது அல்-சைம் (Mohamed Al-Saim)</li>
+      <li>ஆஷிஃப் அக்தர் (Ashif Akthar)</li>
+      <li>ஜாஸிம் (Jasim)</li>
+    </ol>
+
+    <blockquote>
+      <p>
+        <strong>ஒற்றுமையுடன் செயல்படுவோம் – சமூகத்தை முன்னேற்றுவோம்.</strong>
+      </p>
+    </blockquote>
+
+    <h3>ரஹ்மானியா இளைஞர் மன்றம்</h3>
+
+    <p>சமூக சேவை • இளைஞர் ஒற்றுமை • மனிதநேயம்</p>
+  `,
+
+      en: `
+    <h2>RAHMANIA ILANGAR MANDRAM – COMMITTEE MEMBERS</h2>
+
+    <p>
+      Based on the discussions held during the Mandram’s committee meeting,
+      the President, Secretary, Treasurer, and committee members were selected.
+      Their details are as follows:
+    </p>
+
+    <h3>🕌 EXECUTIVE COMMITTEE</h3>
+
+    <p>
+      <strong>President</strong><br>
+      Mohamed Shahid
+    </p>
+
+    <p>
+      <strong>Secretary</strong><br>
+      Mohammed Hussain
+    </p>
+
+    <p>
+      <strong>Treasurer</strong><br>
+      Hanif Thalha
+    </p>
+
+    <h3>👥 COMMITTEE MEMBERS</h3>
+
+    <ol>
+      <li>Raihan</li>
+      <li>Mohamed Hashim</li>
+      <li>Aakif Akram</li>
+      <li>Mohamed Arshad</li>
+      <li>Shaheed</li>
+      <li>Mohamed Rifath</li>
+      <li>Anvar Raja</li>
+      <li>Mohamed Seyad</li>
+      <li>Mohamed Al-Saim</li>
+      <li>Ashif Akthar</li>
+      <li>Jasim</li>
+    </ol>
+
+    <blockquote>
+      <p>
+        <strong>Let us work together in unity – Let us build a better community.</strong>
+      </p>
+    </blockquote>
+
+    <h3>Rahmania Ilangar Mandram</h3>
+
+    <p>Social Service • Youth Unity • Humanity</p>
+  `
+    },
+    author: {
+      name: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Ilangar Mandram"
+      },
+      role: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Youth Welfare Association"
+      }
+    },
+    date: "2026-10-05",
+    dateFormatted: {
+      ta: "05 அக்டோபர் 2026",
+      en: "05 October 2026"
+    },
+    readTime: {
+      ta: "5 நிமிடங்கள் வாசிப்பு",
+      en: "5 min read"
+    },
+    image: "/images/blog/committee.jpeg"
   },
-  date: "2026-10-05",
-  dateFormatted: {
-    ta: "05 அக்டோபர் 2026",
-    en: "05 October 2026"
-  },
-  readTime: {
-    ta: "5 நிமிடங்கள் வாசிப்பு",
-    en: "5 min read"
-  },
-  image: "/images/blog/committee.jpeg"
-},
 
 
-{
-  id: "astrology-in-islam",
-  slug: "astrology-in-islam",
-  category: {
-    ta: "இஸ்லாமிய வழிகாட்டுதல்",
-    en: "Islamic Guidance"
-  },
-  title: {
-    ta: "இஸ்லாத்தில் பார்வை ஜோசியம் – திருக்குர்ஆன் கூறும் உண்மை",
-    en: "Astrology in Islam – The Truth According to the Quran"
-  },
-  excerpt: {
-    ta: "மறைவானவற்றையும் எதிர்காலத்தையும் ஜோசியத்தால் அறிய முடியுமா? ஜோசியம் பற்றித் திருக்குர்ஆன் கூறும் வழிகாட்டுதல்களை அறிந்து, நமது ஈமானைப் பாதுகாப்போம்.",
-    en: "Can astrology reveal the unseen and predict the future? Explore the Quranic guidance on fortune-telling and learn why Muslims should protect their faith."
-  },
-  content: {
-    ta: `
+  {
+    id: "astrology-in-islam",
+    slug: "astrology-in-islam",
+    category: {
+      ta: "இஸ்லாமிய வழிகாட்டுதல்",
+      en: "Islamic Guidance"
+    },
+    title: {
+      ta: "இஸ்லாத்தில் பார்வை ஜோசியம் – திருக்குர்ஆன் கூறும் உண்மை",
+      en: "Astrology in Islam – The Truth According to the Quran"
+    },
+    excerpt: {
+      ta: "மறைவானவற்றையும் எதிர்காலத்தையும் ஜோசியத்தால் அறிய முடியுமா? ஜோசியம் பற்றித் திருக்குர்ஆன் கூறும் வழிகாட்டுதல்களை அறிந்து, நமது ஈமானைப் பாதுகாப்போம்.",
+      en: "Can astrology reveal the unseen and predict the future? Explore the Quranic guidance on fortune-telling and learn why Muslims should protect their faith."
+    },
+    content: {
+      ta: `
 <h2>இஸ்லாத்தில் ஜோசியம்: உண்மை என்ன?</h2>
 
 <p>அன்புள்ள இஸ்லாமிய சகோதர, சகோதரிகளே! சற்று நிதானமாகச் சிந்தித்துப் பாருங்கள். உங்களைப் போன்ற ஒரு மனிதரால், உங்களுடைய எதிர்காலத்தில் என்ன நடக்கப்போகிறது என்பதை முழுமையாக அறிந்துகொள்ள முடியுமா?</p>
@@ -465,7 +499,7 @@ Social Service • Youth Unity • Humanity
 <li><a href="https://quran.com/6/59">ஸூரத்துல் அன்ஆம் 6:59</a></li>
 </ul>
 `,
-    en: `
+      en: `
 <h2>Astrology in Islam: What Is the Truth?</h2>
 
 <p>Dear Muslim brothers and sisters, let us pause and reflect. Can one human being know everything that will happen in another person's future?</p>
@@ -517,28 +551,28 @@ Social Service • Youth Unity • Humanity
 <li><a href="https://quran.com/6/59">Surah Al-An'am 6:59</a></li>
 </ul>
 `
-  },
-  author: {
-    name: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Ilangar Mandram"
     },
-    role: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Youth Welfare Association"
-    }
-  },
-  date: "2026-10-09",
-  dateFormatted: {
-    ta: "09 அக்டோபர் 2026",
-    en: "09 October 2026"
-  },
-  readTime: {
-    ta: "5 நிமிடங்கள் வாசிப்பு",
-    en: "5 min read"
-  },
-  image: "/images/blog/astrology_in_islam.jpeg"
-}
+    author: {
+      name: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Ilangar Mandram"
+      },
+      role: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Youth Welfare Association"
+      }
+    },
+    date: "2026-10-09",
+    dateFormatted: {
+      ta: "09 அக்டோபர் 2026",
+      en: "09 October 2026"
+    },
+    readTime: {
+      ta: "5 நிமிடங்கள் வாசிப்பு",
+      en: "5 min read"
+    },
+    image: "/images/blog/astrology_in_islam.jpeg"
+  }
 
 
 ];
