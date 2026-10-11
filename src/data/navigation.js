@@ -46,24 +46,34 @@ export const navigationLinks = [
 
 export const mobileQuickLinks = [
   {
+    key: "home",
     path: "/",
     icon: "Home",
     label: { ta: "முகப்பு", en: "Home" }
   },
   {
+    key: "prayers",
     path: "/prayer-times",
     icon: "Clock",
     label: { ta: "தொழுகை", en: "Prayers" }
   },
   {
+    key: "donate",
+    path: "/donate",
+    icon: "HeartHandshake",
+    label: { ta: "நன்கொடை", en: "Donate" },
+    isCenter: true
+  },
+  {
+    key: "events",
     path: "/events",
     icon: "Calendar",
     label: { ta: "நிகழ்வுகள்", en: "Events" }
   },
   {
-    path: "/donate",
-    icon: "HeartHandshake",
-    label: { ta: "நன்கொடை", en: "Donate" },
-    highlight: true
+    key: "menu",
+    action: "menu",
+    icon: "Menu",
+    label: { ta: "மெனு", en: "Menu" }
   }
 ];

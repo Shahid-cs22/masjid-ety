@@ -32,8 +32,8 @@ A modern, fast, and fully bilingual (Tamil & English) static web application bui
    - **Account Number**: `028502000000878`
    - **IFSC**: `IOBA0000285`
    - **Branch**: `[0285] EATHAMOZHI`
-   - **UPI ID**: `028502000000878@IOB`
-   - Dedicated QR code section (`/images/donations/upi-qr.svg`) and mobile UPI deep link.
+   - **UPI ID**: `RAHMANIYAILAINGARMANDRAM@iob`
+   - Dedicated vector QR code (`/images/donations/upi-qr.svg`, fallback: `upi-qr.jpeg`) and mobile UPI deep link.
    - Instant-copy buttons for every field with `"Copy"` ➔ `"Copied ✓"` visual feedback.
 
 5. **Adaptive Contact Form**:

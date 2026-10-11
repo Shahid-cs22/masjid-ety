@@ -5,9 +5,9 @@
 export const donationConfig = {
   // UPI Configuration
   upi: {
-    id: "028502000000878@IOB",
-    accountName: "RAHMANYA ILAINGAR MANDRAM",
-    deepLink: "upi://pay?pa=028502000000878@IOB&pn=RAHMANYA%20ILAINGAR%20MANDRAM&cu=INR"
+    id: "RAHMANIYAILAINGARMANDRAM@iob",
+    accountName: "RAHMANIYA ILAINGAR MANDRAM",
+    deepLink: "upi://pay?ver=01&pa=RAHMANIYAILAINGARMANDRAM@iob&pn=RAHMANIYA%20ILAINGAR%20MANDRAM&tn=%20&am=&mode=00&purpose=00&orgid=159020&sign=&mc=8011"
   },
 
   // Bank Transfer (NEFT / RTGS / IMPS)
@@ -23,9 +23,10 @@ export const donationConfig = {
     }
   },
 
-  // QR Code Image (Stored locally in public/images/donations/)
+  // QR Code Vector Asset (Stored locally in public/images/donations/)
   qrCode: {
     src: "/images/donations/upi-qr.svg",
+    fallbackSrc: "/images/donations/upi-qr.jpeg",
     alt: {
       ta: "ஈத்தாமொழி ரஹ்மானியா இளைஞர் மன்றம் UPI QR குறியீடு",
       en: "Rahmanya Ilaingar Mandram UPI QR Code"

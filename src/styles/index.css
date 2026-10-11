@@ -95,6 +95,14 @@
     text-align: right;
   }
 
+  /* Support explicit centering for Arabic headings/banners without affecting general RTL text */
+  .font-arabic.text-center,
+  [dir="rtl"].text-center,
+  .text-center > .font-arabic,
+  .text-center > [dir="rtl"] {
+    text-align: center;
+  }
+
   /* Heading typography adaptivity */
   html[lang="ta"] h1,
   html[lang="ta"] h2,

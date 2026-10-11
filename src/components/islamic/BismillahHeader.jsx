@@ -9,7 +9,7 @@ export default function BismillahHeader({ className = '', showTranslation = true
     <div className={`text-center py-4 my-2 select-none ${className}`}>
       {/* Arabic Calligraphy Header */}
       <h2
-        className="font-arabic text-2xl sm:text-3xl lg:text-4xl text-masjid-green font-normal leading-loose tracking-wide"
+        className="font-arabic text-2xl sm:text-3xl lg:text-4xl text-masjid-green font-normal leading-loose tracking-wide text-center !text-center w-full mx-auto"
         dir="rtl"
       >
         {siteConfig.bismillah.ar}

@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, HeartHandshake, Moon } from 'lucide-react';
-import { navigationLinks } from '../../data/navigation';
+import { Link } from 'react-router-dom';
+import { Menu, HeartHandshake } from 'lucide-react';
 import { siteConfig } from '../../data/site';
 import { useLanguage } from '../../context/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Navbar({ onOpenMobileMenu }) {
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
   const { t, language } = useLanguage();
 
   useEffect(() => {
@@ -46,40 +44,20 @@ export default function Navbar({ onOpenMobileMenu }) {
               <span className="font-bold text-xs xs:text-sm sm:text-base text-white leading-tight group-hover:text-masjid-gold-light transition-colors break-words">
                 {t(siteConfig.shortName)}
               </span>
-              <span className="text-[10px] text-masjid-gold-light/90 leading-tight hidden min-[1650px]:block whitespace-nowrap">
+              <span className="text-[10px] text-masjid-gold-light/90 leading-tight hidden sm:block whitespace-nowrap">
                 {t(siteConfig.organization)}
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden min-[1380px]:flex items-center gap-0.5 min-[1650px]:gap-1.5" aria-label="Main Navigation">
-            {navigationLinks.map((item) => {
-              const isActive = location.pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`px-1.5 min-[1650px]:px-2 py-1 rounded-md text-xs min-[1650px]:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
-                    isActive
-                      ? 'text-masjid-gold-light bg-white/10 shadow-sm font-semibold'
-                      : 'text-white/85 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {t(item.label)}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Right Action Area */}
+          {/* Right Action Area: Language Switcher, Donate CTA, and Hamburger Menu Button (Desktop & Mobile) */}
           <div className="flex items-center gap-1.5 xs:gap-2 sm:gap-3 shrink-0">
             {/* Language Switcher */}
-            <div className="hidden md:block">
+            <div>
               <LanguageSwitcher />
             </div>
 
-            {/* Donate CTA Button (Visible on md: 768px+ and desktop; mobile bottom bar covers mobile screens) */}
+            {/* Donate CTA Button (Visible on md: 768px+) */}
             <Link
               to="/donate"
               className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-masjid-gold to-masjid-gold-light text-masjid-green-deep font-bold text-xs shadow-soft hover:shadow-gold-glow hover:brightness-105 active:scale-95 transition-all duration-200 shrink-0"
@@ -89,12 +67,13 @@ export default function Navbar({ onOpenMobileMenu }) {
               <span>{language === 'ta' ? 'நன்கொடை' : 'Donate'}</span>
             </Link>
 
-            {/* Mobile Hamburger Toggle Button */}
+            {/* Hamburger Menu Button - Desktop & Mobile */}
             <button
               type="button"
               onClick={onOpenMobileMenu}
-              className="min-[1380px]:hidden p-1 xs:p-2 rounded-lg text-white/90 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-masjid-gold transition-colors min-w-[36px] min-h-[36px] xs:min-w-[40px] xs:min-h-[40px] flex items-center justify-center shrink-0"
-              aria-label={language === 'ta' ? 'மெனுவை திறக்கவும்' : 'Open mobile menu'}
+              className="p-1.5 xs:p-2 rounded-lg text-white/90 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-masjid-gold transition-colors min-w-[36px] min-h-[36px] xs:min-w-[40px] xs:min-h-[40px] flex items-center justify-center shrink-0"
+              aria-label={language === 'ta' ? 'மெனுவை திறக்கவும்' : 'Open navigation menu'}
+              title={language === 'ta' ? 'மெனு' : 'Menu'}
             >
               <Menu className="w-5 h-5 xs:w-6 xs:h-6" />
             </button>
