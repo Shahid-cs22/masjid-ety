@@ -238,64 +238,23 @@ Sources: Sahih Muslim (5160), Jami‘ at-Tirmidhi (2082), Musnad Ahmad (6291)`
     },
     image: "/images/blog/vedi.png"
   },
-  //next blog post can be added here
-
-//   {
-//     id: "qadar-the-divine-decree",
-//     slug: "qadar-the-divine-decree",
-//     category: { ta: "" },
-//     title: {
-//       ta: "",
-//       en: ""
-//     },
-//     excerpt: {
-//       ta: "",
-//       en: ""
-//     },
-//     content: {
-//       ta: `
-// `,
-//       en: ``
-//     },
-//     author: {
-//       name: {
-//         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-//         en: "Rahmania Ilangar Mandram"
-//       },
-//       role: {
-//         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-//         en: "Rahmania Youth Welfare Association"
-//       }
-//     },
-//     date: "2026-10-05",
-//     dateFormatted: {
-//       ta: "05 அக்டோபர் 2026",
-//       en: "05 October 2026"
-//     },
-//     readTime: {
-//       ta: "10 நிமிடங்கள் வாசிப்பு",
-//       en: "10 min read"
-//     },
-//     image: "/images/blog/vedi.png"
-//   }
-
-{
-  id: "rahmania-ilangar-mandram-committee",
-  slug: "rahmania-ilangar-mandram-committee",
-  category: {
-    ta: "சமூக சேவை",
-    en: "Community Service"
-  },
-  title: {
-    ta: "ரஹ்மானியா இளைஞர் மன்றம் – நிர்வாகக் குழு உறுப்பினர்கள்",
-    en: "Rahmania Ilangar Mandram – Committee Members"
-  },
-  excerpt: {
-    ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்களை அறிமுகப்படுத்தும் பதிவு.",
-    en: "An introduction to the President, Secretary, Treasurer, and committee members of Rahmania Ilangar Mandram."
-  },
-  content: {
-    ta: `
+  {
+    id: "rahmania-ilangar-mandram-committee",
+    slug: "rahmania-ilangar-mandram-committee",
+    category: {
+      ta: "சமூக சேவை",
+      en: "Community Service"
+    },
+    title: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம் – நிர்வாகக் குழு உறுப்பினர்கள்",
+      en: "Rahmania Ilangar Mandram – Committee Members"
+    },
+    excerpt: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்களை அறிமுகப்படுத்தும் பதிவு.",
+      en: "An introduction to the President, Secretary, Treasurer, and committee members of Rahmania Ilangar Mandram."
+    },
+    content: {
+      ta: `
 ரஹ்மானியா இளைஞர் மன்றம் நிர்வாகக் குழு உறுப்பினர்கள்..
 
 மன்றத்தின் நிர்வாகக் குழு கூட்டத்தில் நடைபெற்ற கலந்துரையாடலின் அடிப்படையில், தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்கள் தேர்வு செய்யப்பட்டனர். அவர்களின் விவரங்கள் பின்வருமாறு:
@@ -329,7 +288,7 @@ Sources: Sahih Muslim (5160), Jami‘ at-Tirmidhi (2082), Musnad Ahmad (6291)`
 ரஹ்மானியா இளைஞர் மன்றம்
 சமூக சேவை • இளைஞர் ஒற்றுமை • மனிதநேயம்
 `,
-    en: `
+      en: `
 RAHMANIA ILANGAR MANDRAM – COMMITTEE MEMBERS
 
 Based on the discussions held during the Mandram’s committee meeting, the President, Secretary, Treasurer, and committee members were selected. Their details are as follows:
@@ -365,47 +324,47 @@ Hanif Thalha
 Rahmania Ilangar Mandram
 Social Service • Youth Unity • Humanity
 `
-  },
-  author: {
-    name: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Ilangar Mandram"
     },
-    role: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Youth Welfare Association"
-    }
+    author: {
+      name: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Ilangar Mandram"
+      },
+      role: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Youth Welfare Association"
+      }
+    },
+    date: "2026-10-05",
+    dateFormatted: {
+      ta: "05 அக்டோபர் 2026",
+      en: "05 October 2026"
+    },
+    readTime: {
+      ta: "5 நிமிடங்கள் வாசிப்பு",
+      en: "5 min read"
+    },
+    image: "/images/blog/committee.jpeg"
   },
-  date: "2026-10-05",
-  dateFormatted: {
-    ta: "05 அக்டோபர் 2026",
-    en: "05 October 2026"
-  },
-  readTime: {
-    ta: "5 நிமிடங்கள் வாசிப்பு",
-    en: "5 min read"
-  },
-  image: "/images/blog/committee.jpeg"
-},
 
-
-{
-  id: "astrology-in-islam",
-  slug: "astrology-in-islam",
-  category: {
-    ta: "இஸ்லாமிய வழிகாட்டுதல்",
-    en: "Islamic Guidance"
-  },
-  title: {
-    ta: "இஸ்லாத்தில் பார்வை ஜோசியம் – திருக்குர்ஆன் கூறும் உண்மை",
-    en: "Astrology in Islam – The Truth According to the Quran"
-  },
-  excerpt: {
-    ta: "மறைவானவற்றையும் எதிர்காலத்தையும் ஜோசியத்தால் அறிய முடியுமா? ஜோசியம் பற்றித் திருக்குர்ஆன் கூறும் வழிகாட்டுதல்களை அறிந்து, நமது ஈமானைப் பாதுகாப்போம்.",
-    en: "Can astrology reveal the unseen and predict the future? Explore the Quranic guidance on fortune-telling and learn why Muslims should protect their faith."
-  },
-  content: {
-    ta: `
+  //vedhi
+  {
+    id: "astrology-in-islam",
+    slug: "astrology-in-islam",
+    category: {
+      ta: "இஸ்லாமிய வழிகாட்டுதல்",
+      en: "Islamic Guidance"
+    },
+    title: {
+      ta: "இஸ்லாத்தில் பார்வை ஜோசியம் – திருக்குர்ஆன் கூறும் உண்மை",
+      en: "Astrology in Islam – The Truth According to the Quran"
+    },
+    excerpt: {
+      ta: "மறைவானவற்றையும் எதிர்காலத்தையும் ஜோசியத்தால் அறிய முடியுமா? ஜோசியம் பற்றித் திருக்குர்ஆன் கூறும் வழிகாட்டுதல்களை அறிந்து, நமது ஈமானைப் பாதுகாப்போம்.",
+      en: "Can astrology reveal the unseen and predict the future? Explore the Quranic guidance on fortune-telling and learn why Muslims should protect their faith."
+    },
+    content: {
+      ta: `
 <h2>இஸ்லாத்தில் ஜோசியம்: உண்மை என்ன?</h2>
 
 <p>அன்புள்ள இஸ்லாமிய சகோதர, சகோதரிகளே! சற்று நிதானமாகச் சிந்தித்துப் பாருங்கள். உங்களைப் போன்ற ஒரு மனிதரால், உங்களுடைய எதிர்காலத்தில் என்ன நடக்கப்போகிறது என்பதை முழுமையாக அறிந்துகொள்ள முடியுமா?</p>
@@ -465,7 +424,7 @@ Social Service • Youth Unity • Humanity
 <li><a href="https://quran.com/6/59">ஸூரத்துல் அன்ஆம் 6:59</a></li>
 </ul>
 `,
-    en: `
+      en: `
 <h2>Astrology in Islam: What Is the Truth?</h2>
 
 <p>Dear Muslim brothers and sisters, let us pause and reflect. Can one human being know everything that will happen in another person's future?</p>
@@ -517,28 +476,350 @@ Social Service • Youth Unity • Humanity
 <li><a href="https://quran.com/6/59">Surah Al-An'am 6:59</a></li>
 </ul>
 `
-  },
-  author: {
-    name: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Ilangar Mandram"
     },
-    role: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Youth Welfare Association"
-    }
+    author: {
+      name: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Ilangar Mandram"
+      },
+      role: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Youth Welfare Association"
+      }
+    },
+    date: "2026-10-09",
+    dateFormatted: {
+      ta: "09 அக்டோபர் 2026",
+      en: "09 October 2026"
+    },
+    readTime: {
+      ta: "5 நிமிடங்கள் வாசிப்பு",
+      en: "5 min read"
+    },
+    image: "/images/blog/astrology_in_islam.jpeg"
   },
-  date: "2026-10-09",
-  dateFormatted: {
-    ta: "09 அக்டோபர் 2026",
-    en: "09 October 2026"
-  },
-  readTime: {
-    ta: "5 நிமிடங்கள் வாசிப்பு",
-    en: "5 min read"
-  },
-  image: "/images/blog/astrology_in_islam.jpeg"
-}
+  //next blog post can be added here
+
+  //   {
+  //     id: "qadar-the-divine-decree",
+  //     slug: "qadar-the-divine-decree",
+  //     category: { ta: "", en: "" },
+  //     title: {
+  //       ta: "",
+  //       en: ""
+  //     },
+  //     excerpt: {
+  //       ta: "",
+  //       en: ""
+  //     },
+  //     content: {
+  //       ta: `
+  // `,
+  //       en: ``
+  //     },
+  //     author: {
+  //       name: {
+  //         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+  //         en: "Rahmania Ilangar Mandram"
+  //       },
+  //       role: {
+  //         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+  //         en: "Rahmania Youth Welfare Association"
+  //       }
+  //     },
+  //     date: "2026-10-05",
+  //     dateFormatted: {
+  //       ta: "05 அக்டோபர் 2026",
+  //       en: "05 October 2026"
+  //     },
+  //     readTime: {
+  //       ta: "10 நிமிடங்கள் வாசிப்பு",
+  //       en: "10 min read"
+  //     },
+  //     image: "/images/blog/vedi.png"
+  //   }
+
+
+
+
+  {
+    id: "janaza-prayer-guide",
+    slug: "janaza-prayer-guide",
+
+    category: {
+      ta: "ஜனாஸா தொழுகை முறை",
+      en: "Janazah Prayer Guide"
+    },
+
+    title: {
+      ta: "ஜனாஸா தொழுகை முறை – நான்கு தக்பீர்களுடன் முழுமையான வழிகாட்டி",
+      en: "Janazah Prayer Guide – A Complete Four-Takbir Guide"
+    },
+
+    excerpt: {
+      ta: "ஜனாஸா தொழுகையின் முக்கியத்துவம், நிய்யத், நான்கு தக்பீர்களிலும் ஓத வேண்டியவை, ஜனாஸா துஆக்கள் மற்றும் ஸலாம் கொடுக்கும் முறையை அரபி, தமிழ் உச்சரிப்பு மற்றும் பொருளுடன் அறிந்துகொள்வோம்.",
+      en: "Learn the importance of Salat al-Janazah, intention, the four takbirs, funeral supplications, and the concluding salam, with Arabic text, transliteration, and meanings."
+    },
+
+    content: {
+      ta: `
+<h2>ஜனாஸா தொழுகை முறை – முழுமையான வழிகாட்டி</h2>
+
+<p dir="rtl" style="text-align: center; font-size: 26px;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+<h3>முன்னுரை</h3>
+
+<p>மரணம் என்பது ஒவ்வொரு மனிதனும் சந்திக்க வேண்டிய உண்மையாகும். இஸ்லாம் மரணித்தவருக்கு உரிய மரியாதை அளிப்பதையும், அவருக்காக அல்லாஹ்விடம் மன்னிப்பையும் அருளையும் வேண்டிப் பிரார்த்தனை செய்வதையும் வலியுறுத்துகிறது.</p>
+
+<p>ஜனாஸா தொழுகை என்பது மரணித்த முஸ்லிமுக்காகச் செய்யப்படும் பிரார்த்தனைத் தொழுகையாகும். இது ஃபர்ளு கிஃபாயா (சமூகக் கடமை) ஆகும்.</p>
+
+<h3> ஜனாஸா தொழுகைக்கான தயாரிப்பு</h3>
+
+<ul>
+  <li>உளூவுடன் இருக்க வேண்டும்.</li>
+  <li>உடல், ஆடை மற்றும் தொழும் இடம் தூய்மையாக இருக்க வேண்டும்.</li>
+  <li>கிப்லாவை முன்னோக்கி நிற்க வேண்டும்.</li>
+  <li>ஜனாஸா உடல் தொழுபவர்களுக்கு முன்னால் வைக்கப்பட வேண்டும்.</li>
+  <li>இமாமைப் பின்பற்றி தொழுகையை நிறைவேற்ற வேண்டும்.</li>
+</ul>
+
+<h3> நிய்யத் (எண்ணம்)</h3>
+
+<p>ஜனாஸா தொழுகையை அல்லாஹ்வுக்காக நிறைவேற்றி, மரணித்தவருக்காகப் பிரார்த்தனை செய்கிறோம் என்ற எண்ணம் மனதில் இருக்க வேண்டும். நிய்யத்தை வாயால் கூறுவது கட்டாயமல்ல.</p>
+
+<h2>நான்கு தக்பீர்களிலும் என்ன ஓத வேண்டும்?</h2>
+
+<h3>1. முதல் தக்பீர்</h3>
+
+<p>இமாம் “அல்லாஹு அக்பர்” என்று கூறும்போது அவரைப் பின்பற்றித் தக்பீர் கூற வேண்டும்.</p>
+
+<p>அதற்குப் பிறகு ஸூரத்துல் ஃபாத்திஹாவை ஓத வேண்டும்.</p>
+<p>பிஸ்மில்லாஹிர் ரஹ்மானிர் ரஹீம் ۝١ அல்ஹம்து லில்லாஹி ரப்பில் ஆலமீன் ۝٢ அர்ரஹ்மானிர் ரஹீம் ۝٣ மாலிகி யவ்மித்தீன் ۝٤ இய்யாக நஃபுது வ இய்யாக நஸ்தஈன் ۝٥ இஹ்தினஸ் ஸிராத்தல் முஸ்தகீம் ۝٦ ஸிராத்தல்லதீன அன்அம்த அலைஹிம் ஃகைரில் மக்தூபி அலைஹிம் வலத் தால்லீன் ۝٧</p>
+
+<p><strong>பொருள்:</strong></p>
+
+<p>அளவற்ற அருளாளனும் நிகரற்ற அன்புடையோனுமாகிய அல்லாஹ்வின் பெயரால்.</p>
+
+<p>அனைத்துப் புகழும் அகிலங்களின் இறைவனாகிய அல்லாஹ்வுக்கே உரியது. அவன் அளவற்ற அருளாளன்; நிகரற்ற அன்புடையோன். நியாயத் தீர்ப்பு நாளின் அதிபதி. உன்னையே வணங்குகிறோம்; உன்னிடமே உதவி தேடுகிறோம். எங்களை நேரான வழியில் நடத்துவாயாக. நீ அருள்புரிந்தோரின் வழியில்; கோபத்திற்கு ஆளானோர் மற்றும் வழிதவறியோர் வழியில் அல்ல.</p>
+<h3>2. இரண்டாவது தக்பீர்</h3>
+
+<p>இரண்டாவது தக்பீரைக் கூறிய பிறகு நபி முஹம்மது (ஸல்) அவர்கள் மீது ஸலவாத் ஓத வேண்டும்.</p>
+
+<p>அல்லாஹும்ம ஸல்லி அலா முஹம்மதின் வஅலா ஆலி முஹம்மத், கமா ஸல்லைத்த அலா இப்ராஹீம வஅலா ஆலி இப்ராஹீம், இன்னக்க ஹமீதுன் மஜீத்.
+அல்லாஹும்ம பாரிக் அலா முஹம்மதின் வஅலா ஆலி முஹம்மத், கமா பாரக்த அலா இப்ராஹீம வஅலா ஆலி இப்ராஹீம், இன்னக்க ஹமீதுன் மஜீத்.</p>
+
+
+<p><strong>பொருள்:</strong></p>
+
+<p>யா அல்லாஹ், நீ இப்ராஹீம் மற்றும் அவரது குடும்பத்தினருக்கு அருள்பாலித்தது போல, முஹம்மது மற்றும் முஹம்மதுவின் குடும்பத்தினர் மீதும் உனது அருளைப் பொழியச் செய்வாயாக. நிச்சயமாக, நீயே புகழத்தக்கவனும் மகத்துவமிக்கவனும் ஆவாய்.
+அல்லாஹ்வே, நீ இப்ராஹீம் மற்றும் அவரது குடும்பத்தினருக்கு அருள்புரிந்தது போல, முஹம்மதுக்கும் அவரது குடும்பத்தினருக்கும் அருள்புரிவாயாக. நிச்சயமாக, நீயே புகழத்தக்கவனும் மகிமைமிக்கவனும் ஆவாய்.</p>
+
+
+<h3>3. மூன்றாவது தக்பீர்</h3>
+
+<p>மூன்றாவது தக்பீருக்குப் பிறகு மரணித்தவருக்காக மன்னிப்பையும் அருளையும் வேண்டிப் பிரார்த்தனை செய்ய வேண்டும்.</p>
+
+<h4>ஆண் ஜனாஸாவுக்கான துஆ</h4>
+
+<p dir="rtl" style="font-size: 24px; text-align: right;">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ</p>
+
+<p><strong>தமிழ் உச்சரிப்பு:</strong> அல்லாஹும்மஃக்ஃபிர் லஹு வர்ஹம்ஹு.</p>
+
+<p><strong>பொருள்:</strong> யா அல்லாஹ்! அவரை மன்னித்து, அவருக்கு அருள் புரிவாயாக.</p>
+
+<h4>பெண் ஜனாஸாவுக்கான துஆ</h4>
+
+<p dir="rtl" style="font-size: 24px; text-align: right;">اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا</p>
+
+<p><strong>தமிழ் உச்சரிப்பு:</strong> அல்லாஹும்மஃக்ஃபிர் லஹா வர்ஹம்ஹா.</p>
+
+<p><strong>பொருள்:</strong> யா அல்லாஹ்! அவரை மன்னித்து, அவருக்கு அருள் புரிவாயாக.</p>
+
+<h3>4. நான்காவது தக்பீர்</h3>
+
+<p>நான்காவது தக்பீரைக் கூற வேண்டும்.</p>
+
+<p>அல்லாஹும்மஃக்ஃபிர் லிஹய்யினா வமய்யிதினா, வஷாஹிதினா வஃகாயிபினா, வசகீரினா வகபீரினா, வதகரினா வஉன்ஸானா. அல்லாஹும்ம மன் அஹ்யய்தஹு மின்னா ஃபஅஹ்யிஹி அலல் இஸ்லாம், வமன் தவஃப்ஃபைத்தஹு மின்னா ஃபதவஃப்ஃபஹு அலல் ஈமான். அல்லாஹும்ம லா தஹ்ரிம்னா அஜ்ரஹு, வலா துதில்லனா பஃதஹு.</p>
+
+<p><strong>பொருள்:</strong></p>
+<p>யா அல்லாஹ்! எங்கள் வாழ்பவர்களையும் இறந்தவர்களையும், இங்கு இருப்பவர்களையும் இல்லாதவர்களையும், எங்கள் இளைஞர்களையும் முதியவர்களையும், எங்கள் ஆண்களையும் பெண்களையும் மன்னிப்பாயாக ۝ யா அல்லாஹ்! எங்களில் யாரை நீ உயிருடன் வைத்திருக்கிறாயோ, அவரை இஸ்லாத்தின் மீது வாழச் செய்வாயாக; எங்களில் யாரை நீ மரணிக்கச் செய்கிறாயோ, அவரை ஈமானின் மீது மரணிக்கச் செய்வாயாக ۝ யா அல்லாஹ்! அவருக்குரிய நன்மையை எங்களுக்கு மறுக்காதே; அவருக்குப் பிறகு எங்களை வழிதவறச் செய்யாதே ۝</p>
+
+<h3>5. ஸலாம் கொடுக்கும் முறை</h3>
+
+<p>ஜனாஸா தொழுகையை முடிக்க ஸலாம் கொடுக்க வேண்டும்.</p>
+
+<p dir="rtl" style="font-size: 24px; text-align: right;">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</p>
+
+<p><strong>தமிழ் உச்சரிப்பு:</strong> அஸ்ஸலாமு அலைக்கும் வரஹ்மத்துல்லாஹ்.</p>
+
+<h3>6. ஜனாஸா தொழுகையில் கவனிக்க வேண்டியவை</h3>
+
+<ul>
+  <li>ஜனாஸா தொழுகையில் ருகூவும் ஸுஜூதும் இல்லை.</li>
+  <li>பொதுவாக நான்கு தக்பீர்கள் கூறப்படும்.</li>
+  <li>இமாமைப் பின்பற்றித் தொழ வேண்டும்.</li>
+  <li>மரணித்தவருக்காக மன்னிப்பையும் அருளையும் வேண்ட வேண்டும்.</li>
+  <li>ஓதுதல்கள் மற்றும் ஸலாம் கொடுக்கும் முறையில் மத்ஹபுகளுக்கு இடையே வேறுபாடுகள் இருக்கலாம்.</li>
+</ul>
+
+<h3>முடிவுரை</h3>
+
+<p>ஜனாஸா தொழுகை என்பது மரணித்தவருக்காக அல்லாஹ்விடம் மன்னிப்பையும் அருளையும் வேண்டுகின்ற முக்கியமான வணக்கமாகும். அதன் சரியான முறையைக் கற்றுக்கொண்டு, மரணித்த முஸ்லிம்களுக்காக மனமுருகிப் பிரார்த்தனை செய்வோம்.</p>
+
+<p>அல்லாஹ் நம் அனைவருக்கும் நல்ல முடிவை வழங்கி, மரணித்த முஸ்லிம்கள் அனைவருக்கும் மன்னிப்பையும் அருளையும் வழங்குவானாக. ஆமீன்.</p>
+
+`,
+
+      en: `
+<h2>Janazah Prayer Guide – A Complete Four-Takbir Guide</h2>
+
+<p dir="rtl" style="text-align: center; font-size: 26px;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+<h3>Introduction</h3>
+
+<p>Death is an inevitable reality. Islam emphasizes honoring the deceased and asking Allah to grant them forgiveness and mercy.</p>
+
+<p>Salat al-Janazah is the Islamic funeral prayer offered for a deceased Muslim. It is a communal obligation known as Fard Kifayah.</p>
+
+<h3>1. Preparation</h3>
+
+<ul>
+  <li>Perform wudu before the prayer.</li>
+  <li>Ensure that your clothing and the prayer area are clean.</li>
+  <li>Face the Qiblah.</li>
+  <li>The deceased is placed in front of the congregation.</li>
+  <li>Follow the imam throughout the prayer.</li>
+</ul>
+
+<h3>2. Intention (Niyyah)</h3>
+
+<p>Make the intention in your heart to perform the funeral prayer for Allah and supplicate for the deceased. Verbalizing the intention is not obligatory.</p>
+
+<h2>What to Recite in the Four Takbirs</h2>
+
+<h3>3. First Takbir</h3>
+
+<p>Follow the imam and say:</p>
+
+<p dir="rtl" style="font-size: 26px; text-align: right;">اللَّهُ أَكْبَرُ</p>
+
+<p><strong>Transliteration:</strong> Allahu Akbar.</p>
+
+<p>After the first takbir, Surah Al-Fatihah is recited according to many scholars. Practices differ among Islamic schools of jurisprudence.</p>
+
+<h4>Surah Al-Fatihah</h4>
+
+
+<p><strong>Meaning:</strong></p>
+
+<p>In the name of Allah, the Most Compassionate, the Most Merciful.</p>
+
+<p>All praise belongs to Allah, Lord of all worlds, the Most Compassionate, the Most Merciful, Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us to the straight path, the path of those You have blessed, not those who have incurred Your anger or gone astray.</p>
+
+<h3>4. Second Takbir</h3>
+
+<p>Say the second takbir and send blessings upon Prophet Muhammad (peace be upon him).</p>
+
+<p dir="rtl" style="font-size: 26px; text-align: right;">اللَّهُ أَكْبَرُ</p>
+
+<p><strong>Salawat – Arabic:</strong></p>
+
+<p dir="rtl" style="font-size: 24px; line-height: 2; text-align: right;">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ</p>
+
+<p><strong>Transliteration:</strong> Allahumma salli ala Muhammadin wa ala ali Muhammad.</p>
+
+<p><strong>Meaning:</strong> O Allah, send Your blessings upon Muhammad and the family of Muhammad.</p>
+
+<p>The complete Salat al-Ibrahimiyyah may also be recited.</p>
+
+<h3>5. Third Takbir</h3>
+
+<p>After the third takbir, supplicate for the deceased's forgiveness and mercy.</p>
+
+<p dir="rtl" style="font-size: 26px; text-align: right;">اللَّهُ أَكْبَرُ</p>
+
+<h4>Supplication for a Deceased Man</h4>
+
+<p dir="rtl" style="font-size: 24px; text-align: right;">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ</p>
+
+<p><strong>Transliteration:</strong> Allahummaghfir lahu warhamhu.</p>
+
+<p><strong>Meaning:</strong> O Allah, forgive him and have mercy upon him.</p>
+
+<h4>Supplication for a Deceased Woman</h4>
+
+<p dir="rtl" style="font-size: 24px; text-align: right;">اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا</p>
+
+<p><strong>Transliteration:</strong> Allahummaghfir laha warhamha.</p>
+
+<p><strong>Meaning:</strong> O Allah, forgive her and have mercy upon her.</p>
+
+<h3>6. Fourth Takbir</h3>
+
+<p>Say the fourth takbir:</p>
+
+<p dir="rtl" style="font-size: 26px; text-align: right;">اللَّهُ أَكْبَرُ</p>
+
+<p>After this takbir, follow the practice taught by your imam or Islamic school. Some practices include a brief supplication before the salam, while others conclude without an extended supplication.</p>
+
+<h3>7. Concluding Salam</h3>
+
+<p>Conclude the prayer with salam according to the practice you follow.</p>
+
+<p dir="rtl" style="font-size: 24px; text-align: right;">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</p>
+
+<p><strong>Transliteration:</strong> Assalamu alaikum wa rahmatullah.</p>
+
+<p><strong>Meaning:</strong> May peace and the mercy of Allah be upon you.</p>
+
+<p>The manner of concluding the prayer can differ among Islamic schools of jurisprudence.</p>
+
+<h3>8. Important Points</h3>
+
+<ul>
+  <li>Janazah prayer has no bowing (ruku) or prostration (sujud).</li>
+  <li>It generally consists of four takbirs.</li>
+  <li>Follow the imam in the correct order.</li>
+  <li>Make sincere supplications for the deceased.</li>
+  <li>Some recitations and concluding practices differ among Islamic schools.</li>
+</ul>
+
+<h3>Conclusion</h3>
+
+<p>Salat al-Janazah is an important act of worship through which Muslims ask Allah to forgive and show mercy to the deceased.</p>
+
+<p>May Allah grant us a good ending and forgive and have mercy upon all deceased Muslims. Ameen.</p>
+
+<p><strong>Note:</strong> This article is a general introductory guide. Recitations and procedures can differ among Islamic schools of jurisprudence. Consult a qualified local imam or Islamic scholar for guidance according to your school.</p>
+`
+    },
+
+    author: {
+      name: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Ilangar Mandram"
+      },
+      role: {
+        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+        en: "Rahmania Youth Welfare Association"
+      }
+    },
+
+    date: "2026-10-05",
+
+    dateFormatted: {
+      ta: "05 அக்டோபர் 2026",
+      en: "05 October 2026"
+    },
+
+    readTime: {
+      ta: "10 நிமிடங்கள் வாசிப்பு",
+      en: "10 min read"
+    },
+
+    image: "/images/blog/JanazaPrayerGuide.png"
+  }
+
 
 
 ];
