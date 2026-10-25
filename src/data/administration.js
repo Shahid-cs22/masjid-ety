@@ -15,7 +15,7 @@ export const administrationMembers = [
       ta: "தலைவர்",
       en: "President"
     },
-    photo: "/images/administration/forum_leader.jpeg",
+    photo: "/images/administration/Shahid Eathamozhi.jpeg",
     phone: "+91 7339110968",
     bio: {
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவராக ஊர் மற்றும் ஜமாத் பொதுநலப் பணிகளை முன்னெடுத்து வருகிறார்.",
@@ -90,27 +90,27 @@ export const administrationMembers = [
     highlighted: false,
     expandable: false
   },
-  {
-    id: "saleem",
-    category: "jamath",
-    name: {
-      ta: "சலீம்",
-      en: "Saleem"
-    },
-    role: {
-      ta: "துணைத் தலைவர்",
-      en: "Vice President"
-    },
-    photo: "/images/administration/jamath_sub_leader.jpeg",
-    phone: "+91 94438 67867",
-    bio: {
-      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் துணைத் தலைவராக நிர்வாகப் பணிகளில் துணைநிற்கிறார்.",
-      en: "Vice President of Eathamozhi Masjid Jamath, assisting in administration and community affairs."
-    },
-    featured: false,
-    highlighted: false,
-    expandable: false
-  },
+  // {
+  //   id: "saleem",
+  //   category: "jamath",
+  //   name: {
+  //     ta: "சலீம்",
+  //     en: "Saleem"
+  //   },
+  //   role: {
+  //     ta: "துணைத் தலைவர்",
+  //     en: "Vice President"
+  //   },
+  //   photo: "/images/administration/jamath_sub_leader.jpeg",
+  //   phone: "+91 94438 67867",
+  //   bio: {
+  //     ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் துணைத் தலைவராக நிர்வாகப் பணிகளில் துணைநிற்கிறார்.",
+  //     en: "Vice President of Eathamozhi Masjid Jamath, assisting in administration and community affairs."
+  //   },
+  //   featured: false,
+  //   highlighted: false,
+  //   expandable: false
+  // },
   {
     id: "jafar-sadhiq",
     category: "jamath",
@@ -132,27 +132,27 @@ export const administrationMembers = [
     highlighted: false,
     expandable: false
   },
-  {
-    id: "ali-faisal",
-    category: "jamath",
-    name: {
-      ta: "அலி ஃபைசல்",
-      en: "Ali Faisal"
-    },
-    role: {
-      ta: "துணைச் செயலாளர்",
-      en: "Joint Secretary"
-    },
-    photo: null,
-    phone: "+91 94438 31969",
-    bio: {
-      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் துணைச் செயலாளராக ஜமாத் பணிகளை ஒருங்கிணைக்கிறார்.",
-      en: "Joint Secretary of Eathamozhi Masjid Jamath, coordinating community and administrative affairs."
-    },
-    featured: false,
-    highlighted: false,
-    expandable: false
-  },
+  // {
+  //   id: "ali-faisal",
+  //   category: "jamath",
+  //   name: {
+  //     ta: "அலி ஃபைசல்",
+  //     en: "Ali Faisal"
+  //   },
+  //   role: {
+  //     ta: "துணைச் செயலாளர்",
+  //     en: "Joint Secretary"
+  //   },
+  //   photo: null,
+  //   phone: "+91 94438 31969",
+  //   bio: {
+  //     ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் துணைச் செயலாளராக ஜமாத் பணிகளை ஒருங்கிணைக்கிறார்.",
+  //     en: "Joint Secretary of Eathamozhi Masjid Jamath, coordinating community and administrative affairs."
+  //   },
+  //   featured: false,
+  //   highlighted: false,
+  //   expandable: false
+  // },
   {
     id: "kadar-nainar-khaja",
     category: "jamath",
@@ -174,27 +174,27 @@ export const administrationMembers = [
     highlighted: false,
     expandable: false
   },
-  {
-    id: "shafi",
-    category: "jamath",
-    name: {
-      ta: "ஷஃபி",
-      en: "Shafi"
-    },
-    role: {
-      ta: "குழு உறுப்பினர்",
-      en: "Committee Member"
-    },
-    photo:"/images/administration/jamath_comittee_member1.jpeg",
-    phone: "+91 82207 01440",
-    bio: {
-      ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் குழு உறுப்பினராக பொதுநலப் பணிகளில் பங்காற்றி வருகிறார்.",
-      en: "Executive Committee Member of Eathamozhi Masjid Jamath, actively contributing to community welfare."
-    },
-    featured: false,
-    highlighted: false,
-    expandable: false
-  }
+  // {
+  //   id: "shafi",
+  //   category: "jamath",
+  //   name: {
+  //     ta: "ஷஃபி",
+  //     en: "Shafi"
+  //   },
+  //   role: {
+  //     ta: "குழு உறுப்பினர்",
+  //     en: "Committee Member"
+  //   },
+  //   photo:"/images/administration/jamath_comittee_member1.jpeg",
+  //   phone: "+91 82207 01440",
+  //   bio: {
+  //     ta: "ஈத்தாமொழி பள்ளிவாசல் ஜமாஅத்தின் குழு உறுப்பினராக பொதுநலப் பணிகளில் பங்காற்றி வருகிறார்.",
+  //     en: "Executive Committee Member of Eathamozhi Masjid Jamath, actively contributing to community welfare."
+  //   },
+  //   featured: false,
+  //   highlighted: false,
+  //   expandable: false
+  // }
 ];
 
 export const administrationDepartments = [
