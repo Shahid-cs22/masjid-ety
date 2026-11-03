@@ -563,7 +563,7 @@ Social Service • Youth Unity • Humanity
 
     content: {
       ta: `
-<h2>ஜனாஸா தொழுகை முறை – முழுமையான வழிகாட்டி</h2>
+<h2>ஜனாஸா... தொழுகை முறை – முழுமையான வழிகாட்டி</h2>
 
 <p dir="rtl" style="text-align: center; font-size: 26px;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 
