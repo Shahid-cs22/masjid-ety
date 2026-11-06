@@ -795,8 +795,6 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
 
   content: {
     ta: `
-      <h1>விசாரிக்கப்படும் அருட்கொடைகள்</h1>
-
       <blockquote>
         பின்னர், அந்நாளில் நீங்கள் இந்த அருட்கொடையைப் பற்றி விசாரிக்கப்படுவீர்கள்.
         <br />
@@ -876,8 +874,6 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
     `,
 
     en: `
-      <h1>The Blessings We Will Be Questioned About</h1>
-
       <blockquote>
         Then, on that Day, you will surely be questioned about the blessings.
         <br />
@@ -965,8 +961,8 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
       en: "Rahmania Ilangar Mandram"
     },
     role: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-      en: "Rahmania Youth Welfare Association"
+      ta: "நிர்வாகக் குழு",
+      en: "Executive Committee"
     }
   },
 
@@ -981,8 +977,7 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
     ta: "8 நிமிடங்கள் வாசிப்பு",
     en: "8 min read"
   },
-
-  image: "/images/blog/arulkodai.png"
+  image: "/images/blog/arul.jpg"
 }
 
 
