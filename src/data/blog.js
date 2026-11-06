@@ -151,7 +151,7 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
   {
     id: "qadar-the-divine-decree",
     slug: "qadar-the-divine-decree",
-    category: { ta: "இஸ்லாமிய வழிகாட்டுதல்", en: "Islamic Guidance" },
+    category: { ta: "இஸ்லாமிய கட்டுரைகள்", en: "Islamic Articles" },
     title: {
       ta: "விதி – அல்லாஹ்வின் நிர்ணயம்",
       en: "Qadar – The Divine Decree"
@@ -161,168 +161,57 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
       en: "Qadar is not merely a belief; it is a fundamental part of faith that teaches us patience during trials, gratitude for blessings, and how to live with complete trust in Allah’s divine decree."
     },
     content: {
-      ta: `விதி – அல்லாஹ்வின் நிர்ணயம்
-
-உலகத்தில் மனிதனுக்கு ஏற்படுகின்ற நன்மை, தீமை நிகழ்வுகள் அனைத்தையும் அவனைப் படைப்பதற்கு முன்பாகவே விதி எனும் ஏட்டில் இறைவன் பதிவு செய்து விட்டான். இதுதான் விதியாகும். இந்த விதியை திருக்குர்ஆன் மக்களிடம் ஆழமாகப் பதியச் செய்கின்றது.
-
-இப்பூமியில் அல்லது உங்கள்மீது எந்தத் துன்பம் ஏற்பட்டாலும் நாம் அதைப் படைப்பதற்கு முன்பே அது மூலப் பதிவேட்டில் இல்லாமல் இல்லை. இது அல்லாஹ்வுக்கு எளிதானதாகும்.
-
-இவ்வாறு விதியை ஏற்படுத்தியிருப்பதற்குக் காரணம், உங்களுக்கு ஏற்பட்ட இழப்பிற்காக நீங்கள் கவலைப்படாமல் இருக்கவும், அவன் உங்களுக்குக் கொடுத்ததில் நீங்கள் கர்வம் கொள்ளாதிருக்கவுமே ஆகும். அகந்தையும், கர்வமும் கொண்ட எவரையும் அல்லாஹ் நேசிப்பதில்லை.
-
-(திருக்குர்ஆன் 57:22, 23)
-
-விதியின் மீதான இந்த நம்பிக்கை ஒரு மனிதனுக்கு ஏற்படும் சோதனைகளின் போது அவனுக்கு மிகப் பெரிய இடிதாங்கியாக அமைந்து விடுகின்றது. இந்த நம்பிக்கையைக் கொண்டவர்கள் என்ன சோதனை வந்தாலும் அதை எதிர்கொள்ளும் மனவலிமையைப் பெற்றுக் கொள்கின்றார்கள்.
-
-ஒருவருக்கு அவரது மனைவி, மக்கள், தாய் தந்தையர் என அனைவரும் இறந்து விடுகின்றனர். இப்போது அவர் மட்டும் மிஞ்சி தனிமரமாகின்றார். பொருளாதாரத்தையும் இழந்து தவிக்கின்றார். இப்போது அவர் தற்கொலையை நோக்கி நகர்ந்து விடுகின்றார். கொரோனா வைரஸ் தாக்கிய காலத்தில் இதுபோன்ற சம்பவங்களைப் பார்த்தோம்.
-
-ஆனால் இம்மாதிரியான நிகழ்வுகள் முஸ்லிம்களில் அரிதிலும் அரிது. இதற்குக் காரணம் குர்ஆன் கூறும் விதி எனும் இடிதாங்கிதான்.
-
-இப்பூமியில் அல்லது உங்கள்மீது எந்தத் துன்பம் ஏற்பட்டாலும் நாம் அதைப் படைப்பதற்கு முன்பே அது மூலப் பதிவேட்டில் இல்லாமல் இல்லை. இது அல்லாஹ்வுக்கு எளிதானதாகும்.
-
-(திருக்குர்ஆன் 57:22)
-
-அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் கூறினார்கள்:
-
-“அல்லாஹ், வானங்களையும், பூமியையும் படைப்பதற்கு ஐம்பதாயிரம் ஆண்டுகளுக்கு முன்பே, படைப்பினங்களின் விதிகளை எழுதி விட்டான். அப்போது அவனது அரியணை (அர்ஷ்) தண்ணீரின் மேல் இருந்தது.”
-
-அறிவிப்பவர்: அப்துல்லாஹ் பின் அம்ர் பின் அல்ஆஸ் (ரலி)
-
-நூல்கள்: முஸ்லிம் (5160), திர்மிதீ (2082), அஹ்மத் (6291)
-`,
-      en: `Divine Decree (Qadr)
-
-Everything that happens to a person in this world, whether good or bad, has already been recorded by Allah in the Preserved Record before He created him. This is what is meant by Divine Decree (Qadr). The Holy Qur’an deeply instills this belief in the hearts of people.
-
-“No disaster strikes upon the earth or within yourselves except that it is in a register before We bring it into being. Indeed, that is easy for Allah.
-
-So that you may not grieve over what has escaped you, nor become boastful over what He has given you. And Allah does not love anyone who is arrogant and boastful.”
-
-(The Holy Qur’an 57:22–23)
-
-Belief in Divine Decree becomes a great shield against hardship when a person faces trials and difficulties in life. Those who truly believe in Qadr gain the strength to face whatever challenges come their way.
-
-Imagine a person losing everyone close to him—his wife, children, mother, father, and other loved ones. He is left completely alone. At the same time, he loses his financial resources and struggles to survive. In such a situation, he may even begin to contemplate suicide. We witnessed incidents of this nature during the period when the coronavirus pandemic affected the world.
-
-However, such incidents are comparatively rare among Muslims. One of the reasons for this is the belief in Qadr, which the Qur’an provides as a powerful shield against despair and hardship.
-
-“No disaster strikes upon the earth or within yourselves except that it is in a register before We bring it into being. Indeed, that is easy for Allah.”
-
-(The Holy Qur’an 57:22)
-
-The Messenger of Allah ﷺ said:
-
-“Allah wrote the decrees of all created beings fifty thousand years before He created the heavens and the earth, and His Throne was upon the water at that time.”
-
-Narrated by: Abdullah ibn Amr ibn al-As (رضي الله عنه)
-
-Sources: Sahih Muslim (5160), Jami‘ at-Tirmidhi (2082), Musnad Ahmad (6291)`
-    },
-    author: {
-      name: {
-        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-        en: "Rahmania Ilangar Mandram"
-      },
-      role: {
-        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-        en: "Rahmania Youth Welfare Association"
-      }
-    },
-    date: "2026-10-05",
-    dateFormatted: {
-      ta: "05 அக்டோபர் 2026",
-      en: "05 October 2026"
-    },
-    readTime: {
-      ta: "10 நிமிடங்கள் வாசிப்பு",
-      en: "10 min read"
-    },
-    image: "/images/blog/vedi.png"
-  },
-  {
-    id: "rahmania-ilangar-mandram-committee",
-    slug: "rahmania-ilangar-mandram-committee",
-    category: {
-      ta: "சமூக சேவை",
-      en: "Community Service"
-    },
-    title: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றம் – நிர்வாகக் குழு உறுப்பினர்கள்",
-      en: "Rahmania Ilangar Mandram – Committee Members"
-    },
-    excerpt: {
-      ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்களை அறிமுகப்படுத்தும் பதிவு.",
-      en: "An introduction to the President, Secretary, Treasurer, and committee members of Rahmania Ilangar Mandram."
-    },
-    content: {
       ta: `
-ரஹ்மானியா இளைஞர் மன்றம் நிர்வாகக் குழு உறுப்பினர்கள்..
+<p>உலகத்தில் மனிதனுக்கு ஏற்படுகின்ற நன்மை, தீமை நிகழ்வுகள் அனைத்தையும் அவனைப் படைப்பதற்கு முன்பாகவே விதி எனும் ஏட்டில் இறைவன் பதிவு செய்து விட்டான். இதுதான் விதியாகும். இந்த விதியை திருக்குர்ஆன் மக்களிடம் ஆழமாகப் பதியச் செய்கின்றது.</p>
 
-மன்றத்தின் நிர்வாகக் குழு கூட்டத்தில் நடைபெற்ற கலந்துரையாடலின் அடிப்படையில், தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்கள் தேர்வு செய்யப்பட்டனர். அவர்களின் விவரங்கள் பின்வருமாறு:
+<h3>திருக்குர்ஆன் — ஸூரத்துல் ஹதீத் (57:22–23)</h3>
 
-🕌 நிர்வாகக் குழு
+<p dir="rtl">مَا أَصَابَ مِن مُّصِيبَةٍ فِي الْأَرْضِ وَلَا فِي أَنفُسِكُمْ إِلَّا فِي كِتَابٍ مِّن قَبْلِ أَن نَّبْرَأَهَا ۚ إِنَّ ذَٰلِكَ عَلَى اللَّهِ يَسِيرٌ ۝٢٢ لِّكَيْلَا تَأْسَوْا عَلَىٰ مَا فَاتَكُمْ وَلَا تَفْرَحُوا بِمَا آتَاكُمْ ۗ وَاللَّهُ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ ۝٢٣</p>
 
-தலைவர்
-முகமது ஷாஹித் (Mohamed Shahid)
+<p><strong>பொருள்:</strong> “இப்பூமியில் அல்லது உங்கள்மீது எந்தத் துன்பம் ஏற்பட்டாலும் நாம் அதைப் படைப்பதற்கு முன்பே அது மூலப் பதிவேட்டில் இல்லாமல் இல்லை. இது அல்லாஹ்வுக்கு எளிதானதாகும். உங்களுக்கு ஏற்பட்ட இழப்பிற்காக நீங்கள் கவலைப்படாமல் இருக்கவும், அவன் உங்களுக்குக் கொடுத்ததில் நீங்கள் கர்வம் கொள்ளாதிருக்கவுமே ஆகும். அகந்தையும், கர்வமும் கொண்ட எவரையும் அல்லாஹ் நேசிப்பதில்லை.”</p>
 
-செயலாளர்
-முகமது ஹுசைன் (Mohammed Hussain)
+<p>விதியின் மீதான இந்த நம்பிக்கை ஒரு மனிதனுக்கு ஏற்படும் சோதனைகளின் போது அவனுக்கு மிகப் பெரிய இடிதாங்கியாக அமைந்து விடுகின்றது. இந்த நம்பிக்கையைக் கொண்டவர்கள் என்ன சோதனை வந்தாலும் அதை எதிர்கொள்ளும் மனவலிமையைப் பெற்றுக் கொள்கின்றார்கள்.</p>
 
-பொருளாளர்
-ஹனீஃப் தல்ஹா (Hanif Thalha)
+<p>ஒருவருக்கு அவரது மனைவி, மக்கள், தாய் தந்தையர் என அனைவரும் இறந்து விடுகின்றனர். இப்போது அவர் மட்டும் மிஞ்சி தனிமரமாகின்றார். பொருளாதாரத்தையும் இழந்து தவிக்கின்றார். இப்போது அவர் தற்கொலையை நோக்கி நகர்ந்து விடுகின்றார். கொரோனா வைரஸ் தாக்கிய காலத்தில் இதுபோன்ற சம்பவங்களைப் பார்த்தோம்.</p>
 
-👥 மன்ற உறுப்பினர்கள்
+<p>ஆனால் இம்மாதிரியான நிகழ்வுகள் முஸ்லிம்களில் அரிதிலும் அரிது. இதற்குக் காரணம் குர்ஆன் கூறும் விதி எனும் இடிதாங்கிதான்.</p>
 
-01. ரையான் (Raihan)
-02. முகமது ஹாஷிம் (Mohamed Hashim)
-03. ஆகிஃப் அக்ரம் (Aakif Akram)
-04. முகமது அர்ஷத் (Mohamed Arshad)
-05. ஷஹீத் (Shaheed)
-06. முகமது ரிஃபாத் (Mohamed Rifath)
-07. அன்வர் ராஜா (Anvar Raja)
-08. முகமது சையத் (Mohamed Seyad)
-09. முகமது அல்-சைம் (Mohamed Al-Saim)
-10. ஆஷிஃப் அக்தர் (Ashif Akthar)
-11. ஜாஸிம் (Jasim)
+<h3>நபிமொழி</h3>
 
-“ஒற்றுமையுடன் செயல்படுவோம் – சமூகத்தை முன்னேற்றுவோம்.”
-ரஹ்மானியா இளைஞர் மன்றம்
-சமூக சேவை • இளைஞர் ஒற்றுமை • மனிதநேயம்
+<p dir="rtl">كَتَبَ اللَّهُ مَقَادِيرَ الْخَلَائِقِ قَبْلَ أَنْ يَخْلُقَ السَّمَاوَاتِ وَالْأَرْضَ بِخَمْسِينَ أَلْفَ سَنَةٍ، وَعَرْشُهُ عَلَى الْمَاءِ</p>
+
+<p>அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் கூறினார்கள்:</p>
+
+<blockquote>“அல்லாஹ், வானங்களையும் பூமியையும் படைப்பதற்கு ஐம்பதாயிரம் ஆண்டுகளுக்கு முன்பே படைப்பினங்களின் விதிகளை எழுதிவிட்டான். அப்போது அவனது அரியணை (அர்ஷ்) தண்ணீரின் மேல் இருந்தது.”</blockquote>
+
+<p><strong>அறிவிப்பவர்:</strong> அப்துல்லாஹ் பின் அம்ர் பின் அல்ஆஸ் (ரலி)<br />
+<strong>நூல்கள்:</strong> முஸ்லிம் (2653 / 5160), திர்மிதீ (2156), அஹ்மத் (6589)</p>
 `,
       en: `
-RAHMANIA ILANGAR MANDRAM – COMMITTEE MEMBERS
+<p>Everything that happens to a person in this world, whether good or bad, has already been recorded by Allah in the Preserved Tablet before He created him. This is the essence of Divine Decree (Qadar). The Holy Qur’an deeply instills this belief in the hearts of people.</p>
 
-Based on the discussions held during the Mandram’s committee meeting, the President, Secretary, Treasurer, and committee members were selected. Their details are as follows:
+<h3>The Holy Qur’an — Surah Al-Hadid (57:22–23)</h3>
 
-🕌 EXECUTIVE COMMITTEE
+<p dir="rtl">مَا أَصَابَ مِن مُّصِيبَةٍ فِي الْأَرْضِ وَلَا فِي أَنفُسِكُمْ إِلَّا فِي كِتَابٍ مِّن قَبْلِ أَن نَّبْرَأَهَا ۚ إِنَّ ذَٰلِكَ عَلَى اللَّهِ يَسِيرٌ ۝٢٢ لِّكَيْلَا تَأْسَوْا عَلَىٰ مَا فَاتَكُمْ وَلَا تَفْرَحُوا بِمَا آتَاكُمْ ۗ وَاللَّهُ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ ۝٢٣</p>
 
-President
-Mohamed Shahid
+<p><strong>Meaning:</strong> “No disaster strikes upon the earth or within yourselves except that it is in a register before We bring it into being. Indeed, that is easy for Allah. So that you may not grieve over what has escaped you, nor become boastful over what He has given you. And Allah does not love anyone who is arrogant and boastful.”</p>
 
-Secretary
-Mohammed Hussain
+<p>Belief in Divine Decree becomes a great shield against hardship when a person faces trials and difficulties in life. Those who truly believe in Qadr gain the inner resilience to face whatever challenges come their way.</p>
 
-Treasurer
-Hanif Thalha
+<p>Imagine a person losing everyone close to him—his wife, children, mother, father, and other loved ones. He is left completely alone while losing his livelihood and struggling to survive. In such despair, someone without faith may contemplate taking their life. We witnessed tragic incidents of this nature during the pandemic.</p>
 
+<p>However, such despair is exceedingly rare among practicing Muslims. The reason is the firm conviction in Qadr, which acts as an unshakable spiritual shield.</p>
 
-👥 COMMITTEE MEMBERS
+<h3>Prophetic Hadith</h3>
 
-1. Raihan
-2. Mohamed Hashim
-3. Aakif Akram
-4. Mohamed Arshad
-5. Shaheed
-6. Mohamed Rifath
-7. Anvar Raja
-8. Mohamed Seyad
-9. Mohamed Al-Saim
-10. Ashif Akthar
-11. Jasim
+<p dir="rtl">كَتَبَ اللَّهُ مَقَادِيرَ الْخَلَائِقِ قَبْلَ أَنْ يَخْلُقَ السَّمَاوَاتِ وَالْأَرْضَ بِخَمْسِينَ أَلْفَ سَنَةٍ، وَعَرْشُهُ عَلَى الْمَاءِ</p>
 
+<p>The Messenger of Allah ﷺ said:</p>
 
-“Let us work together in unity – Let us build a better community.”
-Rahmania Ilangar Mandram
-Social Service • Youth Unity • Humanity
+<blockquote>“Allah wrote the decrees of all created beings fifty thousand years before He created the heavens and the earth, and His Throne was upon the water at that time.”</blockquote>
+
+<p><strong>Narrated by:</strong> Abdullah ibn Amr ibn al-As (may Allah be pleased with him)<br />
+<strong>Sources:</strong> Sahih Muslim (2653 / 5160), Jami‘ at-Tirmidhi (2156), Musnad Ahmad (6589)</p>
 `
     },
     author: {
@@ -331,8 +220,8 @@ Social Service • Youth Unity • Humanity
         en: "Rahmania Ilangar Mandram"
       },
       role: {
-        ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-        en: "Rahmania Youth Welfare Association"
+        ta: "நிர்வாகக் குழு",
+        en: "Executive Committee"
       }
     },
     date: "2026-10-05",
@@ -341,19 +230,127 @@ Social Service • Youth Unity • Humanity
       en: "05 October 2026"
     },
     readTime: {
-      ta: "5 நிமிடங்கள் வாசிப்பு",
-      en: "5 min read"
+      ta: "3 நிமிடங்கள் வாசிப்பு",
+      en: "3 min read"
     },
-    image: "/images/blog/committee.jpeg"
+    image: "/images/blog/vedi.png"
   },
+//   {
+//     id: "rahmania-ilangar-mandram-committee",
+//     slug: "rahmania-ilangar-mandram-committee",
+//     category: {
+//       ta: "சமூக சேவை",
+//       en: "Community Service"
+//     },
+//     title: {
+//       ta: "ரஹ்மானியா இளைஞர் மன்றம் – நிர்வாகக் குழு உறுப்பினர்கள்",
+//       en: "Rahmania Ilangar Mandram – Committee Members"
+//     },
+//     excerpt: {
+//       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்களை அறிமுகப்படுத்தும் பதிவு.",
+//       en: "An introduction to the President, Secretary, Treasurer, and committee members of Rahmania Ilangar Mandram."
+//     },
+//     content: {
+//       ta: `
+// ரஹ்மானியா இளைஞர் மன்றம் நிர்வாகக் குழு உறுப்பினர்கள்..
+
+// மன்றத்தின் நிர்வாகக் குழு கூட்டத்தில் நடைபெற்ற கலந்துரையாடலின் அடிப்படையில், தலைவர், செயலாளர், பொருளாளர் மற்றும் மன்ற உறுப்பினர்கள் தேர்வு செய்யப்பட்டனர். அவர்களின் விவரங்கள் பின்வருமாறு:
+
+// 🕌 நிர்வாகக் குழு
+
+// தலைவர்
+// முகமது ஷாஹித் (Mohamed Shahid)
+
+// செயலாளர்
+// முகமது ஹுசைன் (Mohammed Hussain)
+
+// பொருளாளர்
+// ஹனீஃப் தல்ஹா (Hanif Thalha)
+
+// 👥 மன்ற உறுப்பினர்கள்
+
+// 01. ரையான் (Raihan)
+// 02. முகமது ஹாஷிம் (Mohamed Hashim)
+// 03. ஆகிஃப் அக்ரம் (Aakif Akram)
+// 04. முகமது அர்ஷத் (Mohamed Arshad)
+// 05. ஷஹீத் (Shaheed)
+// 06. முகமது ரிஃபாத் (Mohamed Rifath)
+// 07. அன்வர் ராஜா (Anvar Raja)
+// 08. முகமது சையத் (Mohamed Seyad)
+// 09. முகமது அல்-சைம் (Mohamed Al-Saim)
+// 10. ஆஷிஃப் அக்தர் (Ashif Akthar)
+// 11. ஜாஸிம் (Jasim)
+
+// “ஒற்றுமையுடன் செயல்படுவோம் – சமூகத்தை முன்னேற்றுவோம்.”
+// ரஹ்மானியா இளைஞர் மன்றம்
+// சமூக சேவை • இளைஞர் ஒற்றுமை • மனிதநேயம்
+// `,
+//       en: `
+// RAHMANIA ILANGAR MANDRAM – COMMITTEE MEMBERS
+
+// Based on the discussions held during the Mandram’s committee meeting, the President, Secretary, Treasurer, and committee members were selected. Their details are as follows:
+
+// 🕌 EXECUTIVE COMMITTEE
+
+// President
+// Mohamed Shahid
+
+// Secretary
+// Mohammed Hussain
+
+// Treasurer
+// Hanif Thalha
+
+
+// 👥 COMMITTEE MEMBERS
+
+// 1. Raihan
+// 2. Mohamed Hashim
+// 3. Aakif Akram
+// 4. Mohamed Arshad
+// 5. Shaheed
+// 6. Mohamed Rifath
+// 7. Anvar Raja
+// 8. Mohamed Seyad
+// 9. Mohamed Al-Saim
+// 10. Ashif Akthar
+// 11. Jasim
+
+
+// “Let us work together in unity – Let us build a better community.”
+// Rahmania Ilangar Mandram
+// Social Service • Youth Unity • Humanity
+// `
+//     },
+//     author: {
+//       name: {
+//         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+//         en: "Rahmania Ilangar Mandram"
+//       },
+//       role: {
+//         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+//         en: "Rahmania Youth Welfare Association"
+//       }
+//     },
+//     date: "2026-10-05",
+//     dateFormatted: {
+//       ta: "05 அக்டோபர் 2026",
+//       en: "05 October 2026"
+//     },
+//     readTime: {
+//       ta: "5 நிமிடங்கள் வாசிப்பு",
+//       en: "5 min read"
+//     },
+//     image: "/images/blog/committee.jpeg"
+//   },
 
   //vedhi
   {
     id: "astrology-in-islam",
     slug: "astrology-in-islam",
     category: {
-      ta: "இஸ்லாமிய வழிகாட்டுதல்",
-      en: "Islamic Guidance"
+      ta: "இஸ்லாமிய கட்டுரைகள்",
+      en: "Islamic Articles"
     },
     title: {
       ta: "இஸ்லாத்தில் பார்வை ஜோசியம் – திருக்குர்ஆன் கூறும் உண்மை",
@@ -499,48 +496,6 @@ Social Service • Youth Unity • Humanity
     image: "/images/blog/astrology_in_islam.jpeg"
   },
   //next blog post can be added here
-
-  //   {
-  //     id: "qadar-the-divine-decree",
-  //     slug: "qadar-the-divine-decree",
-  //     category: { ta: "", en: "" },
-  //     title: {
-  //       ta: "",
-  //       en: ""
-  //     },
-  //     excerpt: {
-  //       ta: "",
-  //       en: ""
-  //     },
-  //     content: {
-  //       ta: `
-  // `,
-  //       en: ``
-  //     },
-  //     author: {
-  //       name: {
-  //         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-  //         en: "Rahmania Ilangar Mandram"
-  //       },
-  //       role: {
-  //         ta: "ரஹ்மானியா இளைஞர் மன்றம்",
-  //         en: "Rahmania Youth Welfare Association"
-  //       }
-  //     },
-  //     date: "2026-10-05",
-  //     dateFormatted: {
-  //       ta: "05 அக்டோபர் 2026",
-  //       en: "05 October 2026"
-  //     },
-  //     readTime: {
-  //       ta: "10 நிமிடங்கள் வாசிப்பு",
-  //       en: "10 min read"
-  //     },
-  //     image: "/images/blog/vedi.png"
-  //   }
-
-
-
 
   {
     id: "janaza-prayer-guide",
@@ -818,8 +773,217 @@ Social Service • Youth Unity • Humanity
     },
 
     image: "/images/blog/JanazaPrayerGuide.png"
-  }
+  },
+{
+  id: "questioned-blessings",
+  slug: "questioned-blessings",
 
+  category: {
+    ta: "இஸ்லாமிய கட்டுரைகள்",
+    en: "Islamic Articles"
+  },
+
+  title: {
+    ta: "விசாரிக்கப்படும் அருட்கொடைகள்",
+    en: "The Blessings We Will Be Questioned About"
+  },
+
+  excerpt: {
+    ta: "அல்லாஹ் நமக்கு வழங்கிய அருட்கொடைகள் ஒவ்வொன்றைப் பற்றியும் மறுமை நாளில் நாம் விசாரிக்கப்படுவோம்.",
+    en: "We will be questioned on the Day of Judgment about the blessings Allah has bestowed upon us."
+  },
+
+  content: {
+    ta: `
+      <h1>விசாரிக்கப்படும் அருட்கொடைகள்</h1>
+
+      <blockquote>
+        பின்னர், அந்நாளில் நீங்கள் இந்த அருட்கொடையைப் பற்றி விசாரிக்கப்படுவீர்கள்.
+        <br />
+        <strong>(அல்குர்ஆன் 102:8)</strong>
+      </blockquote>
+
+      <p>அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் ஒரு பகல் அல்லது ஓர் இரவு வெளியே புறப்பட்டு வந்தார்கள். அப்போது அபூபக்ர் (ரலி) அவர்களும், உமர் (ரலி) அவர்களும் வெளியே இருந்தனர்.</p>
+
+      <p>அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள், <strong>“இந்த நேரத்தில் நீங்கள் இருவரும் உங்கள் வீடுகளிலிருந்து புறப்பட்டு வர என்ன காரணம்?”</strong> என்று கேட்டார்கள். அதற்கு, <strong>“பசிதான் (காரணம்), அல்லாஹ்வின் தூதரே!”</strong> என்று அவ்விருவரும் பதிலளித்தனர்.</p>
+
+      <p>அப்போது அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள், <strong>“என் உயிர் எவன் கையிலுள்ளதோ அவன்மீது சத்தியமாக! நானும் (புறப்பட்டு வந்தது அதனால்)தான். உங்கள் இருவரையும் வெளியே வரச் செய்ததே என்னையும் வெளியே வரச் செய்தது”</strong> என்று கூறிவிட்டு, “எழுங்கள்” என்று கூறினார்கள். அவ்வாறே அவர்கள் இருவரும் எழுந்தனர். பிறகு மூவரும் அன்சாரிகளில் ஒருவருடைய வீட்டிற்குச் சென்றனர்.</p>
+
+      <h2>விருந்தோம்பலின் சிறப்பு</h2>
+
+      <p>அப்போது அந்த அன்சாரித் தோழர் வீட்டில் இருக்கவில்லை. அல்லாஹ்வின் தூதர் (ஸல்) அவர்களைக் கண்டதும் அந்தத் தோழரின் துணைவியார், <strong>“வாழ்த்துகள்! வருக!”</strong> என்று வரவேற்றார்.</p>
+
+      <p>அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள், “அவர் எங்கே?” என்று கேட்டார்கள். அதற்கு அப்பெண், “எங்களுக்காக நல்ல தண்ணீர் கொண்டு வருவதற்காக வெளியே சென்றுள்ளார்” என்று பதிலளித்தார்.</p>
+
+      <p>அப்போது அந்த அன்சாரித் தோழர் வந்துவிட்டார். அல்லாஹ்வின் தூதர் (ஸல்) அவர்களையும், அவர்களுடைய இரு தோழர்களையும் தமது வீட்டில் கண்டார். பிறகு, <strong>“எல்லாப் புகழும் அல்லாஹ்வுக்கே! இன்று மிகச் சிறந்த விருந்தினரைப் பெற்றவர் என்னைத் தவிர வேறெவரும் இல்லை”</strong> என்று கூறிவிட்டு, ஒரு பேரீச்சங்குலையுடன் வந்தார். அதில் நன்கு கனியாத காய்களும், கனிந்த பழங்களும் இருந்தன.</p>
+
+      <p>அவர், “இதை உண்ணுங்கள்” என்று கூறிவிட்டு, ஆடு அறுப்பதற்காகக் கத்தியை எடுத்தார். அப்போது அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள், <strong>“பால் தரும் ஆட்டை அறுக்க வேண்டாம் என உம்மை எச்சரிக்கிறேன்”</strong> என்று கூறினார்கள்.</p>
+
+      <p>அவ்வாறே அவர்களுக்காக அவர் ஆடு அறுத்து விருந்து சமைத்தார். அவர்கள் அனைவரும் அந்த ஆட்டையும் பேரீச்சம்பழங்களையும் உண்டுவிட்டு தண்ணீரும் அருந்தினர். வயிறு நிரம்பி, தாகம் தணிந்தபோது அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் அபூபக்ர் (ரலி), உமர் (ரலி) ஆகியோரிடம் கூறினார்கள்:</p>
+
+      <blockquote>
+        “என் உயிர் எவன் கையிலுள்ளதோ அவன்மீது ஆணையாக! இந்த அருட்கொடை பற்றி மறுமை நாளில் நீங்கள் விசாரிக்கப்படுவீர்கள். பசி உங்களை உங்கள் வீடுகளிலிருந்து வெளியேற்றியது. பின்னர் இந்த அருட்கொடையை அனுபவித்த பிறகே நீங்கள் திரும்பிச் செல்கிறீர்கள்.”
+      </blockquote>
+
+      <p><strong>அறிவிப்பவர்:</strong> அபூஹுரைரா (ரலி)<br />
+      <strong>நூல்கள்:</strong> முஸ்லிம் (4143), திர்மிதி (2292)</p>
+
+      <h2>ஆரோக்கியமும் தண்ணீரும் அருட்கொடைகள்</h2>
+
+      <blockquote>
+        “மறுமை நாளில் அடியாளிடம் கேட்கப்படும் அருட்கொடைகளில் முதன்மையானது, ‘உனக்கு உடலில் ஆரோக்கியத்தைத் தரவில்லையா? குளிர்ந்த நீரில் உன் தாகத்தைத் தீர்க்கவில்லையா?’ என்று அவனிடம் கேட்கப்படுவதாகும்” என்று நபி (ஸல்) அவர்கள் கூறினார்கள்.
+      </blockquote>
+
+      <p><strong>அறிவிப்பவர்:</strong> அபூஹுரைரா (ரலி)<br />
+      <strong>நூல்கள்:</strong> திர்மிதி (3281), நஸாயீ - குப்ரா (11697), முஸ்னதுஷ் ஷாமி (779)</p>
+
+      <h2>மறுமை நாளில் விசாரிக்கப்படும் செயல்கள்</h2>
+
+      <p>நபி (ஸல்) அவர்கள் கூறினார்கள்:</p>
+
+      <blockquote>
+        மறுமையில் இறைவன் ஓர் அடியானைச் சந்தித்து, “இன்ன மனிதனே! உன்னை நான் கண்ணியப்படுத்தி, உன்னைத் தலைவனாக்கி, உனக்குத் துணையை ஏற்படுத்தவில்லையா? குதிரைகளையும், ஒட்டகங்களையும் நான் உன் வசப்படுத்தவில்லையா? உன்னைச் செல்வாக்குள்ள தலைவனாக்கிப் போர்ச் செல்வங்களில் நான் ஒரு பகுதியை உனக்கு உரியதாக்கவில்லையா?” என்று கேட்பான்.
+        <br /><br />
+        அதற்கு அந்த அடியான், “ஆம்” என்பான். இறைவன், “நீ என்னைச் சந்திப்பாய் என எண்ணினாயா?” என்று கேட்பான். அதற்கு அந்த அடியான், “இல்லை” என்பான். இறைவன், “அவ்வாறாயின், நீ என்னை மறந்ததைப் போன்றே நானும் உன்னை மறந்துவிடுகிறேன்” என்பான்.
+      </blockquote>
+
+      <p>பிறகு மற்றோர் அடியானைச் சந்திக்கும் இறைவன், முன்பு கேட்டதைப் போன்றே அவனிடமும் கேட்பான். அதற்கு அந்த அடியான், “ஆம், என் இறைவா!” என்பான். இறைவன், “நீ என்னைச் சந்திப்பாய் என எண்ணினாயா?” என்று கேட்பான். அதற்கு அந்த அடியான், “இல்லை” என்பான். இறைவன், “அவ்வாறாயின், நீ என்னை மறந்ததைப் போன்றே நானும் உன்னை மறந்துவிடுகிறேன்” என்பான்.</p>
+
+      <p>பிறகு மூன்றாவது அடியானைச் சந்திக்கும் இறைவன், முன்பு கேட்டதைப் போன்றே அவனிடமும் கேட்பான். அதற்கு அந்த அடியான், <strong>“என் இறைவா! நான் உன்னையும், உன் வேதத்தையும், உன் தூதர்களையும் நம்பி, உன்னைத் தொழுது, உனக்காக நோன்பு நோற்றேன். தானதர்மம் செய்தேன்”</strong> என்று கூறிவிட்டுத் தன்னால் இயன்ற நல்ல வார்த்தைகளைக் கூறி இறைவனைப் புகழ்வான்.</p>
+
+      <p>அப்போது இறைவன், “நீ இங்கேயே நில்” என்று கூறுவான். பிறகு அவனிடம், “இப்போது உனக்கெதிரான நம்முடைய சாட்சியை நாம் எழுப்பப் போகிறோம்” என்று கூறுவான்.</p>
+
+      <p>அந்த மனிதன், தனக்கெதிராகச் சாட்சியம் சொல்பவர் யார் என்று யோசித்துக் கொண்டிருப்பான். அப்போது அவனது வாய்க்கு முத்திரையிடப்படும். அவனது தொடை, சதை, எலும்பு ஆகியவற்றைப் பார்த்து “பேசுங்கள்” என்று சொல்லப்படும். அப்போது அவனுடைய தொடை, சதை, எலும்பு ஆகியவை அவன் செய்ததைப் பற்றி எடுத்துரைக்கும். அவன் சாக்குப்போக்குச் சொல்லித் தப்பிவிடக் கூடாது என்பதே இதற்குக் காரணம். அவன்மீது இறைவன் கடும் கோபம் கொள்வான்.</p>
+
+      <p><strong>அறிவிப்பவர்:</strong> அபூஹுரைரா (ரலி)<br />
+      <strong>நூல்:</strong> முஸ்லிம் (5678)</p>
+
+      <h2>நாம் சிந்திக்க வேண்டியவை</h2>
+
+      <ol>
+        <li>அல்லாஹ் நமக்கு வழங்கிய உணவு, தண்ணீர் போன்ற அருட்கொடைகளுக்கு நன்றி செலுத்த வேண்டும்.</li>
+        <li>உடல் ஆரோக்கியம் என்பது மிகப்பெரிய அருட்கொடை என்பதை உணர வேண்டும்.</li>
+        <li>நம்மிடம் உள்ள செல்வம், வசதி, குடும்பம் போன்ற அனைத்தும் அல்லாஹ் வழங்கிய அருட்கொடைகள் என்பதை மறக்கக் கூடாது.</li>
+        <li>அல்லாஹ்வின் கட்டளைகளைப் பின்பற்றி, நற்செயல்களில் ஈடுபட வேண்டும்.</li>
+        <li>மறுமை நாளில் நம்முடைய செயல்கள் குறித்து விசாரிக்கப்படுவோம் என்பதை எப்போதும் நினைவில் கொள்ள வேண்டும்.</li>
+      </ol>
+
+      <h2>நிறைவுரை</h2>
+
+      <p>நாம் அன்றாடம் அனுபவிக்கும் உணவு, தண்ணீர், உடல் ஆரோக்கியம், குடும்பம், செல்வம் என அனைத்தும் அல்லாஹ் நமக்கு வழங்கிய அருட்கொடைகளாகும். அவற்றை வீணாக்காமல், நன்றியுணர்வுடன் பயன்படுத்தி, அல்லாஹ்வின் திருப்தியைப் பெறும் வகையில் வாழ்வதே நமது கடமையாகும்.</p>
+
+      <p><strong>அல்லாஹ்வே! நீ எங்களுக்கு வழங்கிய அருட்கொடைகளுக்கு நன்றி செலுத்தக்கூடியவர்களாகவும், உன் கட்டளைகளைப் பின்பற்றி வாழக்கூடியவர்களாகவும் எங்களை ஆக்குவாயாக. ஆமீன்.</strong></p>
+    `,
+
+    en: `
+      <h1>The Blessings We Will Be Questioned About</h1>
+
+      <blockquote>
+        Then, on that Day, you will surely be questioned about the blessings.
+        <br />
+        <strong>(Qur'an 102:8)</strong>
+      </blockquote>
+
+      <p>One day or one night, the Messenger of Allah (peace and blessings be upon him) came out. Abu Bakr (may Allah be pleased with him) and Umar (may Allah be pleased with him) were also outside.</p>
+
+      <p>The Messenger of Allah (peace and blessings be upon him) asked them, <strong>“What has brought you both out of your homes at this hour?”</strong> They replied, <strong>“Hunger, O Messenger of Allah.”</strong></p>
+
+      <p>He said, <strong>“By the One in Whose Hand is my soul, the same thing that brought you out has brought me out too.”</strong> Then he said, “Come along.” They accompanied him to the house of a man from the Ansar.</p>
+
+      <h2>The Virtue of Hospitality</h2>
+
+      <p>The Ansari companion was not at home when they arrived. When his wife saw the Messenger of Allah (peace and blessings be upon him), she welcomed him warmly and said, <strong>“Welcome! You have come to the right place.”</strong></p>
+
+      <p>The Prophet (peace and blessings be upon him) asked her, “Where is your husband?” She replied, “He has gone to bring us some good drinking water.”</p>
+
+      <p>Soon, the Ansari companion returned and found the Messenger of Allah (peace and blessings be upon him) and his two companions in his home. He said, <strong>“All praise belongs to Allah! Today, no one has more honoured guests than I do.”</strong></p>
+
+      <p>He then brought a bunch of dates containing both ripe and unripe dates and said, “Please eat these.” He then took a knife to slaughter a sheep.</p>
+
+      <p>The Messenger of Allah (peace and blessings be upon him) advised him, <strong>“I warn you not to slaughter a milking sheep.”</strong></p>
+
+      <p>The companion prepared a meal for them. They ate the meat and dates and drank water. When they had eaten their fill and quenched their thirst, the Messenger of Allah (peace and blessings be upon him) said to Abu Bakr and Umar (may Allah be pleased with them):</p>
+
+      <blockquote>
+        “By the One in Whose Hand is my soul, you will certainly be questioned about this blessing on the Day of Resurrection. Hunger brought you out of your homes, and you are returning only after enjoying this blessing.”
+      </blockquote>
+
+      <p><strong>Narrator:</strong> Abu Hurairah (may Allah be pleased with him).<br />
+      <strong>Sources:</strong> Sahih Muslim (4143), Jami' at-Tirmidhi (2292).</p>
+
+      <h2>Health and Water Are Great Blessings</h2>
+
+      <blockquote>
+        The Prophet (peace and blessings be upon him) said: “Among the blessings about which a servant will first be questioned on the Day of Resurrection is that he will be asked: Did We not grant you good health? Did We not quench your thirst with cool water?”
+      </blockquote>
+
+      <p><strong>Narrator:</strong> Abu Hurairah (may Allah be pleased with him).<br />
+      <strong>Sources:</strong> Jami' at-Tirmidhi (3281), Sunan an-Nasa'i al-Kubra (11697), Musnad al-Shamiyyin (779).</p>
+
+      <h2>Deeds That Will Be Questioned About on the Day of Judgment</h2>
+
+      <p>The Prophet (peace and blessings be upon him) said:</p>
+
+      <blockquote>
+        On the Day of Judgment, Allah will meet a servant and ask him, “O so-and-so! Did I not honour you, make you a leader, provide you with a spouse, place horses and camels under your control, and give you a share of the spoils of war?”
+        <br /><br />
+        The servant will reply, “Yes.” Allah will ask, “Did you expect to meet Me?” He will answer, “No.” Then Allah will say, “Just as you forgot about meeting Me, I will leave you to what you neglected.”
+      </blockquote>
+
+      <p>Then Allah will meet another servant and ask him similar questions. The servant will acknowledge the blessings but will say that he did not expect to meet his Lord. He will receive a similar response.</p>
+
+      <p>Then Allah will meet a third servant and ask him the same questions. The servant will reply, <strong>“My Lord! I believed in You, Your Book and Your Messengers. I prayed, fasted for Your sake and gave charity.”</strong> He will continue praising Allah with the best words he can offer.</p>
+
+      <p>Allah will tell him to wait. Then He will say, “Now We will bring forth a witness against you.” The servant will wonder who could testify against him.</p>
+
+      <p>Then his mouth will be sealed, and his body parts will be commanded to speak. His thigh, flesh and bones will testify about what he had done. This will prevent him from making excuses. The narration concludes with a warning about the severe consequences faced by the hypocrite.</p>
+
+      <p><strong>Narrator:</strong> Abu Hurairah (may Allah be pleased with him).<br />
+      <strong>Source:</strong> Sahih Muslim (5678).</p>
+
+      <h2>Important Lessons to Reflect Upon</h2>
+
+      <ol>
+        <li>We must be grateful to Allah for the blessings of food, water and other provisions.</li>
+        <li>Good health is one of the greatest blessings bestowed upon us.</li>
+        <li>We should remember that our wealth, comfort and family are blessings from Allah.</li>
+        <li>We must follow Allah's guidance and engage in righteous deeds.</li>
+        <li>We should always remember that our actions and the way we use our blessings will be questioned on the Day of Judgment.</li>
+      </ol>
+
+      <h2>Conclusion</h2>
+
+      <p>The food we eat, the water we drink, our health, our families and our wealth are all blessings from Allah. We should not take these blessings for granted or waste them. Instead, we should use them responsibly, remain grateful and live in a way that earns the pleasure of Allah.</p>
+
+      <p><strong>O Allah! Make us among those who are grateful for the blessings You have given us and who live according to Your guidance. Ameen.</strong></p>
+    `
+  },
+
+  author: {
+    name: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+      en: "Rahmania Ilangar Mandram"
+    },
+    role: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+      en: "Rahmania Youth Welfare Association"
+    }
+  },
+
+  date: "2026-11-06",
+
+  dateFormatted: {
+    ta: "06 நவம்பர் 2026",
+    en: "06 November 2026"
+  },
+
+  readTime: {
+    ta: "8 நிமிடங்கள் வாசிப்பு",
+    en: "8 min read"
+  },
+
+  image: "/images/blog/arulkodai.png"
+}
 
 
 ];
