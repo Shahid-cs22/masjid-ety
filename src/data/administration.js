@@ -15,7 +15,7 @@ export const administrationMembers = [
       ta: "தலைவர்",
       en: "President"
     },
-    photo: "/images/administration/Shahid Eathamozhi.jpeg",
+    photo: "/images/administration/Shahid_Eathamozhi.jpeg",
     phone: "+91 7448540968",
     bio: {
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவராக ஊர் மற்றும் ஜமாத் பொதுநலப் பணிகளை முன்னெடுத்து வருகிறார்.",

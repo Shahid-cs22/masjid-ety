@@ -27,7 +27,7 @@ export default function Hero() {
           </h1>
 
           {/* Description */}
-          <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed max-w-2xl mx-auto text-justify">
             {language === 'ta'
               ? 'குர்ஆன் மற்றும் சுன்னத்தின் வழிகாட்டுதலின் அடிப்படையில், மார்க்க அறிவை வளர்த்து, ஒற்றுமையையும் சகோதரத்துவத்தையும் வலுப்படுத்தி, சமூக நலனுக்கும் இளைஞர்களின் முன்னேற்றத்திற்கும் அர்ப்பணிப்புடன் செயல்படுகிறோம்.'
               : 'Dedicated to the worship of Allah, authentic Quranic education, benevolent community welfare, and united youth development in Kanyakumari District.'}

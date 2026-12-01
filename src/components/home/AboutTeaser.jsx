@@ -85,36 +85,40 @@ export default function AboutTeaser() {
             </p>
 
             {/* 3 Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div className="p-3.5 rounded-xl bg-masjid-cream border border-masjid-cream-dark">
-                <BookOpen className="w-5 h-5 text-masjid-green mb-1.5" />
-                <h4 className="font-bold text-xs sm:text-sm text-slate-800">
-                  {language === 'ta' ? 'சன்மார்க்க கல்வி' : 'Quran & Sunnah'}
-                </h4>
-                <p className="text-[11px] text-slate-500 mt-1">
-                  {language === 'ta' ? 'மத்ரஸா & தஜ்வீத் ஓதுதல்' : 'Madrasa & Tajweed schooling'}
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-masjid-cream border border-masjid-cream-dark">
-                <Users className="w-5 h-5 text-masjid-gold-dark mb-1.5" />
-                <h4 className="font-bold text-xs sm:text-sm text-slate-800">
-                  {language === 'ta' ? 'இளைஞர் நலம்' : 'Youth Leadership'}
-                </h4>
-                <p className="text-[11px] text-slate-500 mt-1">
-                  {language === 'ta' ? 'ஒற்றுமை & திறன் வளர்ப்பு' : 'Brotherhood & discipline'}
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-masjid-cream border border-masjid-cream-dark">
-                <ShieldCheck className="w-5 h-5 text-emerald-600 mb-1.5" />
-                <h4 className="font-bold text-xs sm:text-sm text-slate-800">
-                  {language === 'ta' ? 'சமூக நற்பணி' : 'Social Welfare'}
-                </h4>
-                <p className="text-[11px] text-slate-500 mt-1">
-                  {language === 'ta' ? 'இரத்ததானம் & ஏழை உதவி' : 'Blood drives & family relief'}
-                </p>
-              </div>
+            <div className="hidden sm:grid sm:grid-cols-3 gap-4 pt-2">
+              {[
+                {
+                  Icon: BookOpen,
+                  iconClass: 'text-masjid-green',
+                  title: language === 'ta' ? 'சன்மார்க்க கல்வி' : 'Quran & Sunnah',
+                  subtitle: language === 'ta' ? 'மத்ரஸா & தஜ்வீத் ஓதுதல்' : 'Madrasa & Tajweed schooling',
+                },
+                {
+                  Icon: Users,
+                  iconClass: 'text-masjid-gold-dark',
+                  title: language === 'ta' ? 'இளைஞர் நலம்' : 'Youth Leadership',
+                  subtitle: language === 'ta' ? 'ஒற்றுமை & திறன் வளர்ப்பு' : 'Brotherhood & discipline',
+                },
+                {
+                  Icon: ShieldCheck,
+                  iconClass: 'text-emerald-600',
+                  title: language === 'ta' ? 'சமூக நற்பணி' : 'Social Welfare',
+                  subtitle: language === 'ta' ? 'இரத்ததானம் & ஏழை உதவி' : 'Blood drives & family relief',
+                },
+              ].map(({ Icon, iconClass, title, subtitle }) => (
+                <div
+                  key={title}
+                  className="p-3.5 rounded-xl bg-masjid-cream border border-masjid-cream-dark flex flex-col items-center text-center sm:items-start sm:text-left"
+                >
+                  <Icon className={`w-5 h-5 ${iconClass} mb-1.5`} />
+                  <h4 className="font-bold text-xs sm:text-sm text-slate-800">
+                    {title}
+                  </h4>
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    {subtitle}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <div className="pt-2">

@@ -78,45 +78,48 @@ export default function NextPrayerCountdown({ nextPrayer, loading, error }) {
         </div>
 
         {/* Live Countdown Display */}
-        <div className="bg-black/30 backdrop-blur-sm p-3 xs:p-4 rounded-xl border border-masjid-gold/30 shrink-0 max-w-full">
-          <p className="text-xs text-masjid-gold-light/90 text-center mb-2 font-medium">
+        <div className="bg-black/30 backdrop-blur-sm p-3 xs:p-4 rounded-xl border border-masjid-gold/30 shrink-0 w-full md:w-auto max-w-full">
+          <p className="text-xs text-masjid-gold-light/90 text-center mb-2.5 font-medium">
             {language === 'ta' ? 'மீதமுள்ள நேரம்' : 'Time Remaining'}
           </p>
 
           <div className="flex items-center justify-center gap-1.5 xs:gap-2 text-center">
-            {/* Hours */}
-            <div className="bg-white/10 px-2 xs:px-3 py-1.5 xs:py-2 rounded-lg min-w-[42px] xs:min-w-[50px]">
-              <span className="font-mono text-xl xs:text-2xl font-bold text-white block">
-                {String(nextPrayer.hours).padStart(2, '0')}
-              </span>
-              <span className="text-[9px] xs:text-[10px] text-white/60 uppercase">
-                {language === 'ta' ? 'மணி' : 'Hrs'}
-              </span>
-            </div>
-
-            <span className="text-masjid-gold font-bold text-lg xs:text-xl animate-pulse">:</span>
-
-            {/* Minutes */}
-            <div className="bg-white/10 px-2 xs:px-3 py-1.5 xs:py-2 rounded-lg min-w-[42px] xs:min-w-[50px]">
-              <span className="font-mono text-xl xs:text-2xl font-bold text-white block">
-                {String(nextPrayer.minutes).padStart(2, '0')}
-              </span>
-              <span className="text-[9px] xs:text-[10px] text-white/60 uppercase">
-                {language === 'ta' ? 'நிமிடம்' : 'Min'}
-              </span>
-            </div>
-
-            <span className="text-masjid-gold font-bold text-lg xs:text-xl animate-pulse">:</span>
-
-            {/* Seconds */}
-            <div className="bg-white/10 px-2 xs:px-3 py-1.5 xs:py-2 rounded-lg min-w-[42px] xs:min-w-[50px]">
-              <span className="font-mono text-xl xs:text-2xl font-bold text-masjid-gold-light block">
-                {String(nextPrayer.seconds).padStart(2, '0')}
-              </span>
-              <span className="text-[9px] xs:text-[10px] text-white/60 uppercase">
-                {language === 'ta' ? 'நொடி' : 'Sec'}
-              </span>
-            </div>
+            {[
+              {
+                key: 'hours',
+                value: String(nextPrayer.hours).padStart(2, '0'),
+                label: language === 'ta' ? 'மணி' : 'Hrs',
+                valueColor: 'text-white',
+              },
+              {
+                key: 'minutes',
+                value: String(nextPrayer.minutes).padStart(2, '0'),
+                label: language === 'ta' ? 'நிமிடம்' : 'Min',
+                valueColor: 'text-white',
+              },
+              {
+                key: 'seconds',
+                value: String(nextPrayer.seconds).padStart(2, '0'),
+                label: language === 'ta' ? 'நொடி' : 'Sec',
+                valueColor: 'text-masjid-gold-light',
+              },
+            ].map((unit, index) => (
+              <React.Fragment key={unit.key}>
+                {index > 0 && (
+                  <span className="text-masjid-gold font-bold text-lg xs:text-xl leading-none pb-3 xs:pb-3.5 animate-pulse">
+                    :
+                  </span>
+                )}
+                <div className="bg-white/10 w-[64px] xs:w-[74px] px-1.5 py-2 xs:py-2.5 rounded-lg flex flex-col items-center justify-center">
+                  <span className={`font-mono tabular-nums text-xl xs:text-2xl font-bold leading-none ${unit.valueColor}`}>
+                    {unit.value}
+                  </span>
+                  <span className="text-[9px] xs:text-[10px] text-white/60 uppercase leading-none mt-1.5 whitespace-nowrap">
+                    {unit.label}
+                  </span>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </div>

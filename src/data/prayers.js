@@ -68,8 +68,8 @@ export const prayerConfig = {
       sehriEndOffsetMinutes: -10, // 10 minutes precaution before Fajr
       taraweehTime: "08:45 PM",
       notes: {
-        ta: "ரமழான் மாதத்தில் இஷாவுக்குப் பின் 20 ரக்அத்கள் தராவீஹ் தொழுகை நடைபெறும்.",
-        en: "Taraweeh prayer (20 Rakats) commences after Isha in Ramadan."
+        ta: "ரமழான் மாதத்தில் இஷாவுக்குப் பின் தராவீஹ் தொழுகை நடைபெறும்.",
+        en: "Taraweeh prayer commences after Isha in Ramadan."
       }
     },
     eid: {

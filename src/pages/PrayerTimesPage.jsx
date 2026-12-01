@@ -182,7 +182,7 @@ export default function PrayerTimesPage() {
 
             <div className="space-y-3 divide-y divide-gray-100 text-sm">
               <div className="flex justify-between py-2">
-                <span className="text-slate-600">{language === 'ta' ? 'தராவீஹ் தொழுகை (20 ரக்அத்):' : 'Taraweeh (20 Rakats):'}</span>
+                <span className="text-slate-600">{language === 'ta' ? 'தராவீஹ் தொழுகை:' : 'Taraweeh Prayer:'}</span>
                 <span className="font-bold text-masjid-green">{specialPrayers.ramadan.taraweehTime}</span>
               </div>
               <div className="flex justify-between py-2">

@@ -26,8 +26,8 @@ export const eventsData = [
     },
     image: "/images/events/fitr26-pic1.jpeg",
     description: {
-      ta: "ரமழான் மாதம் என்பது மக்களுக்கு வழிகாட்டலாகவும், தெளிவான மார்க்கச் சான்றுகளாகவும் குர்ஆன் இறக்கிவைக்கப்பட்ட மாதமாகும். பள்ளிவாசலில் தினசரி கூட்டு இஃப்தார் மற்றும் 20 ரக்அத்கள் தராவீஹ் தொழுகை நடைபெறும்.",
-      en: "Ramadan is the blessed month in which the Holy Quran was revealed as guidance. Daily community Iftar and 20 Rakats Taraweeh prayers will be observed in congregation."
+      ta: "ரமழான் மாதம் என்பது மக்களுக்கு வழிகாட்டலாகவும், தெளிவான மார்க்கச் சான்றுகளாகவும் குர்ஆன் இறக்கிவைக்கப்பட்ட மாதமாகும். பள்ளிவாசலில் தினசரி கூட்டு இஃப்தார் மற்றும் தராவீஹ் தொழுகை நடைபெறும்.",
+      en: "Ramadan is the blessed month in which the Holy Quran was revealed as guidance. Daily community Iftar and Taraweeh prayers will be observed in congregation."
     },
     quranQuote: {
       arabic: "شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ",

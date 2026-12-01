@@ -16,7 +16,7 @@ export default function MonthlyTimetable() {
           <span>{language === 'ta' ? 'தொழுகை நேரக் கணக்கீட்டு முறைகள்' : 'Astronomical Calculation Standards'}</span>
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm w-full min-w-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm w-full min-w-0">
           <div className="p-3 xs:p-4 rounded-xl bg-masjid-cream border border-masjid-cream-dark">
             <span className="font-bold text-masjid-green block mb-1">
               {language === 'ta' ? 'அமைவிடம் (Coordinates)' : 'Geographic Coordinates'}
@@ -25,17 +25,6 @@ export default function MonthlyTimetable() {
               Latitude: <strong className="text-slate-800">{location.latitude}° N</strong><br />
               Longitude: <strong className="text-slate-800">{location.longitude}° E</strong><br />
               Timezone: <strong className="text-slate-800">{location.timezone}</strong>
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-masjid-cream border border-masjid-cream-dark">
-            <span className="font-bold text-masjid-green block mb-1">
-              {language === 'ta' ? 'கணக்கீட்டு நிறுவனம் & மத்ஹப்' : 'Calculation Method & Juristic School'}
-            </span>
-            <p className="text-slate-600">
-              Method: <strong className="text-slate-800">Univ. of Islamic Sciences, Karachi (1)</strong><br />
-              Juristic Asr School: <strong className="text-slate-800">Shafi'i / Standard (1)</strong><br />
-              Latitude Adj.: <strong className="text-slate-800">Angle Based Rule</strong>
             </p>
           </div>
 
