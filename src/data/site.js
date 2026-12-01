@@ -34,14 +34,14 @@ export const siteConfig = {
     en: "Official Website of Eathamozhi Muslim Jamath & Rahmanya Ilaingar Mandram"
   },
   bismillah: {
-    ar: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+    ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     ta: "அளவற்ற அருளாளனும், நிகரற்ற அன்புடையோனுமாகிய அல்லாஹ்வின் திருப்பெயரால்...",
     en: "In the name of Allah, the Most Gracious, the Most Merciful"
   },
   contact: {
-    phone: "+91 7339110968",
+    phone: "+91 7448540968",
     email: "moh.shahid2004@gmail.com",
-    whatsapp: "917339110968",
+    whatsapp: "917448540968",
     latitude: 8.1201004,
     longitude: 77.3848515,
     coordinates: [8.1201004, 77.3848515],

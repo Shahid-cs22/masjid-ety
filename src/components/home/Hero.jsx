@@ -1,43 +1,29 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Clock, Calendar, HeartHandshake, MapPin } from 'lucide-react';
-import { siteConfig } from '../../data/site';
+import { Clock, Calendar, HeartHandshake } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import BismillahHeader from '../islamic/BismillahHeader';
 import Button from '../common/Button';
 
 export default function Hero() {
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-masjid-green-deep via-masjid-green to-masjid-green-light text-white py-10 xs:py-14 sm:py-20 lg:py-24 border-b-4 border-masjid-gold">
+    <section className="relative overflow-hidden bg-gradient-to-b from-masjid-green-deep via-masjid-green to-masjid-green-light text-white min-h-[calc(100dvh-4rem)] flex items-center pt-4 pb-20 md:py-12 border-b-4 border-masjid-gold">
       {/* Background Architectural Patterns */}
       <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#c59b27_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
       <div className="relative container-masjid">
-        <div className="text-center max-w-3xl mx-auto space-y-5 sm:space-y-6">
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto space-y-4 sm:space-y-5">
           {/* Bismillah Banner */}
-          <BismillahHeader showTranslation={false} className="py-0 my-0 text-masjid-gold-light" />
-
-          {/* Subheading / Tagline */}
-          <div className="inline-flex items-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-1.5 rounded-full bg-white/10 border border-masjid-gold/40 text-[11px] xs:text-xs sm:text-sm font-medium text-masjid-gold-light max-w-full text-center">
-            <span className="w-2 h-2 rounded-full bg-masjid-gold animate-pulse shrink-0"></span>
-            <span className="text-pretty">{t(siteConfig.tagline)}</span>
-          </div>
+          <BismillahHeader
+            showTranslation={false}
+            className="!py-0 !my-0"
+            arabicClassName="text-amber-200 !leading-normal drop-shadow-[0_2px_12px_rgba(253,230,138,0.3)]"
+          />
 
           {/* Main Hero Heading */}
           <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-            {language === 'ta' ? (
-              <>
-                <span>அஸ்ஸலாமு அலைக்கும்</span>
-                <span className="block mt-1 sm:mt-2 text-masjid-gold-light">ரஹ்மானியா இளைஞர் மன்றம்</span>
-              </>
-            ) : (
-              <>
-                <span>Assalamu Alaikum</span>
-                <span className="block mt-1 sm:mt-2 text-masjid-gold-light">Rahmaniya Ilingar Mandram</span>
-              </>
-            )}
+            {language === 'ta' ? 'ரஹ்மானியா இளைஞர் மன்றம்' : 'Rahmaniya Ilingar Mandram'}
           </h1>
 
           {/* Description */}
@@ -78,12 +64,6 @@ export default function Hero() {
             >
               {language === 'ta' ? 'நிகழ்வுகள்' : 'Upcoming Events'}
             </Button>
-          </div>
-
-          {/* Quick Location Badge */}
-          <div className="pt-4 xs:pt-6 flex items-center justify-center gap-2 text-xs text-white/70 text-center max-w-full">
-            <MapPin className="w-3.5 h-3.5 text-masjid-gold shrink-0 mt-0.5" />
-            <span className="text-wrap-safe break-words">{t(siteConfig.contact.address)}</span>
           </div>
         </div>
       </div>

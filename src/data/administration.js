@@ -16,7 +16,7 @@ export const administrationMembers = [
       en: "President"
     },
     photo: "/images/administration/Shahid Eathamozhi.jpeg",
-    phone: "+91 7339110968",
+    phone: "+91 7448540968",
     bio: {
       ta: "ரஹ்மானியா இளைஞர் மன்றத்தின் தலைவராக ஊர் மற்றும் ஜமாத் பொதுநலப் பணிகளை முன்னெடுத்து வருகிறார்.",
       en: "President of Rahmanya Ilaingar Mandram, coordinating community welfare, youth initiatives, and Jamath activities."

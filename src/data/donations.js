@@ -87,8 +87,8 @@ export const donationConfig = {
 
   // Contact for Receipt or Confirmation
   receiptContact: {
-    phone: "+91 7339110968",
-    whatsapp: "917339110968",
+    phone: "+91 7448540968",
+    whatsapp: "917448540968",
     email: "moh.shahid2004@gmail.com",
     instructions: {
       ta: "நன்கொடை செலுத்திய பின் அதன் ரசீது அல்லது ஸ்கிரீன்ஷாட்டை வாட்ஸ்அப் அல்லது மின்னஞ்சல் மூலம் அனுப்பி ரசீது பெற்றுக்கொள்ளவும்.",

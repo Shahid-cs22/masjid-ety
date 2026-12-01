@@ -168,7 +168,7 @@ export default function MobileNav({ isOpen, onClose, onOpen }) {
             </Link>
 
             <a
-              href="https://wa.me/917339110968"
+              href="https://wa.me/917448540968"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors"

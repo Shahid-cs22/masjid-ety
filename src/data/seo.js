@@ -31,7 +31,7 @@ export const SITE_METADATA = {
     addressCountry: "IN"
   },
   contact: {
-    phone: "+917339110968",
+    phone: "+917448540968",
     email: "moh.shahid2004@gmail.com"
   },
   sameAs: [

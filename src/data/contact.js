@@ -3,8 +3,8 @@
  */
 export const contactConfig = {
   email: "masjidety@gmail.com",
-  whatsapp: "917339110968",
-  phone: "+91 7339110968",
+  whatsapp: "917448540968",
+  phone: "+91 7448540968",
   secondaryPhone: "+91 9080408651",
   
   address: {

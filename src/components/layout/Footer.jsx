@@ -1,7 +1,6 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  MapPin,
   Phone,
   Mail,
   HeartHandshake,
@@ -10,19 +9,32 @@ import {
   MessageCircle,
   Instagram,
   Facebook,
-  Droplet
+  Droplet,
+  ShieldCheck,
+  Bell,
+  ArrowUpRight,
+  Copy,
+  Check
 } from 'lucide-react';
 import { siteConfig } from '../../data/site';
+import { contactConfig } from '../../data/contact';
 import { socialLinks } from '../../data/social';
 import { navigationLinks } from '../../data/navigation';
-import { useLanguage } from '../../context/LanguageContext';
-import LanguageSwitcher from './LanguageSwitcher';
+import { copyToClipboard } from '../../lib/utils';
 
 export default function Footer() {
-  const { t, language } = useLanguage();
-  const location = useLocation();
+  const [copiedKey, setCopiedKey] = useState(null);
   const currentYear = new Date().getFullYear();
-  const isExcludedPage = location.pathname === '/' || location.pathname === '/about';
+
+  const handleCopy = async (key, value) => {
+    const ok = await copyToClipboard(value);
+    if (ok) {
+      setCopiedKey(key);
+      setTimeout(() => {
+        setCopiedKey((prev) => (prev === key ? null : prev));
+      }, 2000);
+    }
+  };
 
   const getSocialIcon = (id) => {
     switch (id) {
@@ -34,15 +46,88 @@ export default function Footer() {
     }
   };
 
+  const initiatives = [
+    {
+      to: '/prayer-times',
+      icon: Clock,
+      label: 'Daily Prayer Times'
+    },
+    {
+      to: '/donate',
+      icon: HeartHandshake,
+      label: 'Land Support',
+      highlight: true
+    },
+    {
+      href: 'https://eathamozhi-blood-donars.netlify.app/',
+      icon: Droplet,
+      label: 'Blood Donors Network',
+      external: true
+    },
+    {
+      to: '/administration',
+      icon: ShieldCheck,
+      label: 'Jamath Administration'
+    },
+    {
+      to: '/announcements',
+      icon: Bell,
+      label: 'Official Notices'
+    }
+  ];
+
+  const contactActions = [
+    {
+      key: 'email',
+      href: `mailto:${contactConfig.email}`,
+      icon: Mail,
+      label: 'Email Us',
+      value: contactConfig.email,
+      copyValue: contactConfig.email,
+      iconClass: 'bg-masjid-gold text-masjid-green-deep shadow-sm',
+      labelClass: 'text-masjid-gold-light/90'
+    },
+    {
+      key: 'phone',
+      href: `tel:${siteConfig.contact.phone}`,
+      icon: Phone,
+      label: 'Call Office',
+      value: siteConfig.contact.phone,
+      copyValue: siteConfig.contact.phone,
+      iconClass: 'bg-white/10 border border-white/15 text-masjid-gold-light',
+      labelClass: 'text-white/60'
+    },
+    {
+      key: 'whatsapp',
+      href: `https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, '')}`,
+      external: true,
+      icon: MessageCircle,
+      label: 'WhatsApp',
+      value: 'Message Directly',
+      iconClass: 'bg-emerald-500/15 border border-emerald-400/25 text-emerald-300',
+      labelClass: 'text-emerald-300/85'
+    }
+  ];
+
   return (
-    <footer className="bg-masjid-green-deep text-white border-t-2 border-masjid-gold/40 pt-12 sm:pt-14 pb-24 min-[1380px]:pb-12 w-full min-w-0">
+    <footer className="bg-gradient-to-b from-masjid-green-deep to-[#011f18] text-white border-t-2 border-masjid-gold/50 pt-10 sm:pt-12 pb-24 md:pb-10 w-full min-w-0 font-english">
       <div className="container-masjid">
-        {/* Top Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-12 border-b border-white/10 w-full min-w-0">
-          {/* Col 1: Masjid Intro */}
-          <div className="space-y-4 min-w-0 w-full">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-masjid-cream p-1.5 shadow-soft border-2 border-masjid-gold flex items-center justify-center shrink-0">
+        {/* Centered Bismillah Header */}
+        <div className="text-center pb-8 mb-10 border-b border-white/10">
+          <p
+            className="font-arabic text-center text-amber-200 text-base sm:text-lg tracking-wide drop-shadow-[0_1px_8px_rgba(253,230,138,0.22)]"
+            dir="rtl"
+          >
+            {siteConfig.bismillah.ar}
+          </p>
+        </div>
+
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 w-full min-w-0">
+          {/* Col 1: Masjid Intro (4 cols) */}
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4 min-w-0">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-full bg-masjid-cream p-1.5 shadow-soft border-2 border-masjid-gold/80 flex items-center justify-center shrink-0">
                 <img
                   src="/images/general/masjid-emblem.png"
                   alt="Eathamozhi Masjid Emblem"
@@ -51,166 +136,182 @@ export default function Footer() {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="font-bold text-lg text-masjid-gold-light leading-snug">
-                  {t(siteConfig.name)}
+                <h3 className="font-bold text-base sm:text-lg text-white leading-snug">
+                  {siteConfig.name.en}
                 </h3>
-                <p className="text-xs text-white/70">
-                  {t(siteConfig.organization)}
+                <p className="text-xs text-masjid-gold-light font-medium mt-0.5">
+                  {siteConfig.organization.en}
                 </p>
               </div>
             </div>
 
-            <p className="font-arabic text-right text-masjid-gold-light text-sm" dir="rtl">
-              بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+            <p className="text-sm text-white/80 leading-relaxed text-left">
+              A dedicated spiritual and community center operating under Eathamozhi Muslim Jamath &amp; Rahmanya Ilaingar Mandram, Kanyakumari District.
             </p>
-
-            <p className={`text-xs sm:text-sm text-white/80 leading-relaxed text-wrap-safe ${
-              isExcludedPage ? 'text-left sm:text-justify' : 'text-justify'
-            }`}>
-              {language === 'ta'
-                ? 'கன்னியாகுமரி மாவட்டம் ஈத்தாமொழி முஸ்லிம் ஜமாத் மற்றும் ரஹ்மானியா இளைஞர் மன்றத்தின் வழிகாட்டுதலில் இயங்கும் உன்னத சமூக ஆன்மீக மையம்.'
-                : 'A dedicated spiritual and community center operating under Eathamozhi Muslim Jamath & Rahmanya Ilaingar Mandram, Kanyakumari District.'}
-            </p>
-
-            <div className="pt-2">
-              <LanguageSwitcher />
-            </div>
           </div>
 
-          {/* Col 2: Navigation Links */}
-          <div className="min-w-0 w-full">
-            <h4 className="font-bold text-sm text-masjid-gold-light uppercase tracking-wider mb-4 border-l-2 border-masjid-gold pl-2">
-              {language === 'ta' ? 'இணைப்புகள்' : 'Quick Links'}
+          {/* Col 2: Quick Links (2 cols) */}
+          <div className="lg:col-span-2 min-w-0">
+            <h4 className="font-bold text-xs text-masjid-gold-light uppercase tracking-wider mb-4">
+              Quick Links
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {navigationLinks.slice(0, 6).map((item) => (
                 <li key={item.path} className="min-w-0">
                   <Link
                     to={item.path}
-                    className="text-white/75 hover:text-masjid-gold-light hover:translate-x-1 inline-block transition-transform duration-200"
+                    className="text-white/80 hover:text-masjid-gold-light transition-colors duration-200 inline-block"
                   >
-                    {t(item.label)}
+                    {item.label.en}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 3: Key Initiatives & Donation */}
-          <div className="min-w-0 w-full">
-            <h4 className="font-bold text-sm text-masjid-gold-light uppercase tracking-wider mb-4 border-l-2 border-masjid-gold pl-2">
-              {language === 'ta' ? 'முக்கிய பணிகள்' : 'Initiatives & Support'}
+          {/* Col 3: Key Initiatives & Support (3 cols) */}
+          <div className="lg:col-span-3 min-w-0">
+            <h4 className="font-bold text-xs text-masjid-gold-light uppercase tracking-wider mb-4">
+              Initiatives &amp; Support
             </h4>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link
-                  to="/prayer-times"
-                  className="flex items-center gap-2 text-white/80 hover:text-masjid-gold-light"
-                >
-                  <Clock className="w-4 h-4 text-masjid-gold shrink-0" />
-                  <span>{language === 'ta' ? 'தினசரி தொழுகை நேரங்கள்' : 'Daily Prayer Times'}</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/donate"
-                  className="flex items-center gap-2 text-masjid-gold-light font-semibold hover:underline"
-                >
-                  <HeartHandshake className="w-4 h-4 text-masjid-gold shrink-0" />
-                  <span>{language === 'ta' ? ' நில நிதி உதவி' : ' Land Support'}</span>
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://eathamozhi-blood-donars.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-white/80 hover:text-masjid-gold-light"
-                >
-                  <Droplet className="w-4 h-4 text-red-400 shrink-0" />
-                  <span>{language === 'ta' ? 'இரத்ததான தன்னார்வலர் குழு' : 'Blood Donors Network'}</span>
-                </a>
-              </li>
-              <li>
-                <Link
-                  to="/administration"
-                  className="text-white/80 hover:text-masjid-gold-light block"
-                >
-                  {language === 'ta' ? 'ஜமாத் நிர்வாக சபை' : 'Jamath Administration'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/announcements"
-                  className="text-white/80 hover:text-masjid-gold-light block"
-                >
-                  {language === 'ta' ? 'அதிகாரப்பூர்வ அறிவிப்புகள்' : 'Official Notices'}
-                </Link>
-              </li>
+              {initiatives.map((item) => {
+                const Icon = item.icon;
+                const classes = `flex items-center gap-2.5 transition-colors duration-200 ${item.highlight
+                  ? 'text-masjid-gold-light font-semibold hover:text-white'
+                  : 'text-white/80 hover:text-masjid-gold-light'
+                  }`;
+
+                return (
+                  <li key={item.label} className="min-w-0">
+                    {item.external ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={classes}
+                      >
+                        <Icon className="w-4 h-4 text-masjid-gold shrink-0" />
+                        <span className="truncate">{item.label}</span>
+                      </a>
+                    ) : (
+                      <Link to={item.to} className={classes}>
+                        <Icon className="w-4 h-4 text-masjid-gold shrink-0" />
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
-          {/* Col 4: Contact & Social */}
-          <div className="space-y-4 min-w-0 w-full">
-            <h4 className="font-bold text-sm text-masjid-gold-light uppercase tracking-wider mb-4 border-l-2 border-masjid-gold pl-2">
-              {language === 'ta' ? 'தொடர்புக்கு' : 'Contact & Address'}
+          {/* Col 4: Direct Contact (3 cols) */}
+          <div className="sm:col-span-2 lg:col-span-3 space-y-3 min-w-0">
+            <h4 className="font-bold text-xs text-masjid-gold-light uppercase tracking-wider mb-4">
+              Get in Touch
             </h4>
-            <div className="space-y-2.5 text-xs sm:text-sm text-white/80">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-masjid-gold shrink-0 mt-0.5" />
-                <span className="text-wrap-safe">{t(siteConfig.contact.address)}</span>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-masjid-gold shrink-0" />
-                <a href={`tel:${siteConfig.contact.phone}`} className="hover:text-masjid-gold-light">
-                  {siteConfig.contact.phone}
-                </a>
-              </p>
-              <p className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-masjid-gold shrink-0 mt-0.5" />
-                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-masjid-gold-light break-all text-wrap-safe">
-                  {siteConfig.contact.email}
-                </a>
-              </p>
-            </div>
 
-            {/* Social Icons */}
-            <div className="pt-2">
-              <p className="text-xs text-masjid-gold-light font-semibold mb-2">
-                {language === 'ta' ? 'சமூக ஊடகங்கள்:' : 'Official Channels:'}
-              </p>
-              <div className="flex items-center gap-2 flex-wrap">
-                {socialLinks.map((s) => {
-                  const IconComponent = getSocialIcon(s.id);
-                  return (
+            {/* Contact Action Card */}
+            <div className="rounded-2xl bg-white/[0.04] border border-white/10 divide-y divide-white/10 overflow-hidden shadow-soft">
+              {contactActions.map((item) => {
+                const Icon = item.icon;
+                const isCopied = copiedKey === item.key;
+
+                return (
+                  <div
+                    key={item.key}
+                    className="group flex items-center justify-between gap-2.5 p-3 hover:bg-white/[0.05] transition-colors"
+                  >
                     <a
-                      key={s.id}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-masjid-gold hover:text-masjid-green-deep flex items-center justify-center text-white transition-all duration-200"
-                      aria-label={s.name}
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-3 min-w-0 flex-1"
                     >
-                      <IconComponent className="w-4 h-4" />
+                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${item.iconClass}`}>
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <span className={`block text-[10px] font-semibold uppercase tracking-wider leading-none ${item.labelClass}`}>
+                          {item.label}
+                        </span>
+                        <span className="block text-xs sm:text-sm font-semibold text-white group-hover:text-masjid-gold-light transition-colors truncate mt-1">
+                          {item.value}
+                        </span>
+                      </div>
                     </a>
-                  );
-                })}
-              </div>
+
+                    {item.copyValue ? (
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(item.key, item.copyValue)}
+                        aria-label={isCopied ? 'Copied' : `Copy ${item.label}`}
+                        title={isCopied ? 'Copied!' : 'Copy'}
+                        className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition-all duration-200 ${
+                          isCopied
+                            ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                            : 'bg-white/5 hover:bg-white/15 border-white/10 text-white/70 hover:text-white'
+                        }`}
+                      >
+                        {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      </button>
+                    ) : (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={item.label}
+                        className="w-8 h-8 rounded-lg bg-white/5 group-hover:bg-emerald-500/20 border border-white/10 group-hover:border-emerald-400/40 text-white/70 group-hover:text-emerald-300 flex items-center justify-center shrink-0 transition-all duration-200"
+                      >
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-3 text-center sm:text-left w-full min-w-0">
-          <p className="min-w-0 max-w-full">
-            &copy; {currentYear} {t(siteConfig.shortName)} &amp; {t(siteConfig.organization)}. All Rights Reserved.
-          </p>
-          <p className="flex items-center gap-2 flex-wrap justify-center sm:justify-end min-w-0">
-            <span>{language === 'ta' ? 'ஈத்தாமொழி ஜமாத் தகவல் தளம்' : 'Eathamozhi Community Portal'}</span>
-            <span className="text-masjid-gold">✦</span>
-            <Link to="/contact" className="hover:text-masjid-gold-light underline">
-              {language === 'ta' ? 'தொடர்பு' : 'Contact'}
+        {/* Bottom Bar: Utility Links (Left), Social Tiles (Center), Copyright (Right) */}
+        <div className="mt-12 pt-7 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 items-center gap-5 w-full min-w-0">
+          {/* Left: Quick Utility Links */}
+          <div className="flex items-center justify-center md:justify-start gap-5 flex-wrap text-xs text-white/75 order-2 md:order-1">
+            <Link to="/donate" className="hover:text-masjid-gold-light transition-colors">
+              Donate
             </Link>
+            <Link to="/announcements" className="hover:text-masjid-gold-light transition-colors">
+              Notices
+            </Link>
+            <Link to="/contact" className="hover:text-masjid-gold-light transition-colors">
+              Contact
+            </Link>
+          </div>
+
+          {/* Center: Square Rounded Social Icon Tiles */}
+          <div className="flex items-center justify-center gap-2.5 flex-wrap order-1 md:order-2">
+            {socialLinks.map((s) => {
+              const IconComponent = getSocialIcon(s.id);
+              return (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-lg bg-white/10 hover:bg-masjid-gold border border-white/10 hover:border-masjid-gold text-white hover:text-masjid-green-deep flex items-center justify-center transition-all duration-200"
+                  aria-label={s.name}
+                  title={s.name}
+                >
+                  <IconComponent className="w-4 h-4" />
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Right: Copyright */}
+          <p className="text-xs text-white/65 text-center md:text-right order-3 min-w-0">
+            &copy; {currentYear} {siteConfig.organization.en}
           </p>
         </div>
       </div>
