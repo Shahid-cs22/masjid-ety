@@ -978,6 +978,176 @@ Let us all dedicate our time, skills, and resources to strengthen our village an
     en: "8 min read"
   },
   image: "/images/blog/arul.jpg"
+},
+{
+  id: "zakat",
+  slug: "zakat",
+  category: {
+    ta: "இஸ்லாமிய கட்டுரைகள்",
+    en: "Islamic Articles"
+  },
+  title: {
+    ta: "ஸகாத் கொடுக்காதோரின் மறுமை நிலை",
+    en: "The Hereafter of Those Who Withhold Zakat"
+  },
+  excerpt: {
+    ta: "ஸகாத் கொடுக்காமல் செல்வத்தைப் பதுக்கி வைப்பவர்களுக்கு மறுமை நாளில் ஏற்படும் கடுமையான விளைவுகளை திருக்குர்ஆன் மற்றும் ஆதாரப்பூர்வமான நபிமொழிகள் மூலம் விளக்கும் கட்டுரை.",
+    en: "An exposition from the Holy Qur'an and authentic Prophetic traditions on the severe consequences in the Hereafter for those who hoard wealth and withhold Zakat."
+  },
+  content: {
+    ta: `
+      <h2>செல்வத்தைத் தூய்மைப்படுத்தும் ஸகாத்</h2>
+
+      <p>“யார் தங்கம், வெள்ளியைச் சேர்த்து வைத்து, அதை அல்லாஹ்வின் பாதையில் செலவிடவில்லையோ அவர்களுக்குத் துன்புறுத்தும் வேதனை உண்டு” என நற்செய்தி கூறுவீராக!” என்ற (9:34) வசனம் அருளப்பட்டவுடன் அது முஸ்லிம்களுக்குப் பெரும் பாரமாகத் தெரிந்தது. உடனே உமர் (ரலி) அவர்கள், ‘உங்கள் சிரமத்தை நான் நீக்குகின்றேன்’ என்று கூறிவிட்டு நபிகள் நாயகம் (ஸல்) அவர்களிடம் சென்றார்கள். “அல்லாஹ்வின் தூதரே! இந்த வசனம் உங்கள் தோழர்களுக்குப் பெரும் பாரமாகத் தெரிகின்றது” என்று கூறினார்கள். அப்போது நபிகள் நாயகம் (ஸல்) அவர்கள், <strong>“உங்கள் செல்வத்தில் எஞ்சியதைத் தூய்மைப்படுத்துவதற்காகவே தவிர வேறு எதற்காகவும் அல்லாஹ் ஸகாத்தைக் கடமையாக்கவில்லை”</strong> என்று விளக்கமளித்தார்கள்.</p>
+
+      <p><strong>அறிவிப்பவர்:</strong> இப்னு அப்பாஸ் (ரலி)<br />
+      <strong>நூல்:</strong> அபூதாவூத் (1417)</p>
+
+      <h2>கருவூலம் பாம்பாக மாறும் நாள்</h2>
+
+      <p>அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் கூறினார்கள்:</p>
+
+      <blockquote>
+        (ஸகாத் கொடுக்காமல் பூட்டிவைத்துப் பாதுகாக்கப்பட்ட) உங்கள் கருவூலம் மறுமை நாளில் கொடிய விஷமுள்ள பாம்பாக மாறும். அதனைக் கண்டு அதன் உரிமையாளரான நீங்கள் வெருண்டோடுவீர்கள். ஆனால், அது உங்களைத் துரத்திக் கொண்டே வந்து நான்தான் உனது கருவூலம் என்று சொல்லும். அல்லாஹ்வின்மீது ஆணையாக! நீங்கள் உங்கள் கையை விரித்து அதன் வாய்க்குள் நுழைக்கும்வரை அது உங்களைத் துரத்திக் கொண்டே வரும்.
+      </blockquote>
+
+      <p><strong>அறிவிப்பவர்:</strong> அபூஹுரைரா (ரலி)<br />
+      <strong>நூல்கள்:</strong> புகாரி (6957), முஸ்லிம் (1806)</p>
+
+      <h2>பதுக்கி வைக்கப்பட்ட செல்வத்திற்குக் கேடு</h2>
+
+      <p>நாங்கள் அப்துல்லாஹ் பின் உமர் (ரலி) அவர்களுடன் வெளியில் புறப்பட்டோம். அப்போது ஒரு கிராமவாசி, “யார் தங்கம், வெள்ளியைச் சேர்த்து வைத்து, அதை அல்லாஹ்வின் பாதையில் செலவிடவில்லையோ...” என்ற (9:34) வசனத்தைப் பற்றி எனக்கு அறிவியுங்கள் எனக் கூறினார். அதற்கு இப்னு உமர் (ரலி) அவர்கள், <strong>“யார் அவற்றைப் பதுக்கி வைத்து அதற்கான ஸகாத்தைக் கொடுக்காமலிருக்கின்றாரோ அவருக்குக் கேடுதான். இவ்வசனம் ஸகாத் கடமையாக்கப்படுவதற்கு முன்புள்ளதாகும். ஸகாத் பற்றிய வசனம் அருளப்பட்டதும் செல்வங்களைச் சுத்திகரிக்கக் கூடியதாக ஸகாத்தை அல்லாஹ் ஆக்கிவிட்டான்”</strong> என்றார்கள்.</p>
+
+      <p><strong>அறிவிப்பவர்:</strong> காலித் பின் அஸ்லம்<br />
+      <strong>நூல்கள்:</strong> புகாரி (1404), இப்னுமாஜா (1777)</p>
+
+      <h2>நரக நெருப்பில் சூடு போடப்படும் தண்டனை</h2>
+
+      <blockquote>
+        “தங்கம், வெள்ளி ஆகியவற்றைச் சேகரித்து வைத்துக்கொண்டு அவற்றுக்குரிய கடமையை (ஸகாத்) நிறைவேற்றாமல் இருப்பவருக்கு, மறுமை நாளில் நரக நெருப்பில் அவற்றைப் பழுக்கக் காய்ச்சி, உலோகப் பாளமாக மாற்றி, அவருடைய விலாப் புறத்திலும், நெற்றியிலும், முதுகிலும் சூடு போடப்படும். அவை குளிர்ந்து விடும்போதெல்லாம் மீண்டும் அவ்வாறே (பழுக்கக் காய்ச்சிய பாளமாக) மாறிவிடும். இவ்வாறு ஒருநாள் (முழுவதும்) அவர் தண்டிக்கப்படுவார். அ(ந்)த (ஒருநாளி)ன் அளவு ஐம்பது ஆயிரம் ஆண்டுகளாகும். இறுதியில் அடியார்களிடையே இறுதித் தீர்ப்பு வழங்கப்படும். அப்போது தாம் செல்ல வேண்டிய செர்க்கத்தின் பாதையை, அல்லது நரகத்தின் பாதையை அவர் காண்பார்” என்று அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் கூறினார்கள்.
+      </blockquote>
+
+      <p><strong>அறிவிப்பவர்:</strong> அபூஹுரைரா (ரலி)<br />
+      <strong>நூல்:</strong> முஸ்லிம் (1803)</p>
+
+      <h2>அபூதர் (ரலி) அவர்களின் எச்சரிக்கையும் நபிமொழியும்</h2>
+
+      <p>நான் குறைஷியர் நிறைந்திருந்த இடத்திற்குச் சென்று அமர்ந்தேன். அப்போது பரட்டைத் தலையுடன், சொரசொரப்பான ஆடையணிந்த, முரட்டுத் தோற்றமுள்ள ஒரு மனிதர் அவர்களிடம் வந்து சலாம் கூறிவிட்டு, <strong>“(ஸகாத் கொடுக்காமல்) பொருளைப் பதுக்கி வைப்பவர்களுக்காக, நரக நெருப்பில் சூடாக்கப்பட்ட ஒரு கல் உண்டு. அக்கல் அவர்களின் மார்புக் காம்பில் வைக்கப்படும். உடனே அது தோளின் மேற்பகுதி எலும்பின் வழியாக வெளியாகும். பிறகு அது தோளின் மேற்பகுதி எலும்பில் வைக்கப்படும். உடனே அது மார்புக் காம்பின் வழியாக வெளியாகி உருண்டோடும்”</strong> என்று கூறினார்.</p>
+
+      <p>பிறகு திரும்பிவிட்ட அவர் ஒரு தூணுக்கருகில் போய் உட்கார்ந்தார். நான் அவரைப் பின்தொடர்ந்து சென்று அவருக்கருகில் அமர்ந்தேன். அவர் யார் என்று எனக்கு (அப்போது) தெரியவில்லை. பிறகு நான் அவரிடம், “தாங்கள் கூறியதை மக்கள் வெறுக்கிறார்களே!” என்று கேட்டேன். அதற்கவர்கள், அவர்கள் விவரமற்றவர்கள் எனக் கூறினார்.</p>
+
+      <p>“(இதை) என் தோழர் என்னிடம் சொன்னார்...” என அந்தப் பெரியவர் மேலும் தொடர்ந்து, கூறும்போதே நான் (குறுக்கிட்டு) “உம்முடைய தோழர் யார்?” எனக் கேட்டேன். “நபி (ஸல்) அவர்கள்தாம்” எனக் கூறிவிட்டுப் பின்வருமாறு கூறினார்.</p>
+
+      <blockquote>
+        நபி (ஸல்) அவர்கள், ‘அபூதர்ரே! உஹுது மலையை நீர் பார்த்திருக்கிறீரா?’ எனக் கேட்டார்கள். தமது வேலை ஏதோ ஒன்றுக்காக நபி (ஸல்) என்னை அங்கு அனுப்பப் போகிறார்கள் என எண்ணிப்) பகல் முடிய இன்னும் எவ்வளவு நேரம் உள்ளது என அறிந்துகொள்வதற்காக சூரியனைப் பார்த்துவிட்டு, ‘ஆம்’ என்றேன். ‘உஹுது மலையளவுக்குத் தங்கம் என்னிடம் இருந்து அதில் மூன்று தீனார்களைத் தவிர வேறு எதையும் செலவிடாமலிருப்பதை நான் விரும்பவில்லை’ என்று நபி (ஸல்) அவர்கள் கூறினார்கள். இவர்களோ இதை அறியாதவர்களாயிருக்கிறார்கள். இவர்கள் உலக ஆதாயங்களையே சேகரிக்கிறார்கள். அல்லாஹ்வின்மீது ஆணையாக! நான் அல்லாஹ்வைச் சந்திக்கும்வரை இவ்வுலகப் பொருட்களை இவர்களிடம் கேட்க மாட்டேன்; மார்க்க விஷயங்களைப் பற்றியும் இவர்களிடம் தீர்ப்பு கேட்க மாட்டேன்.
+      </blockquote>
+
+      <p><strong>அறிவிப்பவர்:</strong> அஹ்னஃப் பின் கைஸ்<br />
+      <strong>நூல்கள்:</strong> புகாரி (1407), முஸ்லிம் (1813)</p>
+
+      <h2>நாம் சிந்திக்க வேண்டியவை</h2>
+
+      <ol>
+        <li>அல்லாஹ் நமக்கு வழங்கிய செல்வத்தில் குறிப்பிட்ட அளவு ஸகாத்தைக் கொடுப்பது நமது எஞ்சிய செல்வத்தைத் தூய்மைப்படுத்தும் கடமையாகும்.</li>
+        <li>ஸகாத் கொடுக்காமல் தங்கம், வெள்ளி மற்றும் செல்வத்தைப் பதுக்கி வைப்பது மறுமை நாளில் கடுமையான வேதனைக்கு வழிவகுக்கும்.</li>
+        <li>ஸகாத் நிறைவேற்றப்படாத செல்வம் மறுமை நாளில் கொடிய விஷமுள்ள பாம்பாகவும், நரக நெருப்பில் காய்ச்சப்பட்ட சூடாகவும் மாறி தண்டிக்கும் என்பதை நபிமொழிகள் எச்சரிக்கின்றன.</li>
+        <li>மறுமை நாளின் விசாரணை ஐம்பது ஆயிரம் ஆண்டுகள் அளவுடைய கடுமையான நாளாகும் என்பதை உணர்ந்து இவ்வுலகிலேயே நமது கடமைகளைத் தவறாது நிறைவேற்ற வேண்டும்.</li>
+        <li>உலகச் செல்வங்களைச் சேகரிப்பதில் மட்டும் மூழ்கிவிடாமல், அல்லாஹ்வின் பாதையில் தாராளமாகச் செலவு செய்து மறுமை வெற்றிக்காகத் தயாராக வேண்டும்.</li>
+      </ol>
+
+      <h2>நிறைவுரை</h2>
+
+      <p>நம்மிடம் உள்ள செல்வம் அல்லாஹ் நமக்கு வழங்கிய அருட்கொடையும் சோதனையுமாகும். அச்செல்வத்திற்குரிய ஸகாத்தை உரிய நேரத்தில் முறையாகக் கணக்கிட்டு, தகுதியானவர்களுக்கு வழங்கி, நமது செல்வத்தையும் உள்ளத்தையும் தூய்மைப்படுத்தி மறுமை வேதனையிலிருந்து பாதுகாத்துக்கொள்வது ஒவ்வொரு முஸ்லிமின் கடமையாகும்.</p>
+
+      <p><strong>அல்லாஹ்வே! நீ எங்களுக்கு வழங்கிய செல்வத்திற்குரிய ஸகாத்தைத் தவறாது நிறைவேற்றுபவர்களாகவும், உன் பாதையில் தாராளமாகச் செலவு செய்பவர்களாகவும் எங்களை ஆக்குவாயாக. ஆமீன்.</strong></p>
+    `,
+    en: `
+      <h2>Zakat Purifies Remaining Wealth</h2>
+
+      <p>When the verse (Qur'an 9:34) was revealed: “And those who hoard gold and silver and spend it not in the way of Allah — give them tidings of a painful punishment,” it felt extremely heavy upon the Muslims. Immediately, Umar (may Allah be pleased with him) said, ‘I will relieve your hardship,’ and went to the Prophet (peace and blessings be upon him). He said, “O Messenger of Allah! This verse feels very heavy upon your Companions.” The Prophet (peace and blessings be upon him) explained, <strong>“Allah has not made Zakat obligatory except to purify the remainder of your wealth.”</strong></p>
+
+      <p><strong>Narrator:</strong> Ibn Abbas (may Allah be pleased with him)<br />
+      <strong>Source:</strong> Sunan Abi Dawood (1417)</p>
+
+      <h2>The Day Hoarded Treasure Becomes a Serpent</h2>
+
+      <p>The Messenger of Allah (peace and blessings be upon him) said:</p>
+
+      <blockquote>
+        Your hoarded treasure (upon which Zakat was not paid) will turn into a venomous serpent on the Day of Resurrection. Seeing it, you—its owner—will flee in terror, but it will chase after you saying, “I am your treasure!” By Allah, it will continue pursuing you until you stretch out your hand and put it into its mouth.
+      </blockquote>
+
+      <p><strong>Narrator:</strong> Abu Hurairah (may Allah be pleased with him)<br />
+      <strong>Sources:</strong> Sahih al-Bukhari (6957), Sahih Muslim (1806)</p>
+
+      <h2>Woe to Those Who Hoard Without Paying Zakat</h2>
+
+      <p>We went out with Abdullah ibn Umar (may Allah be pleased with him). A Bedouin came and asked, “Inform me about the verse (9:34): ‘And those who hoard gold and silver and spend it not in the way of Allah...’” Ibn Umar (may Allah be pleased with him) replied, <strong>“Whoever hoards them and does not pay the Zakat due on them, woe to him. This verse was revealed before Zakat was made obligatory; when the verses regarding Zakat were revealed, Allah made Zakat a means of purifying wealth.”</strong></p>
+
+      <p><strong>Narrator:</strong> Khalid ibn Aslam<br />
+      <strong>Sources:</strong> Sahih al-Bukhari (1404), Sunan Ibn Majah (1777)</p>
+
+      <h2>Branding with Heated Gold and Silver</h2>
+
+      <blockquote>
+        “Any owner of gold and silver who does not pay their due right (Zakat) will have plates of fire made for him on the Day of Resurrection. They will be heated in the fire of Hell, and his sides, his forehead, and his back will be branded with them. Whenever they cool down, the process will be repeated for him during a day whose measure is fifty thousand years, until judgment is passed among the servants, and he sees his path either to Paradise or to the Hellfire.”
+      </blockquote>
+
+      <p><strong>Narrator:</strong> Abu Hurairah (may Allah be pleased with him)<br />
+      <strong>Source:</strong> Sahih Muslim (1803)</p>
+
+      <h2>The Warning of Abu Dharr (may Allah be pleased with him)</h2>
+
+      <p>I went to a gathering of the Quraysh and sat there. A man with unkempt hair, coarse clothing, and a rugged appearance came to them, greeted them with Salam, and said, <strong>“Give tidings to those who hoard wealth (without paying Zakat) of a stone heated in the Hellfire. It will be placed on the nipple of their breast until it comes out from the top of their shoulder bone, and then placed on the top of their shoulder bone until it comes out through the nipple of their breast, rolling through.”</strong></p>
+
+      <p>Then he turned away and sat near a pillar. I followed him and sat beside him, not knowing who he was. I said to him, “People dislike what you have said!” He replied, “They have no understanding.”</p>
+
+      <p>That elder continued, “My companion told me this...” I interrupted and asked, “Who is your companion?” He said, “The Prophet (peace and blessings be upon him),” and then narrated:</p>
+
+      <blockquote>
+        The Prophet (peace and blessings be upon him) asked me, ‘O Abu Dharr, have you seen Mount Uhud?’ Thinking that the Prophet (peace and blessings be upon him) was going to send me on some errand, I looked at the sun to see how much of the day remained and replied, ‘Yes.’ The Prophet (peace and blessings be upon him) said, ‘I would not like to have gold equal to Mount Uhud and spend it all except for three dinars remaining with me.’ Yet these people are unaware of this; they only gather worldly gains. By Allah! I will neither ask them for worldly provisions nor seek religious verdicts from them until I meet Allah.
+      </blockquote>
+
+      <p><strong>Narrator:</strong> Al-Ahnaf ibn Qays<br />
+      <strong>Sources:</strong> Sahih al-Bukhari (1407), Sahih Muslim (1813)</p>
+
+      <h2>Important Lessons to Reflect Upon</h2>
+
+      <ol>
+        <li>Paying Zakat on the wealth Allah has granted us is an obligation that purifies the remainder of our wealth.</li>
+        <li>Hoarding gold, silver, and wealth without paying their due Zakat leads to severe punishment on the Day of Resurrection.</li>
+        <li>Prophetic traditions warn that wealth on which Zakat is withheld will turn into a venomous serpent and heated branding metal in the Hereafter.</li>
+        <li>The Day of Judgment is a tremendous day spanning fifty thousand years, reminding us to fulfill our obligations faithfully in this life.</li>
+        <li>Rather than chasing worldly accumulation alone, we should spend willingly in the path of Allah and prepare for eternal success.</li>
+      </ol>
+
+      <h2>Conclusion</h2>
+
+      <p>The wealth we possess is both a blessing and a trust from Allah. It is the duty of every Muslim to calculate and pay Zakat accurately and on time to those entitled to it, thereby purifying our wealth, uplifting the needy, and protecting ourselves from punishment in the Hereafter.</p>
+
+      <p><strong>O Allah! Make us among those who faithfully fulfill the obligation of Zakat on the wealth You have bestowed upon us and spend generously in Your path. Ameen.</strong></p>
+    `
+  },
+  author: {
+    name: {
+      ta: "ரஹ்மானியா இளைஞர் மன்றம்",
+      en: "Rahmania Ilangar Mandram"
+    },
+    role: {
+      ta: "நிர்வாகக் குழு",
+      en: "Executive Committee"
+    }
+  },
+  date: "2026-12-02",
+  dateFormatted: {
+    ta: "02 டிசம்பர் 2026",
+    en: "02 December 2026"
+  },
+  readTime: {
+    ta: "6 நிமிடங்கள் வாசிப்பு",
+    en: "6 min read"
+  },
+  image: "/images/blog/zakat-hereafter.jpg"
 }
 
 
