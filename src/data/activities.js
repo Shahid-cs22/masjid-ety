@@ -48,7 +48,7 @@ export const activitiesData = [
     schedule: { ta: "24/7 அவசர உதவி", en: "24/7 Emergency Assistance" },
     icon: "Droplet",
     image: "/images/gallery/youth-tour.jpeg",
-    externalLink: "https://eathamozhi-blood-donars.netlify.app/"
+    externalLink: "https://bloodhero-nagercoil.vercel.app/"
   },
   {
     id: "youth-development",

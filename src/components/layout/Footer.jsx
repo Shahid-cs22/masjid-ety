@@ -59,7 +59,7 @@ export default function Footer() {
       highlight: true
     },
     {
-      href: 'https://eathamozhi-blood-donars.netlify.app/',
+      href: 'https://bloodhero-nagercoil.vercel.app/',
       icon: Droplet,
       label: 'Blood Donors Network',
       external: true

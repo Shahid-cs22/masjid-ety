@@ -38,7 +38,7 @@ export const SITE_METADATA = {
     "https://whatsapp.com/channel/0029VaAIPXO9Bb5tR7L89o0n",
     "https://instagram.com/masjidety",
     "https://www.facebook.com/share/18D4GdEaPr/",
-    "https://eathamozhi-blood-donars.netlify.app/"
+    "https://bloodhero-nagercoil.vercel.app/"
   ]
 };
 

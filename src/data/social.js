@@ -29,7 +29,7 @@ export const socialLinks = [
   {
     id: "blood-donors",
     name: "Blood Donors Portal",
-    url: "https://eathamozhi-blood-donars.netlify.app/",
+    url: "https://bloodhero-nagercoil.vercel.app/",
     icon: "Droplet",
     color: "#EF4444",
     handle: "Eathamozhi Blood Donors"
