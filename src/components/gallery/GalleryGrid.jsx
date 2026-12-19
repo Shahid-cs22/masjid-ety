@@ -2,16 +2,24 @@ import React, { useEffect, useState } from 'react';
 import { galleryCategories, galleryItems } from '../../data/gallery';
 import { fetchGalleryItems, resolveMediaUrl } from '../../lib/api';
 import { useLanguage } from '../../context/LanguageContext';
-import { Eye, PlusCircle } from 'lucide-react';
+import { Eye, PlusCircle, Lock } from 'lucide-react';
 import LightboxModal from './LightboxModal';
 import GalleryUploadModal from './GalleryUploadModal';
+import { isUserSubscribed } from '../common/SubscribeModal';
 
 export default function GalleryGrid({ initialCategory = 'all', limit = null }) {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [activePhotoIndex, setActivePhotoIndex] = useState(null);
   const [items, setItems] = useState(galleryItems);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [subscribed, setSubscribed] = useState(isUserSubscribed);
   const { t, language } = useLanguage();
+
+  useEffect(() => {
+    const sync = () => setSubscribed(isUserSubscribed());
+    window.addEventListener('subscription-updated', sync);
+    return () => window.removeEventListener('subscription-updated', sync);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -34,6 +42,14 @@ export default function GalleryGrid({ initialCategory = 'all', limit = null }) {
   const displayedItems = limit ? filteredItems.slice(0, limit) : filteredItems;
 
   const handleOpenLightbox = (index) => {
+    if (!subscribed) {
+      window.dispatchEvent(
+        new CustomEvent('open-subscribe-modal', {
+          detail: { reason: 'gallery', redirectTo: limit ? '/gallery' : null }
+        })
+      );
+      return;
+    }
     setActivePhotoIndex(index);
   };
 
@@ -104,10 +120,19 @@ export default function GalleryGrid({ initialCategory = 'all', limit = null }) {
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
 
-            {/* Hover Eye Badge */}
-            <div className="absolute top-4 right-4 p-2 rounded-full bg-black/40 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-              <Eye className="w-4 h-4" />
-            </div>
+            {/* Hover Eye Badge or Lock Badge */}
+            {!subscribed ? (
+              <div
+                className="absolute top-4 right-4 p-2 rounded-full bg-masjid-green/90 text-masjid-gold-light border border-masjid-gold/40 backdrop-blur-sm shadow-md"
+                title={language === 'ta' ? 'திறக்க இணையுங்கள்' : 'Subscribe to unlock'}
+              >
+                <Lock className="w-4 h-4" />
+              </div>
+            ) : (
+              <div className="absolute top-4 right-4 p-2 rounded-full bg-black/40 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                <Eye className="w-4 h-4" />
+              </div>
+            )}
 
             {/* Text Overlay */}
             <div className="absolute bottom-0 left-0 right-0 p-5 text-white">

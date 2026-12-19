@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Navbar from './components/layout/Navbar';
 import MobileNav from './components/layout/MobileNav';
@@ -35,11 +35,18 @@ function ScrollToTop() {
 function MainLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [subscribeOpen, setSubscribeOpen] = useState(false);
+  const [subscribeReason, setSubscribeReason] = useState(null);
+  const [subscribeRedirect, setSubscribeRedirect] = useState(null);
   const { language } = useLanguage();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleOpenMenu = () => setMobileMenuOpen(true);
-    const handleOpenSubscribe = () => setSubscribeOpen(true);
+    const handleOpenSubscribe = (e) => {
+      setSubscribeReason(e?.detail?.reason || null);
+      setSubscribeRedirect(e?.detail?.redirectTo || null);
+      setSubscribeOpen(true);
+    };
     window.addEventListener('open-mobile-menu', handleOpenMenu);
     window.addEventListener('open-subscribe-modal', handleOpenSubscribe);
     return () => {
@@ -90,8 +97,19 @@ function MainLayout() {
       {/* 6. Website Subscribe Pop-up */}
       <SubscribeModal
         isOpen={subscribeOpen}
-        onOpen={() => setSubscribeOpen(true)}
+        promptReason={subscribeReason}
+        onOpen={() => {
+          setSubscribeReason(null);
+          setSubscribeRedirect(null);
+          setSubscribeOpen(true);
+        }}
         onClose={() => setSubscribeOpen(false)}
+        onSubscribed={() => {
+          if (subscribeRedirect) {
+            navigate(subscribeRedirect);
+            setSubscribeRedirect(null);
+          }
+        }}
       />
     </div>
   );

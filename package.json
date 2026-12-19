@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:full": "node --input-type=commonjs -e \"const {spawn}=require('child_process'); spawn('node',['server.js'],{stdio:'inherit'}); spawn('npx',['vite'],{stdio:'inherit',shell:true});\"",
     "start": "node server.js",
     "build": "vite build && npm --prefix server install --omit=dev",
     "preview": "vite preview",

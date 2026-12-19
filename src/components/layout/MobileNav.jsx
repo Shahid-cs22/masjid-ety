@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   X,
@@ -10,12 +10,14 @@ import {
   ChevronRight,
   Phone,
   MessageCircle,
-  MapPin
+  MapPin,
+  Lock
 } from 'lucide-react';
 import { navigationLinks } from '../../data/navigation';
 import { siteConfig } from '../../data/site';
 import { useLanguage } from '../../context/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
+import { isUserSubscribed } from '../common/SubscribeModal';
 
 // 5 Essential Destinations for Mobile Bottom Navigation
 // Exact order: Home, Prayers, Donate (Center Raised), Events, Menu (Drawer)
@@ -56,6 +58,13 @@ const bottomNavItems = [
 export default function MobileNav({ isOpen, onClose, onOpen }) {
   const location = useLocation();
   const { t, language } = useLanguage();
+  const [subscribed, setSubscribed] = useState(isUserSubscribed);
+
+  useEffect(() => {
+    const sync = () => setSubscribed(isUserSubscribed());
+    window.addEventListener('subscription-updated', sync);
+    return () => window.removeEventListener('subscription-updated', sync);
+  }, []);
 
   // Close on Escape key press & body scroll locking
   useEffect(() => {
@@ -137,11 +146,24 @@ export default function MobileNav({ isOpen, onClose, onOpen }) {
           <nav className="space-y-1" aria-label="Drawer Navigation">
             {navigationLinks.map((item) => {
               const isActive = location.pathname === item.path;
+              const isLockedGallery = item.path === '/gallery' && !subscribed;
               return (
                 <Link
                   key={item.path}
                   to={item.path}
-                  onClick={onClose}
+                  onClick={(e) => {
+                    if (isLockedGallery) {
+                      e.preventDefault();
+                      onClose();
+                      window.dispatchEvent(
+                        new CustomEvent('open-subscribe-modal', {
+                          detail: { reason: 'gallery', redirectTo: '/gallery' }
+                        })
+                      );
+                      return;
+                    }
+                    onClose();
+                  }}
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
                     isActive
@@ -149,8 +171,17 @@ export default function MobileNav({ isOpen, onClose, onOpen }) {
                       : 'text-white/90 hover:bg-white/10'
                   }`}
                 >
-                  <span>{t(item.label)}</span>
-                  <ChevronRight className={`w-4 h-4 ${isActive ? 'text-white' : 'text-white/40'}`} />
+                  <span className="inline-flex items-center gap-2">
+                    <span>{t(item.label)}</span>
+                    {isLockedGallery && (
+                      <Lock className="w-3.5 h-3.5 text-masjid-gold-light shrink-0" />
+                    )}
+                  </span>
+                  {isLockedGallery ? (
+                    <Lock className="w-4 h-4 text-masjid-gold-light" />
+                  ) : (
+                    <ChevronRight className={`w-4 h-4 ${isActive ? 'text-white' : 'text-white/40'}`} />
+                  )}
                 </Link>
               );
             })}

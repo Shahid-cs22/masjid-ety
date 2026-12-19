@@ -1,4 +1,7 @@
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? 'https://masjid-ety.onrender.com' : '')
+).replace(/\/+$/, '');
 
 export function resolveMediaUrl(src) {
   if (!src) return '';
@@ -12,6 +15,9 @@ async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, options);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status === 500 && !data.error && !API_BASE) {
+      throw new Error('Backend server is not running on port 5000. Start it with: npm run server');
+    }
     throw new Error(data.error || `Request failed (${res.status})`);
   }
   return data;

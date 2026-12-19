@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { BellRing, Mail, CheckCircle2, AlertCircle } from 'lucide-react';
+import { BellRing, Mail, CheckCircle2, AlertCircle, Lock } from 'lucide-react';
 import Modal from './Modal';
 import { subscribeWebsite } from '../../lib/api';
 import { useLanguage } from '../../context/LanguageContext';
 
 const STORAGE_KEY = 'masjid_ety_subscribe_prompted';
 
-export default function SubscribeModal({ isOpen, onOpen, onClose }) {
+export function isUserSubscribed() {
+  if (typeof window === 'undefined') return false;
+  return localStorage.getItem(STORAGE_KEY) === 'subscribed';
+}
+
+export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason = null, onSubscribed }) {
   const { language } = useLanguage();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -26,8 +31,11 @@ export default function SubscribeModal({ isOpen, onOpen, onClose }) {
   }, [onOpen]);
 
   const handleClose = () => {
-    localStorage.setItem(STORAGE_KEY, 'dismissed');
+    if (localStorage.getItem(STORAGE_KEY) !== 'subscribed') {
+      localStorage.setItem(STORAGE_KEY, 'dismissed');
+    }
     setError('');
+    setSuccessMsg('');
     onClose();
   };
 
@@ -49,9 +57,15 @@ export default function SubscribeModal({ isOpen, onOpen, onClose }) {
         language
       });
       localStorage.setItem(STORAGE_KEY, 'subscribed');
+      window.dispatchEvent(new Event('subscription-updated'));
+
+      if (onSubscribed) {
+        onSubscribed();
+      }
+
       setSuccessMsg(
         res.alreadySubscribed
-          ? (language === 'ta' ? 'நீங்கள் ஏற்கனவே சந்தாதாரராக உள்ளீர்கள்!' : 'You are already subscribed to our updates!')
+          ? (language === 'ta' ? 'நீங்கள் ஏற்கனவே சந்தாதாரராக உள்ளீர்கள்! புகைப்படத் தொகுப்பு திறக்கப்பட்டது.' : 'Already subscribed! Gallery is now unlocked.')
           : (language === 'ta' ? 'வெற்றிகரமாக பதிவு செய்யப்பட்டது! ஜஸாக்கல்லாஹு கைரன்.' : 'Subscribed successfully! JazakAllahu Khairan.')
       );
     } catch (err) {
@@ -61,22 +75,32 @@ export default function SubscribeModal({ isOpen, onOpen, onClose }) {
     }
   };
 
+  const isGalleryPrompt = promptReason === 'gallery';
+
   return (
     <Modal
       isOpen={isOpen}
       onClose={handleClose}
-      title={language === 'ta' ? 'வலைத்தள அறிவிப்புகளுக்கு இணையுங்கள்' : 'Subscribe to Masjid Updates'}
+      title={
+        isGalleryPrompt
+          ? (language === 'ta' ? 'புகைப்படத் தொகுப்பைத் திறக்க இணையுங்கள்' : 'Subscribe to Unlock Gallery')
+          : (language === 'ta' ? 'வலைத்தள அறிவிப்புகளுக்கு இணையுங்கள்' : 'Subscribe to Masjid Updates')
+      }
       size="sm"
     >
       <div className="space-y-4">
         <div className="flex items-center gap-3 p-3 rounded-xl bg-masjid-cream border border-masjid-gold/30">
           <span className="p-2.5 rounded-full bg-masjid-green text-masjid-gold-light shrink-0">
-            <BellRing className="w-5 h-5" />
+            {isGalleryPrompt ? <Lock className="w-5 h-5" /> : <BellRing className="w-5 h-5" />}
           </span>
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            {language === 'ta'
-              ? 'ஜமாஅத் முக்கிய அறிவிப்புகள், ஜும்மா நேரங்கள் மற்றும் நிகழ்வுகளை உடனுக்குடன் பெற உங்கள் மின்னஞ்சலை பதிவு செய்யுங்கள்.'
-              : 'Receive official Eathamozhi Masjid announcements, Jumu’ah updates, and community event alerts directly.'}
+            {isGalleryPrompt
+              ? (language === 'ta'
+                  ? 'ஈத்தாமொழி பள்ளிவாசல் புகைப்படத் தொகுப்பைக் காண தயவுசெய்து எங்கள் வலைத்தளத்தில் பதிவு செய்யுங்கள்.'
+                  : 'Please subscribe to our website to unlock and view the Masjid Photo Gallery.')
+              : (language === 'ta'
+                  ? 'ஜமாஅத் முக்கிய அறிவிப்புகள், ஜும்மா நேரங்கள் மற்றும் நிகழ்வுகளை உடனுக்குடன் பெற உங்கள் மின்னஞ்சலை பதிவு செய்யுங்கள்.'
+                  : 'Receive official Eathamozhi Masjid announcements, Jumu’ah updates, and community event alerts directly.')}
           </p>
         </div>
 
@@ -96,7 +120,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose }) {
               onClick={handleClose}
               className="px-6 py-2 rounded-lg bg-masjid-green text-white font-bold text-sm"
             >
-              {language === 'ta' ? 'மூடு' : 'Close'}
+              {language === 'ta' ? 'தொடரவும்' : 'Continue'}
             </button>
           </div>
         ) : (
@@ -146,7 +170,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose }) {
               >
                 {loading
                   ? (language === 'ta' ? 'சேமிக்கிறது...' : 'Subscribing...')
-                  : (language === 'ta' ? 'இப்போதே இணையுங்கள்' : 'Subscribe Now')}
+                  : (language === 'ta' ? 'இப்போதே இணையுங்கள்' : 'Subscribe & Unlock')}
               </button>
             </div>
           </form>
