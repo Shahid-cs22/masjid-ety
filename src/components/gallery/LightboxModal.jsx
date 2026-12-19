@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { resolveMediaUrl } from '../../lib/api';
 
 export default function LightboxModal({ item, isOpen, onClose, onNext, onPrev }) {
   const { t, language } = useLanguage();
@@ -66,7 +67,7 @@ export default function LightboxModal({ item, isOpen, onClose, onNext, onPrev })
         onClick={(e) => e.stopPropagation()}
       >
         <img
-          src={item.src}
+          src={resolveMediaUrl(item.src)}
           alt={t(item.title)}
           className="max-h-[50vh] sm:max-h-[65vh] w-auto max-w-full object-contain rounded-lg shadow-2xl"
         />

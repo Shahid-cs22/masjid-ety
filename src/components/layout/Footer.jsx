@@ -287,6 +287,13 @@ export default function Footer() {
             <Link to="/contact" className="hover:text-masjid-gold-light transition-colors">
               Contact
             </Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-subscribe-modal'))}
+              className="text-masjid-gold-light hover:underline font-semibold transition-colors cursor-pointer"
+            >
+              Subscribe
+            </button>
           </div>
 
           {/* Center: Square Rounded Social Icon Tiles */}

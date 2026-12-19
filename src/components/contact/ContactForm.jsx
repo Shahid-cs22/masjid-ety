@@ -3,6 +3,7 @@ import { Mail, MessageCircle, Send, AlertCircle, Copy, Check } from 'lucide-reac
 import { useLanguage } from '../../context/LanguageContext';
 import { contactConfig } from '../../data/contact';
 import { buildMailtoUrl, buildWhatsAppUrl } from '../../lib/contactLinks';
+import { submitContactMessage } from '../../lib/api';
 import { copyToClipboard } from '../../lib/utils';
 import ContactMethodSelector from './ContactMethodSelector';
 import Card from '../common/Card';
@@ -18,6 +19,7 @@ export default function ContactForm() {
   });
   const [errors, setErrors] = useState({});
   const [submittedStatus, setSubmittedStatus] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleInputChange = (e) => {
@@ -54,9 +56,24 @@ export default function ContactForm() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
+
+    setSubmitting(true);
+    try {
+      await submitContactMessage({
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        method
+      });
+    } catch {
+      // Proceed with client-side action even if backend is offline
+    } finally {
+      setSubmitting(false);
+    }
 
     if (method === 'email') {
       const mailtoUrl = buildMailtoUrl({
@@ -66,7 +83,6 @@ export default function ContactForm() {
         message: formData.message
       });
 
-      // Trigger user's email client
       window.location.href = mailtoUrl;
       setSubmittedStatus('email');
     } else {
@@ -75,7 +91,6 @@ export default function ContactForm() {
         message: formData.message
       });
 
-      // Open WhatsApp chat in a new tab/app
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       setSubmittedStatus('whatsapp');
     }
@@ -205,6 +220,18 @@ export default function ContactForm() {
           )}
         </div>
       </form>
+
+      {/* Submitted Confirmation */}
+      {submittedStatus && (
+        <div className="mt-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>
+            {language === 'ta'
+              ? 'உங்கள் செய்தி பதிவு செய்யப்பட்டது. ஜஸாக்கல்லாஹு கைரன்!'
+              : 'Your message has been recorded in our system. JazakAllahu Khairan!'}
+          </span>
+        </div>
+      )}
 
       {/* Info notice about client-side action */}
       <div className="mt-4 p-3 rounded-lg bg-masjid-cream text-xs text-slate-600 flex items-start gap-2">

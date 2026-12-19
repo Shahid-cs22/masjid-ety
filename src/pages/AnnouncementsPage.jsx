@@ -1,14 +1,32 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { announcementsData } from '../data/announcements';
-import { Megaphone, Calendar, ArrowRight } from 'lucide-react';
+import { fetchAnnouncements } from '../lib/api';
+import { Megaphone, Calendar, ArrowRight, PlusCircle } from 'lucide-react';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
 import SEO from '../components/common/SEO';
+import AddAnnouncementModal from '../components/announcements/AddAnnouncementModal';
 
 export default function AnnouncementsPage() {
   const { t, language } = useLanguage();
+  const [announcements, setAnnouncements] = useState(announcementsData);
+  const [addOpen, setAddOpen] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetchAnnouncements()
+      .then((items) => {
+        if (active && items.length > 0) {
+          setAnnouncements(items);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="py-8 sm:py-12 bg-masjid-cream min-h-screen">
@@ -27,13 +45,23 @@ export default function AnnouncementsPage() {
               ? 'பள்ளிவாசல் நிர்வாக சபை மற்றும் ரஹ்மானியா இளைஞர் மன்றத்தின் அதிகாரப்பூர்வ செய்திகள்.'
               : 'Official updates from Eathamozhi Muslim Jamath and Rahmanya Ilaingar Mandram.'}
           </p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => setAddOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-masjid-gold hover:bg-masjid-gold-light text-masjid-green font-bold text-xs sm:text-sm shadow-soft transition-colors"
+            >
+              <PlusCircle className="w-4 h-4" />
+              <span>{language === 'ta' ? 'புதிய அறிவிப்பைச் சேர்' : 'Add Notification'}</span>
+            </button>
+          </div>
         </div>
 
         {/* Notices Stack */}
         <div className="space-y-4 xs:space-y-6">
-          {announcementsData.map((item) => (
+          {announcements.map((item) => (
             <Card
-              key={item.id}
+              key={item._id || item.id}
               className={`p-4 xs:p-6 sm:p-8 bg-white transition-all ${
                 item.priority === 'high' ? 'border-l-4 border-l-amber-500' : ''
               }`}
@@ -78,6 +106,12 @@ export default function AnnouncementsPage() {
           ))}
         </div>
       </div>
+
+      <AddAnnouncementModal
+        isOpen={addOpen}
+        onClose={() => setAddOpen(false)}
+        onCreated={(created) => setAnnouncements((prev) => [created, ...prev])}
+      />
     </div>
   );
 }

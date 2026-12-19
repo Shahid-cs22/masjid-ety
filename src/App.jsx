@@ -5,6 +5,7 @@ import Navbar from './components/layout/Navbar';
 import MobileNav from './components/layout/MobileNav';
 import AnnouncementBar from './components/layout/AnnouncementBar';
 import Footer from './components/layout/Footer';
+import SubscribeModal from './components/common/SubscribeModal';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -33,12 +34,18 @@ function ScrollToTop() {
 
 function MainLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [subscribeOpen, setSubscribeOpen] = useState(false);
   const { language } = useLanguage();
 
   useEffect(() => {
     const handleOpenMenu = () => setMobileMenuOpen(true);
+    const handleOpenSubscribe = () => setSubscribeOpen(true);
     window.addEventListener('open-mobile-menu', handleOpenMenu);
-    return () => window.removeEventListener('open-mobile-menu', handleOpenMenu);
+    window.addEventListener('open-subscribe-modal', handleOpenSubscribe);
+    return () => {
+      window.removeEventListener('open-mobile-menu', handleOpenMenu);
+      window.removeEventListener('open-subscribe-modal', handleOpenSubscribe);
+    };
   }, []);
 
   return (
@@ -79,6 +86,13 @@ function MainLayout() {
 
       {/* 5. Rich Islamic Footer */}
       <Footer />
+
+      {/* 6. Website Subscribe Pop-up */}
+      <SubscribeModal
+        isOpen={subscribeOpen}
+        onOpen={() => setSubscribeOpen(true)}
+        onClose={() => setSubscribeOpen(false)}
+      />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Menu, HeartHandshake } from 'lucide-react';
 import { siteConfig } from '../../data/site';
 import LanguageSwitcher from './LanguageSwitcher';
+import NotificationBell from './NotificationBell';
 
 export default function Navbar({ onOpenMobileMenu }) {
   const [scrolled, setScrolled] = useState(false);
@@ -48,8 +49,11 @@ export default function Navbar({ onOpenMobileMenu }) {
             </div>
           </Link>
 
-          {/* Right Action Area: Language Switcher, Donate CTA, and Hamburger Menu Button (Desktop & Mobile) */}
+          {/* Right Action Area: Notification Bell, Language Switcher, Donate CTA, and Hamburger Menu Button */}
           <div className="flex items-center gap-1.5 xs:gap-2 sm:gap-3 shrink-0">
+            {/* Top Navbar Notification Icon */}
+            <NotificationBell />
+
             {/* Language Switcher */}
             <div>
               <LanguageSwitcher />

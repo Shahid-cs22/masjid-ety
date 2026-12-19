@@ -1,14 +1,30 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Megaphone, X, ArrowRight } from 'lucide-react';
 import { announcementsData } from '../../data/announcements';
+import { fetchAnnouncements } from '../../lib/api';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function AnnouncementBar() {
   const [dismissed, setDismissed] = useState(false);
+  const [announcements, setAnnouncements] = useState(announcementsData);
   const { t, language } = useLanguage();
 
-  const activeAnnouncement = announcementsData.find(a => a.active && a.priority === 'high') || announcementsData[0];
+  useEffect(() => {
+    let active = true;
+    fetchAnnouncements()
+      .then((items) => {
+        if (active && items.length > 0) {
+          setAnnouncements(items);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const activeAnnouncement = announcements.find(a => a.active && a.priority === 'high') || announcements[0];
 
   if (dismissed || !activeAnnouncement) return null;
 

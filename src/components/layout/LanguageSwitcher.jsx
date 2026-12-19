@@ -2,8 +2,8 @@ import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 
 const LANGUAGE_OPTIONS = [
-  { code: 'ta', label: 'TN', title: 'தமிழ் (Tamil)', fontFamily: "'Roboto Condensed', sans-serif" },
-  { code: 'en', label: 'EN', title: 'English', fontFamily: "'Roboto Condensed', sans-serif" }
+  { code: 'ta', label: 'TN', title: 'தமிழ் (Tamil)', fontFamily: "'Fredoka', sans-serif" },
+  { code: 'en', label: 'EN', title: 'English', fontFamily: "'Fredoka', sans-serif" }
 ];
 
 export default function LanguageSwitcher({ className = '' }) {

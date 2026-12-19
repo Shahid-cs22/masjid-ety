@@ -1,7 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+
 /* ==========================================================================
    EATHAMOZHI MASJID — BILINGUAL TYPOGRAPHY SYSTEM
    1. Tamil: Mukta Malar (7 weights)
-   2. English: Roboto Condensed (Variable font 100-900 & static weights)
+   2. English: Fredoka (Google Fonts 300-700)
    3. Arabic: Noto Naskh Arabic (400, 500, 600, 700)
    4. Kavivanar: Registered only for future use; STRICTLY UNUSED IN CURRENT UI.
    ========================================================================== */
@@ -63,63 +65,7 @@
   font-display: swap;
 }
 
-/* --- ENGLISH: Roboto Condensed --- */
-@font-face {
-  font-family: 'Roboto Condensed';
-  src: url('/fonts/Roboto_Condensed/RobotoCondensed-VariableFont_wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roboto Condensed';
-  src: url('/fonts/Roboto_Condensed/RobotoCondensed-Italic-VariableFont_wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* Static weights fallback */
-@font-face {
-  font-family: 'Roboto Condensed';
-  src: url('/fonts/Roboto_Condensed/static/RobotoCondensed-Light.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roboto Condensed';
-  src: url('/fonts/Roboto_Condensed/static/RobotoCondensed-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roboto Condensed';
-  src: url('/fonts/Roboto_Condensed/static/RobotoCondensed-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roboto Condensed';
-  src: url('/fonts/Roboto_Condensed/static/RobotoCondensed-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roboto Condensed';
-  src: url('/fonts/Roboto_Condensed/static/RobotoCondensed-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* --- ENGLISH: Fredoka (loaded via Google Fonts @import above) --- */
 
 /* --- ARABIC: Noto Naskh Arabic --- */
 @font-face {

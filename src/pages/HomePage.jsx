@@ -5,6 +5,7 @@ import NextPrayerCountdown from '../components/prayer/NextPrayerCountdown';
 import PrayerTimesCard from '../components/prayer/PrayerTimesCard';
 import AboutTeaser from '../components/home/AboutTeaser';
 import HadithReflection from '../components/islamic/HadithReflection';
+import AnnouncementsSection from '../components/home/AnnouncementsSection';
 import UpcomingEventsSection from '../components/home/UpcomingEventsSection';
 import ActivitiesSection from '../components/home/ActivitiesSection';
 import GalleryTeaser from '../components/home/GalleryTeaser';
@@ -74,7 +75,10 @@ export default function HomePage() {
       {/* 5. Islamic Reflection / Hadith of the Day (UmmahAPI) */}
       <HadithReflection />
 
-      {/* 6. Upcoming Events */}
+      {/* 6. Masjid Announcements Section */}
+      <AnnouncementsSection />
+
+      {/* 7. Upcoming Events */}
       <UpcomingEventsSection />
 
       {/* 7. Activities */}
