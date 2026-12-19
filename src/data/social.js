@@ -27,6 +27,14 @@ export const socialLinks = [
     handle: "Eathamozhi Masjid"
   },
   {
+    id: "pinterest",
+    name: "Pinterest",
+    url: "https://in.pinterest.com/masjidety/",
+    icon: "Pinterest",
+    color: "#E60023",
+    handle: "@masjidety"
+  },
+  {
     id: "blood-donors",
     name: "Blood Donors Portal",
     url: "https://bloodhero-nagercoil.vercel.app/",

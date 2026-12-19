@@ -23,7 +23,9 @@ const allowedOrigins = [
   'http://localhost:5173',
   process.env.CLIENT_URL,
   process.env.FRONTEND_URL
-].filter(Boolean);
+]
+  .filter(Boolean)
+  .map((url) => url.replace(/\/+$/, ''));
 
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
