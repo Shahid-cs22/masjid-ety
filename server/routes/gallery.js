@@ -112,7 +112,7 @@ router.post('/send-otp', async (req, res) => {
     res.json({ message: 'OTP sent successfully to your Gmail address', email });
   } catch (err) {
     console.error('Error sending gallery OTP:', err);
-    res.status(500).json({ error: 'Failed to send OTP email. Check SMTP configuration.' });
+    res.status(500).json({ error: err.message || 'Failed to send OTP email. Check SMTP configuration.' });
   }
 });
 

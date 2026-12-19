@@ -70,7 +70,7 @@ router.post('/login', async (req, res) => {
     res.json({ message: 'Credentials verified. OTP sent to admin email.', email });
   } catch (err) {
     console.error('Error in admin login:', err);
-    res.status(500).json({ error: 'Failed to process admin login' });
+    res.status(500).json({ error: err.message || 'Failed to process admin login' });
   }
 });
 
@@ -95,7 +95,7 @@ router.post('/send-otp', async (req, res) => {
     res.json({ message: 'OTP sent to admin email', email });
   } catch (err) {
     console.error('Error sending admin OTP:', err);
-    res.status(500).json({ error: 'Failed to send admin OTP' });
+    res.status(500).json({ error: err.message || 'Failed to send admin OTP' });
   }
 });
 
@@ -153,7 +153,7 @@ router.post('/forgot-password', async (req, res) => {
     res.json({ message: 'Password reset OTP sent to admin email', email });
   } catch (err) {
     console.error('Error in admin forgot-password:', err);
-    res.status(500).json({ error: 'Failed to send admin reset OTP' });
+    res.status(500).json({ error: err.message || 'Failed to send admin reset OTP' });
   }
 });
 

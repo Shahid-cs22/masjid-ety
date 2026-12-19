@@ -47,7 +47,7 @@ router.post('/send-otp', async (req, res) => {
     res.json({ message: 'OTP sent to your email address', email });
   } catch (err) {
     console.error('Error sending subscribe OTP:', err);
-    res.status(500).json({ error: 'Failed to send verification OTP' });
+    res.status(500).json({ error: err.message || 'Failed to send verification OTP' });
   }
 });
 
@@ -155,7 +155,7 @@ router.post('/forgot-password', async (req, res) => {
     res.json({ message: 'Password reset OTP sent to your email', email });
   } catch (err) {
     console.error('Error sending password reset OTP:', err);
-    res.status(500).json({ error: 'Failed to send password reset OTP' });
+    res.status(500).json({ error: err.message || 'Failed to send password reset OTP' });
   }
 });
 
