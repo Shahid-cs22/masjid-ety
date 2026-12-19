@@ -81,17 +81,25 @@ export async function sendOtpEmail(toEmail, otp, contextLabel = 'Verification') 
 
   try {
     if ((process.env.EMAIL_WEBHOOK_URL || '').trim()) {
-      await sendViaWebhook({ to: toEmail, subject, html, otp });
-      return;
+      try {
+        await sendViaWebhook({ to: toEmail, subject, html, otp });
+        return;
+      } catch (webhookErr) {
+        console.warn('Email webhook failed, falling back to SMTP:', webhookErr.message);
+      }
     }
 
-    const mailer = getTransporter();
-    return await mailer.sendMail({
-      from: getFromAddress(),
-      to: toEmail,
-      subject,
-      html
-    });
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      const mailer = getTransporter();
+      return await mailer.sendMail({
+        from: getFromAddress(),
+        to: toEmail,
+        subject,
+        html
+      });
+    }
+
+    throw new Error('No working email delivery method configured');
   } catch (err) {
     if (process.env.ALLOW_DEV_EMAIL_FALLBACK === 'true' && process.env.NODE_ENV !== 'production') {
       console.warn(`[DEV EMAIL FALLBACK] OTP for ${toEmail} (${contextLabel}): ${otp}`);
