@@ -94,12 +94,17 @@ export async function sendOtpEmail(toEmail, otp, contextLabel = 'Verification') 
 
     if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
       const mailer = getTransporter();
-      return await mailer.sendMail({
-        from: getFromAddress(),
-        to: toEmail,
-        subject,
-        html
-      });
+      return await Promise.race([
+        mailer.sendMail({
+          from: getFromAddress(),
+          to: toEmail,
+          subject,
+          html
+        }),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('SMTP connection timed out (blocked by host). Please configure EMAIL_WEBHOOK_URL.')), 7000)
+        )
+      ]);
     }
 
     throw new Error('No working email delivery method configured');
