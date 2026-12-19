@@ -14,6 +14,10 @@ const subscriberSchema = new mongoose.Schema(
       trim: true,
       default: ''
     },
+    passwordHash: {
+      type: String,
+      default: ''
+    },
     language: {
       type: String,
       enum: ['ta', 'en'],

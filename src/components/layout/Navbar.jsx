@@ -39,7 +39,7 @@ export default function Navbar({ onOpenMobileMenu }) {
                 }}
               />
             </div>
-            <div className="flex flex-col min-w-0">
+            <div className="hidden sm:flex flex-col min-w-0">
               <span className="font-bold text-xs xs:text-sm sm:text-base text-white leading-tight group-hover:text-masjid-gold-light transition-colors break-words">
                 {siteConfig.shortName.en}
               </span>

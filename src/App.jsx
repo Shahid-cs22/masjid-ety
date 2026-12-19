@@ -21,6 +21,7 @@ import AdministrationPage from './pages/AdministrationPage';
 import DonationPage from './pages/DonationPage';
 import ContactPage from './pages/ContactPage';
 import PrayerTimesPage from './pages/PrayerTimesPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 // Scroll to top helper on route change
@@ -87,6 +88,7 @@ function MainLayout() {
           <Route path="/donate" element={<DonationPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/prayer-times" element={<PrayerTimesPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

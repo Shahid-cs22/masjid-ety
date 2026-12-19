@@ -2,6 +2,10 @@ import express from 'express';
 import crypto from 'crypto';
 import Admin from '../models/Admin.js';
 import GalleryOtp from '../models/GalleryOtp.js';
+import Announcement from '../models/Announcement.js';
+import GalleryItem from '../models/GalleryItem.js';
+import ContactMessage from '../models/ContactMessage.js';
+import Subscriber from '../models/Subscriber.js';
 import { sendOtpEmail } from '../config/mailer.js';
 
 const router = express.Router();
@@ -124,6 +128,147 @@ router.post('/verify-otp', async (req, res) => {
   } catch (err) {
     console.error('Error verifying admin OTP:', err);
     res.status(500).json({ error: 'Failed to verify admin OTP' });
+  }
+});
+
+// POST /api/admin/forgot-password — Send 6-digit reset OTP to registered admin
+router.post('/forgot-password', async (req, res) => {
+  try {
+    const email = (req.body.email || '').trim().toLowerCase();
+    if (!email) {
+      return res.status(400).json({ error: 'Admin email is required' });
+    }
+
+    const admin = await Admin.findOne({ email });
+    if (!admin) {
+      return res.status(404).json({ error: 'Admin account not found' });
+    }
+
+    const otp = String(crypto.randomInt(100000, 1000000));
+    await GalleryOtp.deleteMany({ email: `admin-reset:${email}` });
+    await GalleryOtp.create({ email: `admin-reset:${email}`, otpHash: hashOtp(email, otp) });
+
+    await sendOtpEmail(email, otp, 'Admin Password Reset');
+    res.json({ message: 'Password reset OTP sent to admin email', email });
+  } catch (err) {
+    console.error('Error in admin forgot-password:', err);
+    res.status(500).json({ error: 'Failed to send admin reset OTP' });
+  }
+});
+
+// POST /api/admin/reset-password — Verify OTP and update admin password
+router.post('/reset-password', async (req, res) => {
+  try {
+    const email = (req.body.email || '').trim().toLowerCase();
+    const otp = String(req.body.otp || '').trim();
+    const newPassword = String(req.body.newPassword || '');
+
+    if (!email || !otp || newPassword.length < 6) {
+      return res.status(400).json({ error: 'Email, OTP, and a new password (min 6 chars) are required' });
+    }
+
+    const record = await GalleryOtp.findOne({ email: `admin-reset:${email}` });
+    if (!record) {
+      return res.status(400).json({ error: 'OTP expired or not found. Please request a new one.' });
+    }
+
+    if (record.otpHash !== hashOtp(email, otp)) {
+      return res.status(400).json({ error: 'Invalid OTP code' });
+    }
+
+    const admin = await Admin.findOne({ email });
+    if (!admin) {
+      return res.status(404).json({ error: 'Admin account not found' });
+    }
+
+    const salt = crypto.randomBytes(16).toString('hex');
+    const derived = crypto.scryptSync(newPassword, salt, 64).toString('hex');
+    admin.passwordHash = `${salt}:${derived}`;
+    await admin.save();
+    await GalleryOtp.deleteMany({ email: `admin-reset:${email}` });
+
+    res.json({ message: 'Admin password reset successfully. You can now sign in.' });
+  } catch (err) {
+    console.error('Error in admin reset-password:', err);
+    res.status(500).json({ error: 'Failed to reset admin password' });
+  }
+});
+
+export function verifyAdminToken(req, res, next) {
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+
+  if (!token || !token.includes('.')) {
+    return res.status(401).json({ error: 'Admin authentication required' });
+  }
+
+  const [payload, sig] = token.split('.');
+  const expectedSig = crypto.createHmac('sha256', getSecret()).update(payload).digest('base64url');
+  if (sig.length !== expectedSig.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig))) {
+    return res.status(401).json({ error: 'Invalid admin token' });
+  }
+
+  try {
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!data.exp || Date.now() > data.exp || data.role !== 'admin') {
+      return res.status(401).json({ error: 'Admin session expired. Please log in again.' });
+    }
+    req.admin = data;
+    next();
+  } catch {
+    return res.status(401).json({ error: 'Invalid admin token payload' });
+  }
+}
+
+// GET /api/admin/dashboard — Fetch full dashboard data
+router.get('/dashboard', verifyAdminToken, async (_req, res) => {
+  try {
+    const [announcements, gallery, contacts, subscribers] = await Promise.all([
+      Announcement.find().sort({ createdAt: -1 }).lean(),
+      GalleryItem.find().sort({ createdAt: -1 }).lean(),
+      ContactMessage.find().sort({ createdAt: -1 }).lean(),
+      Subscriber.find().sort({ createdAt: -1 }).lean()
+    ]);
+
+    res.json({
+      stats: {
+        announcements: announcements.length,
+        gallery: gallery.length,
+        contacts: contacts.length,
+        subscribers: subscribers.length
+      },
+      announcements,
+      gallery,
+      contacts,
+      subscribers
+    });
+  } catch (err) {
+    console.error('Error loading admin dashboard:', err);
+    res.status(500).json({ error: 'Failed to load dashboard data' });
+  }
+});
+
+// DELETE /api/admin/contacts/:id — Delete a contact message
+router.delete('/contacts/:id', verifyAdminToken, async (req, res) => {
+  try {
+    const deleted = await ContactMessage.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ error: 'Contact message not found' });
+    res.json({ message: 'Contact message deleted' });
+  } catch (err) {
+    console.error('Error deleting contact message:', err);
+    res.status(500).json({ error: 'Failed to delete contact message' });
+  }
+});
+
+// DELETE /api/admin/subscribers/:id — Remove a subscriber
+router.delete('/subscribers/:id', verifyAdminToken, async (req, res) => {
+  try {
+    const deleted = await Subscriber.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ error: 'Subscriber not found' });
+    res.json({ message: 'Subscriber removed' });
+  } catch (err) {
+    console.error('Error removing subscriber:', err);
+    res.status(500).json({ error: 'Failed to remove subscriber' });
   }
 });
 

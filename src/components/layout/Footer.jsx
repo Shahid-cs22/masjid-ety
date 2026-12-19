@@ -287,6 +287,9 @@ export default function Footer() {
             <Link to="/contact" className="hover:text-masjid-gold-light transition-colors">
               Contact
             </Link>
+            <Link to="/admin" className="hover:text-masjid-gold-light transition-colors">
+              Admin
+            </Link>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event('open-subscribe-modal'))}

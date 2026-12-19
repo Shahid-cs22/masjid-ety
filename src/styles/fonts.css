@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 /* ==========================================================================
    EATHAMOZHI MASJID — BILINGUAL TYPOGRAPHY SYSTEM
    1. Tamil: Mukta Malar (7 weights)
-   2. English: Fredoka (Google Fonts 300-700)
+   2. English: Inter (Google Fonts 100-900)
    3. Arabic: Noto Naskh Arabic (400, 500, 600, 700)
    4. Kavivanar: Registered only for future use; STRICTLY UNUSED IN CURRENT UI.
    ========================================================================== */
@@ -65,7 +65,7 @@
   font-display: swap;
 }
 
-/* --- ENGLISH: Fredoka (loaded via Google Fonts @import above) --- */
+/* --- ENGLISH: Inter (loaded via Google Fonts @import above) --- */
 
 /* --- ARABIC: Noto Naskh Arabic --- */
 @font-face {

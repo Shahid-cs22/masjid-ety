@@ -96,3 +96,102 @@ export async function subscribeWebsite(payload) {
     body: JSON.stringify(payload)
   });
 }
+
+export async function sendSubscribeOtp(email) {
+  return request('/api/subscribe/send-otp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email })
+  });
+}
+
+export async function verifySubscribeOtp(payload) {
+  return request('/api/subscribe/verify-otp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+}
+
+export async function deleteGalleryItem(id, token) {
+  return request(`/api/gallery/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` }
+  });
+}
+
+export async function adminLogin(email, password) {
+  return request('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+}
+
+export async function adminVerifyOtp(email, otp) {
+  return request('/api/admin/verify-otp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, otp })
+  });
+}
+
+export async function fetchAdminDashboard(token) {
+  return request('/api/admin/dashboard', {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+}
+
+export async function deleteAdminContact(id, token) {
+  return request(`/api/admin/contacts/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` }
+  });
+}
+
+export async function deleteAdminSubscriber(id, token) {
+  return request(`/api/admin/subscribers/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` }
+  });
+}
+
+export async function loginSubscriber(email, password) {
+  return request('/api/subscribe/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+}
+
+export async function forgotSubscriberPassword(email) {
+  return request('/api/subscribe/forgot-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email })
+  });
+}
+
+export async function resetSubscriberPassword(payload) {
+  return request('/api/subscribe/reset-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+}
+
+export async function forgotAdminPassword(email) {
+  return request('/api/admin/forgot-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email })
+  });
+}
+
+export async function resetAdminPassword(payload) {
+  return request('/api/admin/reset-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+}

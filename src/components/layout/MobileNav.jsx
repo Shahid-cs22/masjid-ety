@@ -171,12 +171,7 @@ export default function MobileNav({ isOpen, onClose, onOpen }) {
                       : 'text-white/90 hover:bg-white/10'
                   }`}
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <span>{t(item.label)}</span>
-                    {isLockedGallery && (
-                      <Lock className="w-3.5 h-3.5 text-masjid-gold-light shrink-0" />
-                    )}
-                  </span>
+                  <span>{item.label.en}</span>
                   {isLockedGallery ? (
                     <Lock className="w-4 h-4 text-masjid-gold-light" />
                   ) : (
@@ -251,7 +246,7 @@ export default function MobileNav({ isOpen, onClose, onOpen }) {
                       <Icon className="w-5 h-5 text-masjid-green-deep stroke-[2.2]" />
                     </div>
                     <span className="text-[10px] font-bold text-amber-800 leading-none mt-1 text-center truncate max-w-full">
-                      {language === 'ta' ? item.label.ta : item.label.en}
+                      {item.label.en}
                     </span>
                   </Link>
                 </div>
@@ -276,7 +271,7 @@ export default function MobileNav({ isOpen, onClose, onOpen }) {
                 >
                   <Icon className="w-5 h-5 mb-1 shrink-0 text-stone-500 stroke-[1.8]" />
                   <span className="text-[10px] leading-none text-center truncate max-w-full text-stone-600 font-medium">
-                    {language === 'ta' ? item.label.ta : item.label.en}
+                    {item.label.en}
                   </span>
                 </button>
               );
@@ -311,7 +306,7 @@ export default function MobileNav({ isOpen, onClose, onOpen }) {
                     isActive ? 'text-masjid-green font-semibold' : 'text-stone-600'
                   }`}
                 >
-                  {language === 'ta' ? item.label.ta : item.label.en}
+                  {item.label.en}
                 </span>
               </Link>
             );
