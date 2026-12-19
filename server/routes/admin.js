@@ -6,6 +6,7 @@ import Announcement from '../models/Announcement.js';
 import GalleryItem from '../models/GalleryItem.js';
 import ContactMessage from '../models/ContactMessage.js';
 import Subscriber from '../models/Subscriber.js';
+import SiteContent from '../models/SiteContent.js';
 import { sendOtpEmail } from '../config/mailer.js';
 
 const router = express.Router();
@@ -223,11 +224,12 @@ export function verifyAdminToken(req, res, next) {
 // GET /api/admin/dashboard — Fetch full dashboard data
 router.get('/dashboard', verifyAdminToken, async (_req, res) => {
   try {
-    const [announcements, gallery, contacts, subscribers] = await Promise.all([
+    const [announcements, gallery, contacts, subscribers, siteContent] = await Promise.all([
       Announcement.find().sort({ createdAt: -1 }).lean(),
       GalleryItem.find().sort({ createdAt: -1 }).lean(),
       ContactMessage.find().sort({ createdAt: -1 }).lean(),
-      Subscriber.find().sort({ createdAt: -1 }).lean()
+      Subscriber.find().sort({ createdAt: -1 }).lean(),
+      SiteContent.findOne({ key: 'main' }).lean()
     ]);
 
     res.json({
@@ -240,11 +242,56 @@ router.get('/dashboard', verifyAdminToken, async (_req, res) => {
       announcements,
       gallery,
       contacts,
-      subscribers
+      subscribers,
+      siteContent: siteContent || {}
     });
   } catch (err) {
     console.error('Error loading admin dashboard:', err);
     res.status(500).json({ error: 'Failed to load dashboard data' });
+  }
+});
+
+// PUT /api/admin/site-content — Force publish live website content overrides
+router.put('/site-content', verifyAdminToken, async (req, res) => {
+  try {
+    const { forcedBanner, heroTitle, heroDescription, donationTitle, donationDescription } = req.body;
+
+    const updated = await SiteContent.findOneAndUpdate(
+      { key: 'main' },
+      {
+        $set: {
+          key: 'main',
+          forcedBanner: {
+            active: Boolean(forcedBanner?.active),
+            en: (forcedBanner?.en || '').trim(),
+            ta: (forcedBanner?.ta || '').trim()
+          },
+          heroTitle: {
+            en: (heroTitle?.en || '').trim(),
+            ta: (heroTitle?.ta || '').trim()
+          },
+          heroDescription: {
+            en: (heroDescription?.en || '').trim(),
+            ta: (heroDescription?.ta || '').trim()
+          },
+          donationTitle: {
+            en: (donationTitle?.en || '').trim(),
+            ta: (donationTitle?.ta || '').trim()
+          },
+          donationDescription: {
+            en: (donationDescription?.en || '').trim(),
+            ta: (donationDescription?.ta || '').trim()
+          },
+          updatedBy: req.admin.email
+        }
+      },
+      { upsert: true, new: true }
+    ).lean();
+
+    res.json({ message: 'Site content published live!', siteContent: updated });
+  } catch (err) {
+    console.error('Error updating site content:', err);
+    res.status(500).json({ error: 'Failed to publish site content' });
   }
 });
 

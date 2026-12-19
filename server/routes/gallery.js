@@ -179,6 +179,40 @@ router.post('/', verifyGalleryToken, upload.single('image'), async (req, res) =>
   }
 });
 
+// PATCH /api/gallery/:id — Update a gallery photo (OTP or Admin verified)
+router.patch('/:id', verifyGalleryToken, async (req, res) => {
+  try {
+    const { category, title, caption, year } = req.body;
+    const updates = {};
+    if (category && ['masjid', 'eid', 'ramadan', 'youth', 'community'].includes(category)) {
+      updates.category = category;
+    }
+    if (title?.en) {
+      updates.title = { en: title.en.trim(), ta: (title.ta || title.en).trim() };
+    }
+    if (caption) {
+      updates.caption = { en: (caption.en || '').trim(), ta: (caption.ta || caption.en || '').trim() };
+    }
+    if (year) {
+      updates.year = String(year).trim();
+    }
+
+    const updated = await GalleryItem.findByIdAndUpdate(
+      req.params.id,
+      { $set: updates },
+      { new: true, runValidators: true }
+    ).lean();
+
+    if (!updated) {
+      return res.status(404).json({ error: 'Gallery item not found' });
+    }
+    res.json({ item: updated });
+  } catch (err) {
+    console.error('Error updating gallery item:', err);
+    res.status(500).json({ error: 'Failed to update gallery photo' });
+  }
+});
+
 // DELETE /api/gallery/:id — Delete a gallery photo (OTP verified)
 router.delete('/:id', verifyGalleryToken, async (req, res) => {
   try {

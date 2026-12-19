@@ -12,7 +12,11 @@ import {
   LogOut,
   AlertCircle,
   Upload,
-  RefreshCw
+  RefreshCw,
+  Pencil,
+  Globe,
+  Send,
+  CheckCircle2
 } from 'lucide-react';
 import {
   adminLogin,
@@ -20,9 +24,12 @@ import {
   forgotAdminPassword,
   resetAdminPassword,
   fetchAdminDashboard,
+  updateAnnouncement,
   deleteAnnouncement,
+  updateGalleryItem,
   deleteGalleryItem,
   uploadGalleryItem,
+  updateSiteContent,
   deleteAdminContact,
   deleteAdminSubscriber,
   resolveMediaUrl
@@ -31,6 +38,7 @@ import { galleryCategories } from '../data/gallery';
 import { useLanguage } from '../context/LanguageContext';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
+import Modal from '../components/common/Modal';
 import AddAnnouncementModal from '../components/announcements/AddAnnouncementModal';
 
 const ADMIN_TOKEN_KEY = 'masjid_ety_admin_token';
@@ -71,6 +79,19 @@ export default function AdminDashboardPage() {
   const [galFile, setGalFile] = useState(null);
   const [galUploading, setGalUploading] = useState(false);
 
+  // Edit & Force Site Content state
+  const [editingAnn, setEditingAnn] = useState(null);
+  const [editingGal, setEditingGal] = useState(null);
+  const [siteForm, setSiteForm] = useState({
+    forcedBanner: { active: false, en: '', ta: '' },
+    heroTitle: { en: '', ta: '' },
+    heroDescription: { en: '', ta: '' },
+    donationTitle: { en: '', ta: '' },
+    donationDescription: { en: '', ta: '' }
+  });
+  const [siteSaving, setSiteSaving] = useState(false);
+  const [siteSavedMsg, setSiteSavedMsg] = useState('');
+
   const loadDashboard = async (activeToken = token) => {
     if (!activeToken) return;
     setLoading(true);
@@ -78,6 +99,18 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetchAdminDashboard(activeToken);
       setDashboard(res);
+      const sc = res.siteContent || {};
+      setSiteForm({
+        forcedBanner: {
+          active: Boolean(sc.forcedBanner?.active),
+          en: sc.forcedBanner?.en || '',
+          ta: sc.forcedBanner?.ta || ''
+        },
+        heroTitle: { en: sc.heroTitle?.en || '', ta: sc.heroTitle?.ta || '' },
+        heroDescription: { en: sc.heroDescription?.en || '', ta: sc.heroDescription?.ta || '' },
+        donationTitle: { en: sc.donationTitle?.en || '', ta: sc.donationTitle?.ta || '' },
+        donationDescription: { en: sc.donationDescription?.en || '', ta: sc.donationDescription?.ta || '' }
+      });
     } catch (err) {
       if (err.message.includes('401') || err.message.toLowerCase().includes('expired') || err.message.toLowerCase().includes('authentication')) {
         handleLogout();
@@ -215,6 +248,55 @@ export default function AdminDashboardPage() {
   const handleDeleteSubscriber = async (id) => {
     await deleteAdminSubscriber(id, token);
     loadDashboard();
+  };
+
+  const handleSaveEditAnnouncement = async (e) => {
+    e.preventDefault();
+    if (!editingAnn) return;
+    await updateAnnouncement(editingAnn._id, {
+      priority: editingAnn.priority,
+      active: editingAnn.active,
+      category: editingAnn.category,
+      title: editingAnn.title,
+      message: editingAnn.message
+    });
+    setEditingAnn(null);
+    window.dispatchEvent(new Event('announcements-updated'));
+    loadDashboard();
+  };
+
+  const handleSaveEditGallery = async (e) => {
+    e.preventDefault();
+    if (!editingGal) return;
+    await updateGalleryItem(
+      editingGal._id,
+      {
+        category: editingGal.category,
+        year: editingGal.year,
+        title: editingGal.title,
+        caption: editingGal.caption
+      },
+      token
+    );
+    setEditingGal(null);
+    loadDashboard();
+  };
+
+  const handleForcePublishSiteContent = async (e) => {
+    e.preventDefault();
+    setSiteSaving(true);
+    setSiteSavedMsg('');
+    setDataError('');
+    try {
+      await updateSiteContent(siteForm, token);
+      window.dispatchEvent(new Event('site-content-updated'));
+      setSiteSavedMsg('Website content force-published live!');
+      loadDashboard();
+    } catch (err) {
+      setDataError(err.message || 'Failed to publish site content');
+    } finally {
+      setSiteSaving(false);
+    }
   };
 
   if (!token) {
@@ -404,7 +486,8 @@ export default function AdminDashboardPage() {
     { key: 'announcements', label: 'Announcements', count: dashboard.stats.announcements, icon: Megaphone },
     { key: 'gallery', label: 'Gallery Photos', count: dashboard.stats.gallery, icon: ImageIcon },
     { key: 'contacts', label: 'Contact Messages', count: dashboard.stats.contacts, icon: MessageSquare },
-    { key: 'subscribers', label: 'Subscribers', count: dashboard.stats.subscribers, icon: Users }
+    { key: 'subscribers', label: 'Subscribers', count: dashboard.stats.subscribers, icon: Users },
+    { key: 'site-content', label: 'Site Content (Force)', count: siteForm.forcedBanner.active ? 'LIVE' : 'EDIT', icon: Globe }
   ];
 
   return (
@@ -444,7 +527,7 @@ export default function AdminDashboardPage() {
         )}
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
           {statCards.map((s) => {
             const Icon = s.icon;
             return (
@@ -497,14 +580,24 @@ export default function AdminDashboardPage() {
                     <h3 className="font-bold text-sm sm:text-base text-slate-900">{t(item.title)}</h3>
                     <p className="text-xs text-slate-600 line-clamp-2">{t(item.message)}</p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteAnnouncement(item._id)}
-                    className="p-2 rounded-lg text-red-600 hover:bg-red-50 shrink-0"
-                    title="Delete announcement"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setEditingAnn(JSON.parse(JSON.stringify(item)))}
+                      className="p-2 rounded-lg text-masjid-green hover:bg-emerald-50"
+                      title="Edit announcement"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteAnnouncement(item._id)}
+                      className="p-2 rounded-lg text-red-600 hover:bg-red-50"
+                      title="Delete announcement"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -581,14 +674,24 @@ export default function AdminDashboardPage() {
                       <p className="font-bold text-xs text-slate-900 truncate">{t(item.title)}</p>
                       <span className="text-[11px] text-slate-500">{item.category} • {item.year}</span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteGallery(item._id)}
-                      className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 shrink-0"
-                      title="Delete photo"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setEditingGal(JSON.parse(JSON.stringify(item)))}
+                        className="p-1.5 rounded-lg text-masjid-green hover:bg-emerald-50"
+                        title="Edit photo"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteGallery(item._id)}
+                        className="p-1.5 rounded-lg text-red-600 hover:bg-red-50"
+                        title="Delete photo"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 </Card>
               ))}
@@ -670,7 +773,310 @@ export default function AdminDashboardPage() {
             </div>
           </Card>
         )}
+        {activeTab === 'site-content' && (
+          <Card className="p-5 sm:p-6 bg-white space-y-6">
+            <div>
+              <h2 className="text-lg font-bold text-masjid-green">Edit & Force Live Website Content</h2>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Changes published here immediately override the live website content. Leave any field blank to use the default text.
+              </p>
+            </div>
+
+            {siteSavedMsg && (
+              <div className="flex items-center gap-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{siteSavedMsg}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleForcePublishSiteContent} className="space-y-6">
+              {/* Forced Top Notice Banner */}
+              <div className="p-4 rounded-xl bg-masjid-cream border border-masjid-gold/30 space-y-3">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-bold text-sm text-masjid-green">Forced Top Notice Banner</h3>
+                    <p className="text-xs text-slate-500">Forces this urgent notice at the very top of every page.</p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-xs font-bold text-masjid-green cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={siteForm.forcedBanner.active}
+                      onChange={(e) =>
+                        setSiteForm((p) => ({
+                          ...p,
+                          forcedBanner: { ...p.forcedBanner, active: e.target.checked }
+                        }))
+                      }
+                      className="w-4 h-4 accent-masjid-green"
+                    />
+                    <span>Force Active</span>
+                  </label>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Banner Text (English)"
+                    value={siteForm.forcedBanner.en}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, forcedBanner: { ...p.forcedBanner, en: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Banner Text (Tamil)"
+                    value={siteForm.forcedBanner.ta}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, forcedBanner: { ...p.forcedBanner, ta: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
+                  />
+                </div>
+              </div>
+
+              {/* Hero Section Override */}
+              <div className="space-y-3">
+                <h3 className="font-bold text-sm text-masjid-green">Home Hero Section</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Hero Title (English)"
+                    value={siteForm.heroTitle.en}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, heroTitle: { ...p.heroTitle, en: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Hero Title (Tamil)"
+                    value={siteForm.heroTitle.ta}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, heroTitle: { ...p.heroTitle, ta: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                  />
+                  <textarea
+                    rows={2}
+                    placeholder="Hero Description (English)"
+                    value={siteForm.heroDescription.en}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, heroDescription: { ...p.heroDescription, en: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm resize-none"
+                  />
+                  <textarea
+                    rows={2}
+                    placeholder="Hero Description (Tamil)"
+                    value={siteForm.heroDescription.ta}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, heroDescription: { ...p.heroDescription, ta: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm resize-none"
+                  />
+                </div>
+              </div>
+
+              {/* Donation Appeal Override */}
+              <div className="space-y-3">
+                <h3 className="font-bold text-sm text-masjid-green">Donation Appeal Section</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Donation Heading (English)"
+                    value={siteForm.donationTitle.en}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, donationTitle: { ...p.donationTitle, en: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Donation Heading (Tamil)"
+                    value={siteForm.donationTitle.ta}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, donationTitle: { ...p.donationTitle, ta: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                  />
+                  <textarea
+                    rows={2}
+                    placeholder="Donation Message (English)"
+                    value={siteForm.donationDescription.en}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, donationDescription: { ...p.donationDescription, en: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm resize-none"
+                  />
+                  <textarea
+                    rows={2}
+                    placeholder="Donation Message (Tamil)"
+                    value={siteForm.donationDescription.ta}
+                    onChange={(e) =>
+                      setSiteForm((p) => ({ ...p, donationDescription: { ...p.donationDescription, ta: e.target.value } }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm resize-none"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={siteSaving}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-masjid-green hover:bg-masjid-green-light text-white font-bold text-sm transition-colors disabled:opacity-60"
+              >
+                <Send className="w-4 h-4" />
+                <span>{siteSaving ? 'Publishing...' : 'Force Publish to Website'}</span>
+              </button>
+            </form>
+          </Card>
+        )}
       </div>
+
+      {/* Edit Announcement Modal */}
+      <Modal
+        isOpen={Boolean(editingAnn)}
+        onClose={() => setEditingAnn(null)}
+        title="Edit Announcement"
+        size="md"
+      >
+        {editingAnn && (
+          <form onSubmit={handleSaveEditAnnouncement} className="space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-semibold text-slate-700 block mb-1">Priority</label>
+                <select
+                  value={editingAnn.priority}
+                  onChange={(e) => setEditingAnn((p) => ({ ...p, priority: e.target.value }))}
+                  className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
+                >
+                  <option value="normal">Normal</option>
+                  <option value="high">High / Urgent</option>
+                </select>
+              </div>
+              <div className="flex items-end pb-2">
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={editingAnn.active !== false}
+                    onChange={(e) => setEditingAnn((p) => ({ ...p, active: e.target.checked }))}
+                    className="w-4 h-4 accent-masjid-green"
+                  />
+                  <span>Active (Visible on Website)</span>
+                </label>
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">Title (English)</label>
+              <input
+                type="text"
+                required
+                value={editingAnn.title?.en || ''}
+                onChange={(e) => setEditingAnn((p) => ({ ...p, title: { ...p.title, en: e.target.value } }))}
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">Title (Tamil)</label>
+              <input
+                type="text"
+                value={editingAnn.title?.ta || ''}
+                onChange={(e) => setEditingAnn((p) => ({ ...p, title: { ...p.title, ta: e.target.value } }))}
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">Message (English)</label>
+              <textarea
+                rows={3}
+                required
+                value={editingAnn.message?.en || ''}
+                onChange={(e) => setEditingAnn((p) => ({ ...p, message: { ...p.message, en: e.target.value } }))}
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm resize-none"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">Message (Tamil)</label>
+              <textarea
+                rows={2}
+                value={editingAnn.message?.ta || ''}
+                onChange={(e) => setEditingAnn((p) => ({ ...p, message: { ...p.message, ta: e.target.value } }))}
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm resize-none"
+              />
+            </div>
+            <button type="submit" className="w-full py-2.5 rounded-lg bg-masjid-green text-white font-bold text-sm">
+              Save Announcement Changes
+            </button>
+          </form>
+        )}
+      </Modal>
+
+      {/* Edit Gallery Modal */}
+      <Modal
+        isOpen={Boolean(editingGal)}
+        onClose={() => setEditingGal(null)}
+        title="Edit Gallery Photo"
+        size="md"
+      >
+        {editingGal && (
+          <form onSubmit={handleSaveEditGallery} className="space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-semibold text-slate-700 block mb-1">Category</label>
+                <select
+                  value={editingGal.category}
+                  onChange={(e) => setEditingGal((p) => ({ ...p, category: e.target.value }))}
+                  className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
+                >
+                  {galleryCategories.filter(c => c.id !== 'all').map(c => (
+                    <option key={c.id} value={c.id}>{t(c.label)}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-slate-700 block mb-1">Year</label>
+                <input
+                  type="text"
+                  value={editingGal.year || ''}
+                  onChange={(e) => setEditingGal((p) => ({ ...p, year: e.target.value }))}
+                  className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">Title (English)</label>
+              <input
+                type="text"
+                required
+                value={editingGal.title?.en || ''}
+                onChange={(e) => setEditingGal((p) => ({ ...p, title: { ...p.title, en: e.target.value } }))}
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">Title (Tamil)</label>
+              <input
+                type="text"
+                value={editingGal.title?.ta || ''}
+                onChange={(e) => setEditingGal((p) => ({ ...p, title: { ...p.title, ta: e.target.value } }))}
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">Caption (English)</label>
+              <input
+                type="text"
+                value={editingGal.caption?.en || ''}
+                onChange={(e) => setEditingGal((p) => ({ ...p, caption: { ...p.caption, en: e.target.value } }))}
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+              />
+            </div>
+            <button type="submit" className="w-full py-2.5 rounded-lg bg-masjid-green text-white font-bold text-sm">
+              Save Gallery Changes
+            </button>
+          </form>
+        )}
+      </Modal>
 
       <AddAnnouncementModal
         isOpen={addAnnOpen}

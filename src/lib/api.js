@@ -195,3 +195,30 @@ export async function resetAdminPassword(payload) {
     body: JSON.stringify(payload)
   });
 }
+
+export async function updateGalleryItem(id, payload, token) {
+  return request(`/api/gallery/${id}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify(payload)
+  });
+}
+
+export async function fetchSiteContent() {
+  const data = await request('/api/site-content');
+  return data.siteContent || {};
+}
+
+export async function updateSiteContent(payload, token) {
+  return request('/api/admin/site-content', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify(payload)
+  });
+}

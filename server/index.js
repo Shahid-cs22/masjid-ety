@@ -10,6 +10,7 @@ import galleryRouter from './routes/gallery.js';
 import contactRouter from './routes/contact.js';
 import subscribeRouter from './routes/subscribe.js';
 import adminRouter from './routes/admin.js';
+import SiteContent from './models/SiteContent.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,6 +41,15 @@ app.use('/api/gallery', galleryRouter);
 app.use('/api/contact', contactRouter);
 app.use('/api/subscribe', subscribeRouter);
 app.use('/api/admin', adminRouter);
+
+app.get('/api/site-content', async (_req, res) => {
+  try {
+    const content = await SiteContent.findOne({ key: 'main' }).lean();
+    res.json({ siteContent: content || {} });
+  } catch {
+    res.json({ siteContent: {} });
+  }
+});
 
 const distDir = path.join(__dirname, '..', 'dist');
 if (fs.existsSync(distDir)) {

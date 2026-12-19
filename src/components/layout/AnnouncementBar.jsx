@@ -4,11 +4,13 @@ import { Megaphone, X, ArrowRight } from 'lucide-react';
 import { announcementsData } from '../../data/announcements';
 import { fetchAnnouncements } from '../../lib/api';
 import { useLanguage } from '../../context/LanguageContext';
+import useSiteContent from '../../hooks/useSiteContent';
 
 export default function AnnouncementBar() {
   const [dismissed, setDismissed] = useState(false);
   const [announcements, setAnnouncements] = useState(announcementsData);
   const { t, language } = useLanguage();
+  const siteContent = useSiteContent();
 
   useEffect(() => {
     let active = true;
@@ -25,8 +27,17 @@ export default function AnnouncementBar() {
   }, []);
 
   const activeAnnouncement = announcements.find(a => a.active && a.priority === 'high') || announcements[0];
+  const forced = siteContent?.forcedBanner;
+  const hasForcedBanner = Boolean(forced?.active && (forced?.en || forced?.ta));
 
-  if (dismissed || !activeAnnouncement) return null;
+  if (dismissed || (!activeAnnouncement && !hasForcedBanner)) return null;
+
+  const bannerCategory = hasForcedBanner
+    ? (language === 'ta' ? 'அவசர அறிவிப்பு' : 'Urgent Notice')
+    : t(activeAnnouncement.category);
+  const bannerTitle = hasForcedBanner
+    ? (forced[language] || forced.en || forced.ta)
+    : t(activeAnnouncement.title);
 
   return (
     <div className="bg-masjid-green-deep border-b border-masjid-gold/30 text-white text-[11px] xs:text-xs sm:text-sm py-1.5 xs:py-2 transition-all duration-300">
@@ -36,12 +47,12 @@ export default function AnnouncementBar() {
             <Megaphone className="w-3.5 h-3.5" />
           </span>
           <span className="font-semibold text-masjid-gold-light shrink-0 hidden xs:inline">
-            {t(activeAnnouncement.category)}:
+            {bannerCategory}:
           </span>
           <span className="truncate text-white/90">
-            {t(activeAnnouncement.title)}
+            {bannerTitle}
           </span>
-          {activeAnnouncement.actionLink && (
+          {!hasForcedBanner && activeAnnouncement?.actionLink && (
             <Link
               to={activeAnnouncement.actionLink}
               className="hidden sm:inline-flex items-center gap-1 font-semibold text-masjid-gold-light hover:underline ml-2 shrink-0"

@@ -3,12 +3,17 @@ import { Link } from 'react-router-dom';
 import { HeartHandshake, ArrowRight, ShieldCheck } from 'lucide-react';
 import { donationConfig } from '../../data/donations';
 import { useLanguage } from '../../context/LanguageContext';
+import useSiteContent from '../../hooks/useSiteContent';
 import CopyButton from '../common/CopyButton';
 import Button from '../common/Button';
 
 export default function DonationCTA() {
   const { language } = useLanguage();
+  const siteContent = useSiteContent();
   const { upi, bankTransfer } = donationConfig;
+
+  const customTitle = siteContent.donationTitle?.[language] || siteContent.donationTitle?.en;
+  const customDesc = siteContent.donationDescription?.[language] || siteContent.donationDescription?.en;
 
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-r from-masjid-green-deep via-masjid-green to-masjid-green-light text-white relative overflow-hidden w-full min-w-0">
@@ -25,7 +30,9 @@ export default function DonationCTA() {
             </span>
 
             <h2 className="text-2xl sm:text-4xl font-bold leading-tight text-white">
-              {language === 'ta' ? (
+              {customTitle ? (
+                <span>{customTitle}</span>
+              ) : language === 'ta' ? (
                 <>
                   <span>பள்ளிவாசல் பராமரிப்புப் பணிக்காக</span>
                   <span className="block mt-1 text-masjid-gold-light">உங்களது அன்பான நன்மையை வழங்குங்கள்</span>
@@ -39,9 +46,9 @@ export default function DonationCTA() {
             </h2>
 
             <p className="text-xs sm:text-base text-white/85 leading-relaxed max-w-xl">
-              {language === 'ta'
+              {customDesc || (language === 'ta'
                 ? 'அஸ்ஸலாமு அலைக்கும். நமது ஈத்தாமொழி ஜமாத்திற்குட்பட்ட பள்ளிவாசல் பராமரிப்பு பணிகள் மற்றும் கழிவறை வசதிகளை மேம்படுத்துவதற்காக தாராளமாக நிதி உதவி செய்யுமாறு பணிவுடன் கேட்டுக்கொள்கிறோம். '
-                : "Assalamu Alaikum. We earnestly appeal to our Eathamozhi Jamath community members to contribute generously towards the Jumu'ah Masjid maintenance fund and restroom facility upgrades."}
+                : "Assalamu Alaikum. We earnestly appeal to our Eathamozhi Jamath community members to contribute generously towards the Jumu'ah Masjid maintenance fund and restroom facility upgrades.")}
             </p>
 
             <div className="pt-2">
