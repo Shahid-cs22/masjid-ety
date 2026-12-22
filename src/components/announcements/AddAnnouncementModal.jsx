@@ -2,13 +2,10 @@ import React, { useState } from 'react';
 import { Megaphone, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import Modal from '../common/Modal';
 import { createAnnouncement } from '../../lib/api';
-import { useLanguage } from '../../context/LanguageContext';
 
 export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
-  const { language } = useLanguage();
   const [priority, setPriority] = useState('normal');
   const [categoryEn, setCategoryEn] = useState('General Notice');
-  const [categoryTa, setCategoryTa] = useState('பொது அறிவிப்பு');
   const [titleEn, setTitleEn] = useState('');
   const [titleTa, setTitleTa] = useState('');
   const [messageEn, setMessageEn] = useState('');
@@ -34,11 +31,7 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
     setError('');
 
     if (!titleEn.trim() || !messageEn.trim()) {
-      setError(
-        language === 'ta'
-          ? 'தலைப்பு மற்றும் செய்தி (ஆங்கிலம்) அவசியம்'
-          : 'Title and message (English) are required'
-      );
+      setError('Title and message (English) are required');
       return;
     }
 
@@ -47,7 +40,7 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
       const today = new Date().toISOString().slice(0, 10);
       const res = await createAnnouncement({
         priority,
-        category: { en: categoryEn.trim() || 'Notice', ta: categoryTa.trim() || categoryEn.trim() },
+        category: { en: categoryEn.trim() || 'Notice', ta: categoryEn.trim() || 'Notice' },
         title: { en: titleEn.trim(), ta: titleTa.trim() || titleEn.trim() },
         message: { en: messageEn.trim(), ta: messageTa.trim() || messageEn.trim() },
         date: today,
@@ -70,10 +63,10 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
     <Modal
       isOpen={isOpen}
       onClose={resetAndClose}
-      title={language === 'ta' ? 'புதிய அறிவிப்பைச் சேர்' : 'Add & Broadcast Notification'}
+      title="Add & Broadcast Notification"
       size="md"
     >
-      <div className="space-y-4">
+      <div className="space-y-4 font-english">
         {error && (
           <div className="flex items-start gap-2 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -84,20 +77,16 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
         {successInfo ? (
           <div className="text-center py-4 space-y-3">
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-            <h4 className="font-bold text-lg text-masjid-green">
-              {language === 'ta' ? 'அறிவிப்பு வெளியிடப்பட்டது!' : 'Notification Published!'}
-            </h4>
+            <h4 className="font-bold text-lg text-masjid-green">Notification Published!</h4>
             <p className="text-xs sm:text-sm text-slate-600">
-              {language === 'ta'
-                ? `${successInfo.notifiedCount} சந்தாதாரர்களுக்கு மின்னஞ்சல் அனுப்பப்பட்டது.`
-                : `Email notification sent to ${successInfo.notifiedCount} subscriber(s).`}
+              Email notification sent to {successInfo.notifiedCount} subscriber(s).
             </p>
             <button
               type="button"
               onClick={resetAndClose}
               className="px-6 py-2 rounded-lg bg-masjid-green text-white font-bold text-sm"
             >
-              {language === 'ta' ? 'மூடு' : 'Done'}
+              Done
             </button>
           </div>
         ) : (
@@ -105,29 +94,25 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
             <div className="flex items-center gap-2 p-3 rounded-lg bg-masjid-cream border border-masjid-gold/25 text-xs text-slate-600">
               <Megaphone className="w-4 h-4 text-masjid-green shrink-0" />
               <span>
-                {language === 'ta'
-                  ? 'இந்த அறிவிப்பைச் சேர்த்தவுடன் அனைத்து சந்தாதாரர்களுக்கும் மின்னஞ்சல் அனுப்பப்படும்.'
-                  : 'Publishing this notification will automatically email all website subscribers.'}
+                Publishing this notification will automatically email all website subscribers.
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
-                  {language === 'ta' ? 'முன்னுரிமை' : 'Priority'}
-                </label>
+                <label className="text-xs font-semibold text-slate-700 block mb-1">Priority</label>
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-masjid-gold"
                 >
-                  <option value="normal">{language === 'ta' ? 'சாதாரண' : 'Normal'}</option>
-                  <option value="high">{language === 'ta' ? 'அவசரம் / முக்கியம்' : 'High / Urgent'}</option>
+                  <option value="normal">Normal</option>
+                  <option value="high">High / Urgent</option>
                 </select>
               </div>
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1">
-                  {language === 'ta' ? 'வகை (English)' : 'Category (English)'}
+                  Category (English)
                 </label>
                 <input
                   type="text"
@@ -140,7 +125,7 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
 
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? 'தலைப்பு (English) *' : 'Title (English) *'}
+                Title (English) *
               </label>
               <input
                 type="text"
@@ -154,20 +139,20 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
 
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? 'தலைப்பு (தமிழ்)' : 'Title (Tamil - optional)'}
+                Title (Tamil - optional)
               </label>
               <input
                 type="text"
                 value={titleTa}
                 onChange={(e) => setTitleTa(e.target.value)}
-                placeholder="எ.கா: இந்த வெள்ளிக்கிழமை சிறப்பு பயான்"
+                placeholder="Optional Tamil title"
                 className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-masjid-gold"
               />
             </div>
 
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? 'செய்தி (English) *' : 'Message (English) *'}
+                Message (English) *
               </label>
               <textarea
                 rows={3}
@@ -180,7 +165,7 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
 
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? 'செய்தி (தமிழ்)' : 'Message (Tamil - optional)'}
+                Message (Tamil - optional)
               </label>
               <textarea
                 rows={2}
@@ -196,11 +181,7 @@ export default function AddAnnouncementModal({ isOpen, onClose, onCreated }) {
               className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-masjid-green hover:bg-masjid-green-light text-white font-bold text-sm transition-colors disabled:opacity-60"
             >
               <Send className="w-4 h-4" />
-              <span>
-                {loading
-                  ? (language === 'ta' ? 'அனுப்புகிறது...' : 'Publishing & Notifying...')
-                  : (language === 'ta' ? 'அறிவிப்பை வெளியிடு' : 'Publish & Notify Subscribers')}
-              </span>
+              <span>{loading ? 'Publishing & Notifying...' : 'Publish & Notify Subscribers'}</span>
             </button>
           </form>
         )}

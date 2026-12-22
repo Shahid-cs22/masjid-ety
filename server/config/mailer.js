@@ -61,6 +61,46 @@ async function sendViaWebhook({ to, subject, html, otp }) {
 }
 
 /**
+ * Deliver an email using EMAIL_WEBHOOK_URL first, falling back to 7s-bounded SMTP,
+ * and logging in dev when ALLOW_DEV_EMAIL_FALLBACK=true.
+ */
+async function deliverEmail({ to, subject, html, otp = '', contextLabel = 'Email' }) {
+  try {
+    if ((process.env.EMAIL_WEBHOOK_URL || '').trim()) {
+      try {
+        await sendViaWebhook({ to, subject, html, otp });
+        return;
+      } catch (webhookErr) {
+        console.warn('Email webhook failed, falling back to SMTP:', webhookErr.message);
+      }
+    }
+
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      const mailer = getTransporter();
+      return await Promise.race([
+        mailer.sendMail({
+          from: getFromAddress(),
+          to,
+          subject,
+          html
+        }),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('SMTP connection timed out (blocked by host). Please configure EMAIL_WEBHOOK_URL.')), 7000)
+        )
+      ]);
+    }
+
+    throw new Error('No working email delivery method configured');
+  } catch (err) {
+    if (process.env.ALLOW_DEV_EMAIL_FALLBACK === 'true' && process.env.NODE_ENV !== 'production') {
+      console.warn(`[DEV EMAIL FALLBACK] ${contextLabel} to ${to}${otp ? ` (OTP: ${otp})` : ''}`);
+      return;
+    }
+    throw err;
+  }
+}
+
+/**
  * Send a 6-digit OTP email using EMAIL_WEBHOOK_URL first, falling back to Gmail SMTP.
  */
 export async function sendOtpEmail(toEmail, otp, contextLabel = 'Verification') {
@@ -82,39 +122,7 @@ export async function sendOtpEmail(toEmail, otp, contextLabel = 'Verification') 
     </div>
   `;
 
-  try {
-    if ((process.env.EMAIL_WEBHOOK_URL || '').trim()) {
-      try {
-        await sendViaWebhook({ to: toEmail, subject, html, otp });
-        return;
-      } catch (webhookErr) {
-        console.warn('Email webhook failed, falling back to SMTP:', webhookErr.message);
-      }
-    }
-
-    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-      const mailer = getTransporter();
-      return await Promise.race([
-        mailer.sendMail({
-          from: getFromAddress(),
-          to: toEmail,
-          subject,
-          html
-        }),
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('SMTP connection timed out (blocked by host). Please configure EMAIL_WEBHOOK_URL.')), 7000)
-        )
-      ]);
-    }
-
-    throw new Error('No working email delivery method configured');
-  } catch (err) {
-    if (process.env.ALLOW_DEV_EMAIL_FALLBACK === 'true' && process.env.NODE_ENV !== 'production') {
-      console.warn(`[DEV EMAIL FALLBACK] OTP for ${toEmail} (${contextLabel}): ${otp}`);
-      return;
-    }
-    throw err;
-  }
+  return deliverEmail({ to: toEmail, subject, html, otp, contextLabel });
 }
 
 /**
@@ -125,54 +133,47 @@ export async function sendGalleryOtpEmail(toEmail, otp) {
 }
 
 /**
- * Broadcast a newly created announcement/notification to all website subscribers.
+ * Broadcast a newly created announcement/notification in English to all website subscribers.
  */
 export async function sendAnnouncementToSubscribers(subscribers, announcement) {
   if (!subscribers || subscribers.length === 0) {
     return { sent: 0, failed: 0 };
   }
 
-  const mailer = getTransporter();
-  const tasks = subscribers.map((sub) => {
-    const isTamil = sub.language === 'ta';
-    const categoryText = isTamil
-      ? (announcement.category?.ta || announcement.category?.en || 'அறிவிப்பு')
-      : (announcement.category?.en || 'Announcement');
-    const titleText = isTamil
-      ? (announcement.title?.ta || announcement.title?.en)
-      : announcement.title?.en;
-    const messageText = isTamil
-      ? (announcement.message?.ta || announcement.message?.en)
-      : announcement.message?.en;
+  const categoryText = announcement.category?.en || 'Announcement';
+  const titleText = announcement.title?.en || '';
+  const messageText = announcement.message?.en || '';
+  const siteUrl = (process.env.CLIENT_URL || process.env.FRONTEND_URL || 'https://masjid-ety.vercel.app').replace(/\/+$/, '');
 
-    const mailOptions = {
-      from: getFromAddress(),
-      to: sub.email,
-      subject: `[${categoryText}] ${titleText}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; border: 1px solid #d4af37; border-radius: 12px; overflow: hidden;">
-          <div style="background-color: #064e3b; color: #ffffff; padding: 20px 24px;">
-            <h2 style="margin: 0; font-size: 20px;">Eathamozhi Jumu'ah Masjid</h2>
-            <p style="margin: 4px 0 0; font-size: 13px; color: #f3d27a;">${categoryText}</p>
+  const tasks = subscribers.map((sub) => {
+    const html = `
+      <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; border: 1px solid #d4af37; border-radius: 12px; overflow: hidden;">
+        <div style="background-color: #064e3b; color: #ffffff; padding: 20px 24px;">
+          <h2 style="margin: 0; font-size: 20px;">Eathamozhi Jumu'ah Masjid</h2>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #f3d27a;">${categoryText}</p>
+        </div>
+        <div style="padding: 24px; background-color: #ffffff; color: #1e293b;">
+          <p style="margin-top: 0;">${sub.name ? `Assalamu Alaikum ${sub.name},` : 'Assalamu Alaikum,'}</p>
+          <h3 style="color: #064e3b; margin-bottom: 12px;">${titleText}</h3>
+          <p style="line-height: 1.6; color: #334155;">${messageText}</p>
+          <div style="margin-top: 20px;">
+            <a href="${siteUrl}/announcements" style="display: inline-block; padding: 10px 18px; background-color: #064e3b; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 13px;">
+              View Announcements
+            </a>
           </div>
-          <div style="padding: 24px; background-color: #ffffff; color: #1e293b;">
-            <p style="margin-top: 0;">${sub.name ? `Assalamu Alaikum ${sub.name},` : 'Assalamu Alaikum,'}</p>
-            <h3 style="color: #064e3b; margin-bottom: 12px;">${titleText}</h3>
-            <p style="line-height: 1.6; color: #334155;">${messageText}</p>
-            <div style="margin-top: 20px;">
-              <a href="${process.env.CLIENT_URL || process.env.FRONTEND_URL || 'https://masjid-ety.vercel.app'}/announcements" style="display: inline-block; padding: 10px 18px; background-color: #064e3b; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 13px;">
-                View Announcements
-              </a>
-            </div>
-            <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
-              You are receiving this email because you subscribed to Eathamozhi Masjid updates.
-            </div>
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
+            You are receiving this email because you subscribed to Eathamozhi Masjid updates.
           </div>
         </div>
-      `
-    };
+      </div>
+    `;
 
-    return mailer.sendMail(mailOptions);
+    return deliverEmail({
+      to: sub.email,
+      subject: `[${categoryText}] ${titleText}`,
+      html,
+      contextLabel: 'Announcement Broadcast'
+    });
   });
 
   const results = await Promise.allSettled(tasks);

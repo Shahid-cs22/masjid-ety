@@ -96,7 +96,13 @@ router.post('/verify-otp', async (req, res) => {
     res.status(201).json({
       alreadySubscribed: false,
       message: 'Subscribed successfully! JazakAllahu Khairan.',
-      subscriber
+      subscriber: {
+        _id: subscriber._id,
+        email: subscriber.email,
+        name: subscriber.name,
+        language: subscriber.language,
+        createdAt: subscriber.createdAt
+      }
     });
   } catch (err) {
     console.error('Error verifying subscribe OTP:', err);
@@ -218,7 +224,13 @@ router.post('/', async (req, res) => {
     res.status(201).json({
       alreadySubscribed: false,
       message: 'Subscribed successfully! JazakAllahu Khairan.',
-      subscriber
+      subscriber: {
+        _id: subscriber._id,
+        email: subscriber.email,
+        name: subscriber.name,
+        language: subscriber.language,
+        createdAt: subscriber.createdAt
+      }
     });
   } catch (err) {
     console.error('Error subscribing:', err);

@@ -28,25 +28,31 @@ export async function fetchAnnouncements() {
   return data.announcements || [];
 }
 
-export async function createAnnouncement(payload) {
+function getAdminAuthHeader(token) {
+  const activeToken = token || (typeof window !== 'undefined' ? localStorage.getItem('masjid_ety_admin_token') : '');
+  return activeToken ? { Authorization: `Bearer ${activeToken}` } : {};
+}
+
+export async function createAnnouncement(payload, token) {
   return request('/api/announcements', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...getAdminAuthHeader(token) },
     body: JSON.stringify(payload)
   });
 }
 
-export async function updateAnnouncement(id, payload) {
+export async function updateAnnouncement(id, payload, token) {
   return request(`/api/announcements/${id}`, {
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...getAdminAuthHeader(token) },
     body: JSON.stringify(payload)
   });
 }
 
-export async function deleteAnnouncement(id) {
+export async function deleteAnnouncement(id, token) {
   return request(`/api/announcements/${id}`, {
-    method: 'DELETE'
+    method: 'DELETE',
+    headers: getAdminAuthHeader(token)
   });
 }
 

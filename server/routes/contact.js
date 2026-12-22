@@ -1,5 +1,6 @@
 import express from 'express';
 import ContactMessage from '../models/ContactMessage.js';
+import { verifyAdminToken } from './admin.js';
 
 const router = express.Router();
 
@@ -36,8 +37,8 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/contact — Retrieve saved contact messages
-router.get('/', async (_req, res) => {
+// GET /api/contact — Retrieve saved contact messages (Admin only)
+router.get('/', verifyAdminToken, async (_req, res) => {
   try {
     const messages = await ContactMessage.find().sort({ createdAt: -1 }).lean();
     res.json({ messages });

@@ -3,26 +3,29 @@ import { Link } from 'react-router-dom';
 import { Megaphone, X, ArrowRight } from 'lucide-react';
 import { announcementsData } from '../../data/announcements';
 import { fetchAnnouncements } from '../../lib/api';
-import { useLanguage } from '../../context/LanguageContext';
 import useSiteContent from '../../hooks/useSiteContent';
 
 export default function AnnouncementBar() {
   const [dismissed, setDismissed] = useState(false);
   const [announcements, setAnnouncements] = useState(announcementsData);
-  const { t, language } = useLanguage();
   const siteContent = useSiteContent();
 
   useEffect(() => {
     let active = true;
-    fetchAnnouncements()
-      .then((items) => {
-        if (active && items.length > 0) {
-          setAnnouncements(items);
-        }
-      })
-      .catch(() => {});
+    const load = () => {
+      fetchAnnouncements()
+        .then((items) => {
+          if (active && items.length > 0) {
+            setAnnouncements(items);
+          }
+        })
+        .catch(() => {});
+    };
+    load();
+    window.addEventListener('announcements-updated', load);
     return () => {
       active = false;
+      window.removeEventListener('announcements-updated', load);
     };
   }, []);
 
@@ -33,14 +36,14 @@ export default function AnnouncementBar() {
   if (dismissed || (!activeAnnouncement && !hasForcedBanner)) return null;
 
   const bannerCategory = hasForcedBanner
-    ? (language === 'ta' ? 'அவசர அறிவிப்பு' : 'Urgent Notice')
-    : t(activeAnnouncement.category);
+    ? 'Urgent Notice'
+    : (activeAnnouncement.category?.en || 'Notice');
   const bannerTitle = hasForcedBanner
-    ? (forced[language] || forced.en || forced.ta)
-    : t(activeAnnouncement.title);
+    ? (forced.en || forced.ta)
+    : activeAnnouncement.title?.en;
 
   return (
-    <div className="bg-masjid-green-deep border-b border-masjid-gold/30 text-white text-[11px] xs:text-xs sm:text-sm py-1.5 xs:py-2 transition-all duration-300">
+    <div className="bg-masjid-green-deep border-b border-masjid-gold/30 text-white text-[11px] xs:text-xs sm:text-sm py-1.5 xs:py-2 transition-all duration-300 font-english">
       <div className="container-masjid flex items-center justify-between gap-2 xs:gap-3">
         <div className="flex items-center gap-1.5 xs:gap-2 overflow-hidden flex-1 min-w-0">
           <span className="shrink-0 p-1 rounded-full bg-masjid-gold/20 text-masjid-gold-light">
@@ -57,7 +60,7 @@ export default function AnnouncementBar() {
               to={activeAnnouncement.actionLink}
               className="hidden sm:inline-flex items-center gap-1 font-semibold text-masjid-gold-light hover:underline ml-2 shrink-0"
             >
-              <span>{t(activeAnnouncement.actionLabel)}</span>
+              <span>{activeAnnouncement.actionLabel?.en || 'View'}</span>
               <ArrowRight className="w-3 h-3" />
             </Link>
           )}
@@ -67,7 +70,7 @@ export default function AnnouncementBar() {
           type="button"
           onClick={() => setDismissed(true)}
           className="p-1 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors shrink-0"
-          aria-label={language === 'ta' ? 'அறிவிப்பை மூடு' : 'Dismiss notice'}
+          aria-label="Dismiss notice"
         >
           <X className="w-4 h-4" />
         </button>

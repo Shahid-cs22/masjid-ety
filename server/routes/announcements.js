@@ -2,6 +2,7 @@ import express from 'express';
 import Announcement from '../models/Announcement.js';
 import Subscriber from '../models/Subscriber.js';
 import { sendAnnouncementToSubscribers } from '../config/mailer.js';
+import { verifyAdminToken } from './admin.js';
 
 const router = express.Router();
 
@@ -38,8 +39,8 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// POST /api/announcements — Create a new announcement
-router.post('/', async (req, res) => {
+// POST /api/announcements — Create a new announcement (Admin only)
+router.post('/', verifyAdminToken, async (req, res) => {
   try {
     const { priority, category, title, date, dateFormatted, message, actionLink, actionLabel } = req.body;
 
@@ -70,8 +71,8 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PATCH /api/announcements/:id — Update an existing announcement
-router.patch('/:id', async (req, res) => {
+// PATCH /api/announcements/:id — Update an existing announcement (Admin only)
+router.patch('/:id', verifyAdminToken, async (req, res) => {
   try {
     const allowedFields = [
       'priority',
@@ -110,8 +111,8 @@ router.patch('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/announcements/:id — Delete an announcement
-router.delete('/:id', async (req, res) => {
+// DELETE /api/announcements/:id — Delete an announcement (Admin only)
+router.delete('/:id', verifyAdminToken, async (req, res) => {
   try {
     const deleted = await Announcement.findByIdAndDelete(req.params.id);
     if (!deleted) {

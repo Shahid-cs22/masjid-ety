@@ -8,7 +8,6 @@ import {
   forgotSubscriberPassword,
   resetSubscriberPassword
 } from '../../lib/api';
-import { useLanguage } from '../../context/LanguageContext';
 
 const STORAGE_KEY = 'masjid_ety_subscribe_prompted';
 
@@ -18,11 +17,8 @@ export function isUserSubscribed() {
 }
 
 export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason = null, onSubscribed }) {
-  const { language } = useLanguage();
-  // mode: 'register' | 'login' | 'forgot'
-  // step: 'form' | 'otp' | 'done'
-  const [mode, setMode] = useState('register');
-  const [step, setStep] = useState('form');
+  const [mode, setMode] = useState('register'); // 'register' | 'login' | 'forgot'
+  const [step, setStep] = useState('form'); // 'form' | 'otp' | 'done'
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -79,11 +75,11 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
     setInfoMsg('');
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError(language === 'ta' ? 'சரியான மின்னஞ்சலை உள்ளிடவும்' : 'Please enter a valid email address');
+      setError('Please enter a valid email address');
       return;
     }
     if (mode === 'register' && password.length < 4) {
-      setError(language === 'ta' ? 'குறைந்தது 4 எழுத்துகள் கொண்ட கடவுச்சொல்லை உள்ளிடவும்' : 'Password must be at least 4 characters');
+      setError('Password must be at least 4 characters');
       return;
     }
 
@@ -94,11 +90,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
       } else {
         await sendSubscribeOtp(email.trim());
       }
-      setInfoMsg(
-        language === 'ta'
-          ? 'உங்கள் மின்னஞ்சலுக்கு 6-இலக்க OTP அனுப்பப்பட்டது.'
-          : 'A 6-digit verification OTP has been sent to your email.'
-      );
+      setInfoMsg('A 6-digit verification OTP has been sent to your email.');
       setStep('otp');
     } catch (err) {
       setError(err.message || 'Failed to send OTP.');
@@ -113,11 +105,11 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
     setInfoMsg('');
 
     if (otp.trim().length < 6) {
-      setError(language === 'ta' ? '6-இலக்க OTP எண்ணை உள்ளிடவும்' : 'Please enter the 6-digit OTP');
+      setError('Please enter the 6-digit OTP');
       return;
     }
     if (mode === 'forgot' && password.length < 4) {
-      setError(language === 'ta' ? 'புதிய கடவுச்சொல் குறைந்தது 4 எழுத்துகள் இருக்க வேண்டும்' : 'New password must be at least 4 characters');
+      setError('New password must be at least 4 characters');
       return;
     }
 
@@ -130,24 +122,20 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
           newPassword: password
         });
         markSubscribed();
-        setSuccessMsg(
-          language === 'ta'
-            ? 'கடவுச்சொல் மாற்றப்பட்டது! புகைப்படத் தொகுப்பு திறக்கப்பட்டது.'
-            : 'Password reset! Gallery is now unlocked.'
-        );
+        setSuccessMsg('Password reset successfully! Gallery is now unlocked.');
       } else {
         const res = await verifySubscribeOtp({
           name: name.trim(),
           email: email.trim(),
           password,
           otp: otp.trim(),
-          language
+          language: 'en'
         });
         markSubscribed();
         setSuccessMsg(
           res.alreadySubscribed
-            ? (language === 'ta' ? 'நீங்கள் ஏற்கனவே சந்தாதாரராக உள்ளீர்கள்! புகைப்படத் தொகுப்பு திறக்கப்பட்டது.' : 'Already subscribed! Gallery is now unlocked.')
-            : (language === 'ta' ? 'வெற்றிகரமாக பதிவு செய்யப்பட்டது! ஜஸாக்கல்லாஹு கைரன்.' : 'Subscribed successfully! JazakAllahu Khairan.')
+            ? 'Already subscribed! Gallery is now unlocked.'
+            : 'Subscribed successfully! JazakAllahu Khairan.'
         );
       }
       setStep('done');
@@ -166,11 +154,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
     try {
       await loginSubscriber(email.trim(), password);
       markSubscribed();
-      setSuccessMsg(
-        language === 'ta'
-          ? 'உள்நுழைவு வெற்றி! புகைப்படத் தொகுப்பு திறக்கப்பட்டது.'
-          : 'Signed in! Gallery is now unlocked.'
-      );
+      setSuccessMsg('Signed in! Gallery is now unlocked.');
       setStep('done');
     } catch (err) {
       setError(err.message || 'Invalid credentials');
@@ -187,40 +171,31 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
       onClose={handleClose}
       title={
         mode === 'forgot'
-          ? (language === 'ta' ? 'கடவுச்சொல்லை மீட்டமைக்கவும்' : 'Reset Password')
+          ? 'Reset Password'
           : mode === 'login'
-            ? (language === 'ta' ? 'சந்தாதாரர் உள்நுழைவு' : 'Subscriber Sign In')
+            ? 'Subscriber Sign In'
             : isGalleryPrompt
-              ? (language === 'ta' ? 'புகைப்படத் தொகுப்பைத் திறக்க இணையுங்கள்' : 'Subscribe to Unlock Gallery')
-              : (language === 'ta' ? 'வலைத்தள அறிவிப்புகளுக்கு இணையுங்கள்' : 'Subscribe to Masjid Updates')
+              ? 'Subscribe to Unlock Gallery'
+              : 'Subscribe to Masjid Updates'
       }
       size="sm"
     >
-      <div className="space-y-4">
+      <div className="space-y-4 font-english">
         <div className="flex items-center gap-3 p-3 rounded-xl bg-masjid-cream border border-masjid-gold/30">
           <span className="p-2.5 rounded-full bg-masjid-green text-masjid-gold-light shrink-0">
             {isGalleryPrompt ? <Lock className="w-5 h-5" /> : <BellRing className="w-5 h-5" />}
           </span>
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
             {mode === 'forgot'
-              ? (language === 'ta'
-                  ? 'உங்கள் மின்னஞ்சலுக்கு OTP அனுப்பி புதிய கடவுச்சொல்லை அமைக்கவும்.'
-                  : 'Enter your subscribed email to receive a 6-digit OTP and set a new password.')
+              ? 'Enter your subscribed email to receive a 6-digit OTP and set a new password.'
               : mode === 'login'
-                ? (language === 'ta'
-                    ? 'நீங்கள் ஏற்கனவே பதிவு செய்திருந்தால் உங்கள் மின்னஞ்சல் மற்றும் கடவுச்சொல் மூலம் உள்நுழையவும்.'
-                    : 'Already subscribed? Sign in with your email and password to unlock the Gallery.')
+                ? 'Already subscribed? Sign in with your email and password to unlock the Gallery.'
                 : isGalleryPrompt
-                  ? (language === 'ta'
-                      ? 'புகைப்படத் தொகுப்பைக் காண உங்கள் மின்னஞ்சலை OTP மூலம் உறுதிசெய்து பதிவு செய்யுங்கள்.'
-                      : 'Verify your email with OTP to subscribe and unlock the Masjid Photo Gallery.')
-                  : (language === 'ta'
-                      ? 'ஜமாஅத் முக்கிய அறிவிப்புகளைப் பெற OTP மூலம் உறுதிசெய்து பதிவு செய்யுங்கள்.'
-                      : 'Verify your email via OTP to receive official Eathamozhi Masjid announcements.')}
+                  ? 'Verify your email with OTP to subscribe and unlock the Masjid Photo Gallery.'
+                  : 'Verify your email via OTP to receive official Eathamozhi Masjid announcements.'}
           </p>
         </div>
 
-        {/* Mode Tabs (Subscribe vs Already Subscribed) */}
         {step === 'form' && mode !== 'forgot' && (
           <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-gray-100 text-xs font-semibold">
             <button
@@ -230,7 +205,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
                 mode === 'register' ? 'bg-white text-masjid-green shadow-sm' : 'text-slate-600'
               }`}
             >
-              {language === 'ta' ? 'புதிய பதிவு' : 'New Subscribe'}
+              New Subscribe
             </button>
             <button
               type="button"
@@ -239,7 +214,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
                 mode === 'login' ? 'bg-white text-masjid-green shadow-sm' : 'text-slate-600'
               }`}
             >
-              {language === 'ta' ? 'ஏற்கனவே இணைந்தவர்' : 'Already Subscribed'}
+              Already Subscribed
             </button>
           </div>
         )}
@@ -267,7 +242,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
               onClick={handleClose}
               className="px-6 py-2 rounded-lg bg-masjid-green text-white font-bold text-sm"
             >
-              {language === 'ta' ? 'தொடரவும்' : 'Continue'}
+              Continue
             </button>
           </div>
         )}
@@ -276,7 +251,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
           <form onSubmit={handleLogin} className="space-y-3">
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? 'மின்னஞ்சல் முகவரி *' : 'Email Address *'}
+                Email Address *
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -292,15 +267,13 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
             </div>
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold text-slate-700">
-                  {language === 'ta' ? 'கடவுச்சொல் *' : 'Password *'}
-                </label>
+                <label className="text-xs font-semibold text-slate-700">Password *</label>
                 <button
                   type="button"
                   onClick={() => switchMode('forgot')}
                   className="text-xs font-semibold text-masjid-green hover:underline"
                 >
-                  {language === 'ta' ? 'கடவுச்சொல் மறந்துவிட்டதா?' : 'Forgot password?'}
+                  Forgot password?
                 </button>
               </div>
               <div className="relative">
@@ -320,9 +293,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
               disabled={loading}
               className="w-full py-2.5 rounded-lg bg-masjid-green hover:bg-masjid-green-light text-white font-bold text-xs sm:text-sm transition-colors disabled:opacity-60"
             >
-              {loading
-                ? (language === 'ta' ? 'உள்நுழைகிறது...' : 'Signing in...')
-                : (language === 'ta' ? 'உள்நுழைந்து திறக்கவும்' : 'Sign In & Unlock')}
+              {loading ? 'Signing in...' : 'Sign In & Unlock'}
             </button>
           </form>
         )}
@@ -332,13 +303,13 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
             {mode === 'register' && (
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1">
-                  {language === 'ta' ? 'உங்கள் பெயர் (விருப்பம்)' : 'Your Name (optional)'}
+                  Your Name (optional)
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder={language === 'ta' ? 'எ.கா: முஹம்மது' : 'e.g., Mohamed'}
+                  placeholder="e.g., Mohamed"
                   className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-masjid-gold"
                 />
               </div>
@@ -346,7 +317,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
 
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? 'மின்னஞ்சல் முகவரி *' : 'Email Address *'}
+                Email Address *
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -364,7 +335,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
             {mode === 'register' && (
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1">
-                  {language === 'ta' ? 'கடவுச்சொல் உருவாக்கவும் *' : 'Create Password *'}
+                  Create Password *
                 </label>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -388,7 +359,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
                   onClick={() => switchMode('login')}
                   className="px-4 py-2.5 rounded-lg border border-gray-200 text-slate-600 text-xs sm:text-sm font-semibold hover:bg-gray-50"
                 >
-                  {language === 'ta' ? 'பின்செல்' : 'Back'}
+                  Back
                 </button>
               ) : (
                 <button
@@ -396,7 +367,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
                   onClick={handleClose}
                   className="px-4 py-2.5 rounded-lg border border-gray-200 text-slate-600 text-xs sm:text-sm font-semibold hover:bg-gray-50"
                 >
-                  {language === 'ta' ? 'பிறகு' : 'Maybe Later'}
+                  Maybe Later
                 </button>
               )}
               <button
@@ -404,9 +375,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
                 disabled={loading}
                 className="flex-1 py-2.5 rounded-lg bg-masjid-green hover:bg-masjid-green-light text-white font-bold text-xs sm:text-sm transition-colors disabled:opacity-60"
               >
-                {loading
-                  ? (language === 'ta' ? 'OTP அனுப்புகிறது...' : 'Sending OTP...')
-                  : (language === 'ta' ? 'OTP அனுப்புக' : 'Send OTP')}
+                {loading ? 'Sending OTP...' : 'Send OTP'}
               </button>
             </div>
           </form>
@@ -416,7 +385,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
           <form onSubmit={handleVerifyOtp} className="space-y-3">
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                {language === 'ta' ? '6-இலக்க OTP எண் *' : 'Enter 6-Digit OTP *'}
+                Enter 6-Digit OTP *
               </label>
               <div className="relative">
                 <KeyRound className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -435,7 +404,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
             {mode === 'forgot' && (
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1">
-                  {language === 'ta' ? 'புதிய கடவுச்சொல் *' : 'New Password *'}
+                  New Password *
                 </label>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -462,7 +431,7 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
                 }}
                 className="px-4 py-2.5 rounded-lg border border-gray-200 text-slate-600 text-xs sm:text-sm font-semibold hover:bg-gray-50"
               >
-                {language === 'ta' ? 'பின்செல்' : 'Back'}
+                Back
               </button>
               <button
                 type="submit"
@@ -470,10 +439,10 @@ export default function SubscribeModal({ isOpen, onOpen, onClose, promptReason =
                 className="flex-1 py-2.5 rounded-lg bg-masjid-green hover:bg-masjid-green-light text-white font-bold text-xs sm:text-sm transition-colors disabled:opacity-60"
               >
                 {loading
-                  ? (language === 'ta' ? 'சரிபார்க்கிறது...' : 'Verifying...')
+                  ? 'Verifying...'
                   : mode === 'forgot'
-                    ? (language === 'ta' ? 'கடவுச்சொல்லை மாற்று' : 'Reset Password')
-                    : (language === 'ta' ? 'சரிபார்த்து இணையுங்கள்' : 'Verify & Subscribe')}
+                    ? 'Reset Password'
+                    : 'Verify & Subscribe'}
               </button>
             </div>
           </form>

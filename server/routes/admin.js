@@ -228,7 +228,7 @@ router.get('/dashboard', verifyAdminToken, async (_req, res) => {
       Announcement.find().sort({ createdAt: -1 }).lean(),
       GalleryItem.find().sort({ createdAt: -1 }).lean(),
       ContactMessage.find().sort({ createdAt: -1 }).lean(),
-      Subscriber.find().sort({ createdAt: -1 }).lean(),
+      Subscriber.find().select('-passwordHash').sort({ createdAt: -1 }).lean(),
       SiteContent.findOne({ key: 'main' }).lean()
     ]);
 

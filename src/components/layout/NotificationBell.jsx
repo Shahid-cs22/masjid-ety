@@ -3,12 +3,10 @@ import { Link } from 'react-router-dom';
 import { Bell, Megaphone, ArrowRight, PlusCircle } from 'lucide-react';
 import { announcementsData } from '../../data/announcements';
 import { fetchAnnouncements } from '../../lib/api';
-import { useLanguage } from '../../context/LanguageContext';
 
 const SEEN_STORAGE_KEY = 'masjid_ety_seen_notifications';
 
 export default function NotificationBell() {
-  const { t, language } = useLanguage();
   const [open, setOpen] = useState(false);
   const [announcements, setAnnouncements] = useState(announcementsData);
   const [seenIds, setSeenIds] = useState(() => {
@@ -61,13 +59,13 @@ export default function NotificationBell() {
   };
 
   return (
-    <div className="relative" ref={containerRef}>
+    <div className="relative font-english" ref={containerRef}>
       <button
         type="button"
         onClick={handleToggle}
         className="relative p-1.5 xs:p-2 rounded-lg text-white/90 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-masjid-gold transition-colors min-w-[36px] min-h-[36px] xs:min-w-[40px] xs:min-h-[40px] flex items-center justify-center shrink-0"
-        aria-label={language === 'ta' ? 'அறிவிப்புகள்' : 'Notifications'}
-        title={language === 'ta' ? 'அறிவிப்புகள்' : 'Notifications'}
+        aria-label="Notifications"
+        title="Notifications"
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
@@ -82,9 +80,7 @@ export default function NotificationBell() {
           <div className="px-4 py-3 bg-masjid-cream border-b border-masjid-gold/20 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Megaphone className="w-4 h-4 text-masjid-green" />
-              <h4 className="font-bold text-sm text-masjid-green">
-                {language === 'ta' ? 'அறிவிப்புகள்' : 'Notifications'}
-              </h4>
+              <h4 className="font-bold text-sm text-masjid-green">Notifications</h4>
             </div>
             <Link
               to="/announcements"
@@ -92,7 +88,7 @@ export default function NotificationBell() {
               className="inline-flex items-center gap-1 text-xs font-semibold text-masjid-green hover:text-masjid-gold transition-colors"
             >
               <PlusCircle className="w-3.5 h-3.5" />
-              <span>{language === 'ta' ? 'நிர்வகி' : 'Manage'}</span>
+              <span>View All</span>
             </Link>
           </div>
 
@@ -112,15 +108,17 @@ export default function NotificationBell() {
                         : 'bg-emerald-50 text-masjid-green'
                     }`}
                   >
-                    {t(item.category)}
+                    {item.category?.en || 'Notice'}
                   </span>
-                  <span className="text-[11px] text-slate-400">{t(item.dateFormatted)}</span>
+                  <span className="text-[11px] text-slate-400">
+                    {item.dateFormatted?.en || item.date}
+                  </span>
                 </div>
                 <p className="font-semibold text-xs sm:text-sm text-slate-900 line-clamp-1">
-                  {t(item.title)}
+                  {item.title?.en}
                 </p>
                 <p className="text-xs text-slate-600 line-clamp-2 mt-0.5">
-                  {t(item.message)}
+                  {item.message?.en}
                 </p>
               </Link>
             ))}
@@ -132,7 +130,7 @@ export default function NotificationBell() {
               onClick={() => setOpen(false)}
               className="inline-flex items-center gap-1 text-xs font-bold text-masjid-green hover:text-masjid-gold transition-colors"
             >
-              <span>{language === 'ta' ? 'அனைத்து அறிவிப்புகளையும் காண்க' : 'View All Announcements'}</span>
+              <span>View All Announcements</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

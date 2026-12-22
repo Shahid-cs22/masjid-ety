@@ -13,6 +13,7 @@ export default function AnnouncementsPage() {
   const { t, language } = useLanguage();
   const [announcements, setAnnouncements] = useState(announcementsData);
   const [addOpen, setAddOpen] = useState(false);
+  const isAdmin = typeof window !== 'undefined' && Boolean(localStorage.getItem('masjid_ety_admin_token'));
 
   useEffect(() => {
     let active = true;
@@ -45,16 +46,18 @@ export default function AnnouncementsPage() {
               ? 'பள்ளிவாசல் நிர்வாக சபை மற்றும் ரஹ்மானியா இளைஞர் மன்றத்தின் அதிகாரப்பூர்வ செய்திகள்.'
               : 'Official updates from Eathamozhi Muslim Jamath and Rahmanya Ilaingar Mandram.'}
           </p>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => setAddOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-masjid-gold hover:bg-masjid-gold-light text-masjid-green font-bold text-xs sm:text-sm shadow-soft transition-colors"
-            >
-              <PlusCircle className="w-4 h-4" />
-              <span>{language === 'ta' ? 'புதிய அறிவிப்பைச் சேர்' : 'Add Notification'}</span>
-            </button>
-          </div>
+          {isAdmin && (
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => setAddOpen(true)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-masjid-gold hover:bg-masjid-gold-light text-masjid-green font-bold text-xs sm:text-sm shadow-soft transition-colors"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span>Add Notification</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Notices Stack */}
