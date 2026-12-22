@@ -65,32 +65,38 @@ async function sendViaWebhook({ to, subject, html, otp }) {
  * and logging in dev when ALLOW_DEV_EMAIL_FALLBACK=true.
  */
 async function deliverEmail({ to, subject, html, otp = '', contextLabel = 'Email' }) {
+  let webhookErrorMsg = 'EMAIL_WEBHOOK_URL not set';
   try {
     if ((process.env.EMAIL_WEBHOOK_URL || '').trim()) {
       try {
         await sendViaWebhook({ to, subject, html, otp });
         return;
       } catch (webhookErr) {
-        console.warn('Email webhook failed, falling back to SMTP:', webhookErr.message);
+        webhookErrorMsg = webhookErr.message;
+        console.warn('Email webhook failed, falling back to SMTP:', webhookErrorMsg);
       }
     }
 
     if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
       const mailer = getTransporter();
-      return await Promise.race([
-        mailer.sendMail({
-          from: getFromAddress(),
-          to,
-          subject,
-          html
-        }),
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('SMTP connection timed out (blocked by host). Please configure EMAIL_WEBHOOK_URL.')), 7000)
-        )
-      ]);
+      try {
+        return await Promise.race([
+          mailer.sendMail({
+            from: getFromAddress(),
+            to,
+            subject,
+            html
+          }),
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('SMTP connection timed out (blocked by host).')), 7000)
+          )
+        ]);
+      } catch (smtpErr) {
+        throw new Error(`Webhook: ${webhookErrorMsg} | SMTP: ${smtpErr.message}`);
+      }
     }
 
-    throw new Error('No working email delivery method configured');
+    throw new Error(`Webhook: ${webhookErrorMsg} | SMTP: not configured`);
   } catch (err) {
     if (process.env.ALLOW_DEV_EMAIL_FALLBACK === 'true' && process.env.NODE_ENV !== 'production') {
       console.warn(`[DEV EMAIL FALLBACK] ${contextLabel} to ${to}${otp ? ` (OTP: ${otp})` : ''}`);
