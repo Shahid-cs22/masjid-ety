@@ -167,16 +167,31 @@ async function seedInitialData() {
     console.log('Seeded initial gallery items into MongoDB');
   }
 
-  const adminCount = await Admin.countDocuments();
-  if (adminCount === 0 && process.env.ADMIN_INITIAL_EMAIL && process.env.ADMIN_INITIAL_PASSWORD) {
-    const salt = crypto.randomBytes(16).toString('hex');
-    const derived = crypto.scryptSync(process.env.ADMIN_INITIAL_PASSWORD, salt, 64).toString('hex');
-    await Admin.create({
-      email: process.env.ADMIN_INITIAL_EMAIL.trim().toLowerCase(),
-      passwordHash: `${salt}:${derived}`,
-      role: 'admin'
-    });
-    console.log(`Seeded initial admin (${process.env.ADMIN_INITIAL_EMAIL}) into MongoDB`);
+  if (process.env.ADMIN_INITIAL_EMAIL && process.env.ADMIN_INITIAL_PASSWORD) {
+    const adminEmail = process.env.ADMIN_INITIAL_EMAIL.trim().toLowerCase();
+    const existingAdmin = await Admin.findOne({ email: adminEmail });
+
+    if (!existingAdmin) {
+      const salt = crypto.randomBytes(16).toString('hex');
+      const derived = crypto.scryptSync(process.env.ADMIN_INITIAL_PASSWORD, salt, 64).toString('hex');
+      await Admin.create({
+        email: adminEmail,
+        passwordHash: `${salt}:${derived}`,
+        role: 'admin'
+      });
+      console.log(`Seeded initial admin (${adminEmail}) into MongoDB`);
+    } else if (process.env.ADMIN_INITIAL_PASSWORD !== 'ChangeMe@2026' && existingAdmin.passwordHash.includes(':')) {
+      const [oldSalt, oldKeyHex] = existingAdmin.passwordHash.split(':');
+      const defaultDerived = crypto.scryptSync('ChangeMe@2026', oldSalt, 64);
+      const oldKeyBuf = Buffer.from(oldKeyHex, 'hex');
+      if (defaultDerived.length === oldKeyBuf.length && crypto.timingSafeEqual(defaultDerived, oldKeyBuf)) {
+        const newSalt = crypto.randomBytes(16).toString('hex');
+        const newDerived = crypto.scryptSync(process.env.ADMIN_INITIAL_PASSWORD, newSalt, 64).toString('hex');
+        existingAdmin.passwordHash = `${newSalt}:${newDerived}`;
+        await existingAdmin.save();
+        console.log(`Updated default admin password for (${adminEmail}) from ADMIN_INITIAL_PASSWORD`);
+      }
+    }
   }
 }
 
